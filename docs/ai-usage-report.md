@@ -15,3 +15,11 @@
 - **Phần sinh viên tự thực hiện & chỉnh sửa:** Trực tiếp clone repo, tạo nhánh `dev` và `feature/home-page`, đối chiếu danh sách 16 màn hình nền tảng + 8 màn hình dùng chung với bản thiết kế Figma của nhóm.
 - **Cách kiểm chứng:** Kiểm tra trạng thái nhánh bằng `git branch`, kiểm tra cây thư mục trong VS Code và đối chiếu với Mục 20 của đề bài.
 - **Điều học được:** Cách tách nhánh `feature/...` từ `dev` để làm việc nhóm độc lập không ghi đè code của nhau và cách viết thông điệp commit rõ nghĩa theo chuẩn Conventional Commits.
+
+### 2. Hiện thực màn hình Trang chủ giới thiệu (`index.html` — Vai Khách, SV1)
+- **Công cụ:** Gemini / Antigravity AI Assistant + Figma MCP
+- **Prompt chính:** Chuyển bản thiết kế Figma `G01 · index.html — Trang chủ giới thiệu (Khách)` sang HTML5 ngữ nghĩa, hệ thống biến màu CSS Design Tokens, mô phỏng đồ thị hàm số `f(x) = 0.25x³ − x + 1.5` trên Canvas kèm tổng Riemann và tiếp tuyến xoay theo `x₀`, kết nối `db.json` và hỗ trợ Responsive Mobile `390px`.
+- **Phần AI sinh:** Khung HTML ngữ nghĩa (`index.html`), biến màu & bố cục (`css/style.css`, `css/responsive.css`), hàm vẽ đồ thị Canvas 2D (`js/modules/graph-canvas.js`) và bộ đọc dữ liệu giả lập (`js/api.js`, `db.json`).
+- **Phần sinh viên tự thực hiện & chỉnh sửa:** Đối chiếu từng thành phần giao diện với frame Figma `148:3`, kiểm thử kéo thanh trượt `x₀` kiểm chứng hệ số góc đạo hàm `f'(x₀) = 0.75x₀² − 1`, kiểm thử 3 trạng thái `?state=loading`, `?state=empty`, `?state=error` và kiểm tra co giãn màn hình ở kích thước `390px`.
+- **Cách kiểm chứng:** Mở trang qua VS Code Live Server, kiểm tra DevTools Console không có lỗi đỏ, thu nhỏ khung nhìn trình duyệt về `390px` kiểm tra menu hamburger và lưới 1 cột.
+- **Điều học được:** Cách ánh xạ tọa độ Toán học `(x, y)` sang hệ tọa độ pixel của thẻ `<canvas>`, cách dùng CSS Grid/Flexbox chuyển từ 2–3 cột trên Desktop về 1 cột trên Mobile, và cách tách trạng thái giao diện khi gọi dữ liệu bất đồng bộ `fetch`.
