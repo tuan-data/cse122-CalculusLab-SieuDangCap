@@ -1,0 +1,570 @@
+/* ==========================================================================
+   CalculusLab — Design System Tokens & Core Styles (CSE122 · BTL-01)
+   Figma Source: 02. Design System (UI Kit) & G01 · index.html (Node 148:3)
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Brand & Calculus Graph Palette (from Figma Page 02) */
+  --color-terracotta: #c2591f;
+  --color-terracotta-dark: #b45309;
+  --color-terracotta-hover: #a34808;
+  --color-warm-peach: #fff3e6;
+  --color-warm-peach-border: #f5c9a6;
+  --color-teal-integral: #0d9488;
+  --color-teal-soft: rgba(13, 148, 136, 0.18);
+  --color-amber-tangent: #d97706;
+  --color-blue-curve: #2563eb;
+  --color-rose-alert: #e11d48;
+  --color-rose-soft: #fff1f2;
+
+  /* Neutral Warm Stone Scale */
+  --color-espresso-900: #1c1917;
+  --color-espresso-800: #292524;
+  --color-stone-600: #57534e;
+  --color-stone-500: #78716c;
+  --color-surface: #ffffff;
+  --color-cream-bar: #fffbf5;
+  --color-stage-bg: #faf6f0;
+  --color-border: #e8ddd0;
+  --color-btn-border: #e7d8c9;
+
+  /* Page Background Gradient (Figma 146.31deg) */
+  --bg-guest-gradient: linear-gradient(
+    146.31deg,
+    #ffffff 0%,
+    #ffffff 21.43%,
+    #f5e6d3 48.57%,
+    #e8d1b5 71.43%
+  );
+
+  /* Radii & Shadows */
+  --radius-pill: 999px;
+  --radius-card-lg: 26px;
+  --radius-card-md: 22px;
+  --shadow-soft: 0 12px 32px rgba(28, 25, 23, 0.05);
+  --shadow-hover: 0 16px 36px rgba(180, 83, 9, 0.1);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-espresso-900);
+  background-color: var(--color-cream-bar);
+  -webkit-font-smoothing: antialiased;
+}
+
+.guest-home-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image: var(--bg-guest-gradient);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. Top Navigation Bar (GuestTopNav — height 72px)
+   ========================================================================== */
+
+.site-header {
+  width: 100%;
+  background-color: var(--color-cream-bar);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-inner {
+  max-width: 1440px;
+  height: 72px;
+  margin: 0 auto;
+  padding: 0 48px 0 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-text {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-espresso-900);
+}
+
+.brand-accent {
+  color: var(--color-terracotta);
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-stone-600);
+  padding: 6px 2px;
+  transition: color 0.18s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--color-terracotta);
+}
+
+.nav-link.active {
+  font-weight: 700;
+  color: var(--color-terracotta);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--color-btn-border);
+  background-color: var(--color-surface);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hamburger-bar {
+  width: 18px;
+  height: 2px;
+  background-color: var(--color-espresso-900);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* ==========================================================================
+   2. Reusable Pill Buttons
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 2px;
+}
+
+.btn-login {
+  height: 38px;
+  min-width: 114px;
+  padding: 0 20px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-btn-border);
+  color: var(--color-espresso-800);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-login:hover {
+  border-color: var(--color-terracotta);
+  color: var(--color-terracotta);
+}
+
+.btn-register {
+  height: 38px;
+  min-width: 126px;
+  padding: 0 22px;
+  background-color: var(--color-terracotta);
+  border: 1px solid var(--color-terracotta);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btn-register:hover {
+  background-color: var(--color-terracotta-dark);
+  border-color: var(--color-terracotta-dark);
+}
+
+.btn-cta-primary {
+  height: 48px;
+  min-width: 214px;
+  padding: 0 26px;
+  background-color: var(--color-terracotta);
+  border: 1px solid var(--color-terracotta);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.btn-cta-primary:hover {
+  background-color: var(--color-terracotta-dark);
+  border-color: var(--color-terracotta-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(194, 89, 31, 0.24);
+}
+
+.btn-cta-outline {
+  height: 48px;
+  min-width: 184px;
+  padding: 0 24px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-btn-border);
+  color: var(--color-espresso-800);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-cta-outline:hover {
+  border-color: var(--color-terracotta);
+  color: var(--color-terracotta);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   3. Main Content & Hero Section (G01 · index.html)
+   ========================================================================== */
+
+.home-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 48px 56px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 44px;
+}
+
+.hero-section {
+  display: grid;
+  grid-template-columns: minmax(0, 620px) minmax(0, 660px);
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 5px 20px;
+  border-radius: 15px;
+  background-color: var(--color-warm-peach);
+  border: 1px solid var(--color-warm-peach-border);
+  color: var(--color-terracotta-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.hero-heading {
+  margin: 20px 0 26px;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 52px;
+  letter-spacing: -0.015em;
+  color: var(--color-espresso-900);
+}
+
+.hero-highlight {
+  color: var(--color-terracotta);
+}
+
+.hero-description {
+  margin: 0 0 36px;
+  max-width: 580px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-stone-600);
+}
+
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Right Preview Card (GuestPreviewCard — 660x384) */
+.hero-preview-card {
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-card-lg);
+  padding: 20px 22px 22px;
+  box-shadow: var(--shadow-soft);
+}
+
+.preview-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.preview-formula {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-terracotta-dark);
+}
+
+.preview-mode-btn {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-warm-peach-border);
+  background-color: var(--color-warm-peach);
+  color: var(--color-terracotta-dark);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.preview-mode-btn:hover {
+  background-color: #fde6cc;
+}
+
+.preview-stage {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--color-stage-bg);
+}
+
+.preview-svg,
+.preview-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.preview-controls {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background-color: var(--color-cream-bar);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 12.5px;
+  color: var(--color-stone-600);
+}
+
+.preview-controls input[type="range"] {
+  flex: 1;
+  accent-color: var(--color-terracotta);
+  cursor: pointer;
+}
+
+.slope-output {
+  font-weight: 700;
+  color: var(--color-terracotta-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   4. Feature Highlights Grid (Feat_1 · Feat_2 · Feat_3)
+   ========================================================================== */
+
+.features-section {
+  width: 100%;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.feature-card {
+  min-height: 152px;
+  padding: 27px 24px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-warm-peach-border);
+  box-shadow: var(--shadow-hover);
+}
+
+.feature-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-espresso-900);
+}
+
+.feature-text {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-stone-600);
+}
+
+/* Mock API Status Banner (Loading / Empty / Error) */
+.api-status-banner {
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.api-status-banner.is-loading {
+  background-color: var(--color-warm-peach);
+  border-color: var(--color-warm-peach-border);
+  color: var(--color-terracotta-dark);
+}
+
+.api-status-banner.is-error {
+  background-color: var(--color-rose-soft);
+  border-color: #fecdd3;
+  color: var(--color-rose-alert);
+}
+
+.status-retry-btn {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   5. Shared Footer (CalculusLabFooter — height 56px)
+   ========================================================================== */
+
+.site-footer {
+  width: 100%;
+  margin-top: auto;
+  background-color: var(--color-cream-bar);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-inner {
+  max-width: 1440px;
+  min-height: 56px;
+  margin: 0 auto;
+  padding: 12px 24px 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-espresso-800);
+}
+
+.footer-credits {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-stone-500);
+  text-align: right;
+}
+
+.footer-link:hover {
+  color: var(--color-terracotta);
+  text-decoration: underline;
+}
