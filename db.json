@@ -1,0 +1,148 @@
+{
+  "siteStats": {
+    "interactiveLessonsLabel": "24+",
+    "stepByStepSolutionsLabel": "180+",
+    "featuredFormula": "f(x) = 0.25x³ − x + 1.5"
+  },
+  "courses": [
+    {
+      "id": 1,
+      "code": "CALC101",
+      "title": "Giải tích 1 — Giới hạn, Đạo hàm & Tích phân một biến",
+      "semester": "HKI",
+      "chaptersCount": 4,
+      "lessonsCount": 14,
+      "status": "active",
+      "summary": "Nắm vững bản chất hình học của giới hạn, tiếp tuyến đạo hàm và tổng Riemann qua đồ thị động."
+    },
+    {
+      "id": 2,
+      "code": "CALC102",
+      "title": "Giải tích 2 — Chuỗi số, Khai triển Taylor & Hàm nhiều biến",
+      "semester": "HKII",
+      "chaptersCount": 4,
+      "lessonsCount": 12,
+      "status": "active",
+      "summary": "Quan sát xấp xỉ đa thức Taylor hội tụ từng bậc và ứng dụng tích phân bội trực quan."
+    }
+  ],
+  "chapters": [
+    { "id": 1, "courseId": 1, "order": 1, "title": "Chương 1 · Giới hạn & Liên tục", "status": "active" },
+    { "id": 2, "courseId": 1, "order": 2, "title": "Chương 2 · Đạo hàm & Tiếp tuyến", "status": "active" },
+    { "id": 3, "courseId": 1, "order": 3, "title": "Chương 3 · Tích phân & Tổng Riemann", "status": "active" },
+    { "id": 4, "courseId": 2, "order": 1, "title": "Chương 4 · Chuỗi số & Khai triển Taylor", "status": "active" }
+  ],
+  "lessons": [
+    {
+      "id": 1,
+      "courseId": 1,
+      "chapterId": 1,
+      "title": "Giới hạn hàm số và ý nghĩa hình học",
+      "formula": "0.5*x*x - 1",
+      "hasGraph": true,
+      "durationMin": 20,
+      "status": "published"
+    },
+    {
+      "id": 2,
+      "courseId": 1,
+      "chapterId": 2,
+      "title": "Đạo hàm và hệ số góc đường tiếp tuyến",
+      "formula": "0.25*x*x*x - x + 1.5",
+      "hasGraph": true,
+      "durationMin": 25,
+      "status": "published"
+    },
+    {
+      "id": 3,
+      "courseId": 1,
+      "chapterId": 3,
+      "title": "Tổng Riemann hội tụ về tích phân xác định",
+      "formula": "0.25*x*x*x - x + 1.5",
+      "hasGraph": true,
+      "durationMin": 30,
+      "status": "published"
+    }
+  ],
+  "assignments": [
+    {
+      "id": 1,
+      "lessonId": 1,
+      "title": "Bài tập khử dạng vô định 0/0",
+      "difficulty": "co_ban",
+      "type": "tu_luan",
+      "status": "open"
+    },
+    {
+      "id": 2,
+      "lessonId": 2,
+      "title": "Viết phương trình tiếp tuyến của đồ thị bậc ba",
+      "difficulty": "trung_binh",
+      "type": "tu_luan",
+      "status": "open"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "lessonId": 1,
+      "type": "trac_nghiem",
+      "difficulty": "co_ban",
+      "content": "Tính giới hạn lim (x → 2) của (x² − 4) / (x − 2)",
+      "options": ["2", "4", "0", "Không tồn tại"],
+      "answer": "4",
+      "steps": [
+        "Bước 1: Phân tích tử số x² − 4 = (x − 2)(x + 2).",
+        "Bước 2: Rút gọn nhân tử (x − 2) với x ≠ 2, biểu thức còn x + 2.",
+        "Bước 3: Thay x = 2 vào x + 2 ta thu được giới hạn bằng 4."
+      ],
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "lessonId": 2,
+      "type": "tu_luan",
+      "difficulty": "trung_binh",
+      "content": "Tìm hệ số góc tiếp tuyến của f(x) = 0.25x³ − x + 1.5 tại x₀ = 2",
+      "answer": "2",
+      "steps": [
+        "Bước 1: Tính đạo hàm f′(x) = 0.75x² − 1.",
+        "Bước 2: Thay hoành độ tiếp điểm x₀ = 2 vào f′(x): f′(2) = 0.75 × 4 − 1 = 2.",
+        "Bước 3: Kết luận hệ số góc tiếp tuyến tại x₀ = 2 là k = 2."
+      ],
+      "status": "active"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": 1,
+      "topic": "Đạo hàm",
+      "front": "Ý nghĩa hình học của đạo hàm f′(x₀)",
+      "back": "f′(x₀) là hệ số góc của tiếp tuyến với đồ thị y = f(x) tại điểm M(x₀, f(x₀)).",
+      "example": "Với f(x) = x² tại x₀ = 1.5 thì hệ số góc k = 2 × 1.5 = 3."
+    },
+    {
+      "id": 2,
+      "topic": "Tích phân",
+      "front": "Định nghĩa tích phân xác định qua tổng Riemann",
+      "back": "∫[a→b] f(x) dx = lim (Δx → 0) ∑ f(xᵢ*) · Δx",
+      "example": "Khi chia nhỏ bước Δx, tổng diện tích các hình chữ nhật hội tụ về diện tích dưới đường cong."
+    }
+  ],
+  "submissions": [
+    {
+      "id": 1,
+      "studentId": 10,
+      "assignmentId": 1,
+      "score": 8.5,
+      "feedback": "Trình bày bước rút gọn nhân tử rõ ràng.",
+      "status": "graded",
+      "submittedAt": "2026-12-08T14:20:00Z"
+    }
+  ],
+  "users": [
+    { "id": 1, "fullName": "Từ Thị Trà My", "email": "admin@calculuslab.edu.vn", "role": "admin", "status": "active" },
+    { "id": 2, "fullName": "Doãn Tuấn Anh", "email": "lecturer@calculuslab.edu.vn", "role": "lecturer", "status": "active" },
+    { "id": 10, "fullName": "Nguyễn Mạnh Cường", "email": "student@calculuslab.edu.vn", "role": "student", "status": "active" }
+  ]
+}
