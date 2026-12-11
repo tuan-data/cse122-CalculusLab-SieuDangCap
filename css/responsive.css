@@ -358,4 +358,10 @@
   .modal-footer .btn {
     width: 100%;
   }
+
+  .gallery-grid,
+  .lesson-layout,
+  .exam-grid {
+    grid-template-columns: 1fr;
+  }
 }

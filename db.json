@@ -179,6 +179,112 @@
       "example": "Khi chia nhỏ bước Δx, tổng diện tích các hình chữ nhật hội tụ về diện tích dưới đường cong."
     }
   ],
+  "galleryGraphs": [
+    {
+      "id": 1,
+      "funcKey": "cubic",
+      "formula": "f(x) = 0.25x³ − x + 1.5",
+      "category": "Đạo hàm",
+      "title": "Đa thức bậc 3 & Tiếp tuyến",
+      "description": "Quan sát hệ số góc tiếp tuyến f'(x₀) đổi dấu khi đi qua cực đại và cực tiểu địa phương."
+    },
+    {
+      "id": 2,
+      "funcKey": "sinc",
+      "formula": "f(x) = sin(x) / x",
+      "category": "Giới hạn",
+      "title": "Sóng điều hòa & Giới hạn",
+      "description": "Minh họa giới hạn kinh điển lim (x→0) sin(x)/x = 1 với đồ thị dao động tắt dần."
+    },
+    {
+      "id": 3,
+      "funcKey": "parabola",
+      "formula": "∫₀³ (−0.3x² + x + 1) dx",
+      "category": "Tích phân",
+      "title": "Tổng Riemann hội tụ",
+      "description": "Chia nhỏ bước Δx để thấy tổng diện tích hình chữ nhật tiến sát diện tích hình thang cong."
+    },
+    {
+      "id": 4,
+      "funcKey": "taylor",
+      "formula": "P₃(x) = 1 + x + x²/2 + x³/6",
+      "category": "Chuỗi Taylor",
+      "title": "Chuỗi Taylor xấp xỉ eˣ",
+      "description": "So sánh đa thức Taylor bậc 3 quanh x = 0 với đường cong hàm mũ tự nhiên."
+    },
+    {
+      "id": 5,
+      "funcKey": "log",
+      "formula": "f(x) = ln(x + 1)",
+      "category": "Tiệm cận",
+      "title": "Hàm Logarit & Tiệm cận",
+      "description": "Quan sát tiệm cận đứng x = −1 và tốc độ tăng chậm dần của hàm logarit tự nhiên."
+    },
+    {
+      "id": 6,
+      "funcKey": "quartic",
+      "formula": "f(x) = 0.15x⁴ − 0.8x² + 1.5",
+      "category": "Khảo sát hàm",
+      "title": "Cực trị địa phương",
+      "description": "Đồ thị hàm trùng phương có 3 điểm cực trị và tiếp tuyến nằm ngang tại f'(x) = 0."
+    }
+  ],
+  "exams": [
+    {
+      "id": 1,
+      "title": "Đề thi giữa kỳ Giải tích 1 — Giới hạn & Đạo hàm",
+      "durationSec": 900,
+      "questions": [
+        {
+          "id": 101,
+          "content": "Tính giới hạn lim (x → 2) của (x² − 4) / (x − 2)",
+          "options": ["0", "2", "4", "Không tồn tại"],
+          "answer": "4"
+        },
+        {
+          "id": 102,
+          "content": "Đạo hàm của hàm số f(x) = 0.25x³ − x + 1.5 tại x₀ = 2 là:",
+          "options": ["1", "2", "3", "−1"],
+          "answer": "2"
+        },
+        {
+          "id": 103,
+          "content": "Ý nghĩa hình học của f'(x₀) là gì?",
+          "options": [
+            "Diện tích dưới đường cong",
+            "Hệ số góc tiếp tuyến tại x₀",
+            "Giá trị cực đại của hàm số",
+            "Tiệm cận đứng của đồ thị"
+          ],
+          "answer": "Hệ số góc tiếp tuyến tại x₀"
+        },
+        {
+          "id": 104,
+          "content": "Giá trị của ∫₀¹ x² dx bằng bao nhiêu?",
+          "options": ["1/2", "1/3", "1/4", "1"],
+          "answer": "1/3"
+        },
+        {
+          "id": 105,
+          "content": "Khi Δx → 0, tổng Riemann ∑ f(xᵢ*)Δx hội tụ về:",
+          "options": ["Đạo hàm cấp 2", "Tích phân xác định ∫[a→b] f(x)dx", "Giới hạn vô cực", "Chuỗi phân kỳ"],
+          "answer": "Tích phân xác định ∫[a→b] f(x)dx"
+        }
+      ]
+    }
+  ],
+  "studentProgress": {
+    "estimatedScore": 8.6,
+    "accuracyPercent": 84,
+    "streakDays": 5,
+    "xp": 4841,
+    "chapters": [
+      { "title": "Chương 1 · Giới hạn & Liên tục", "percent": 95 },
+      { "title": "Chương 2 · Đạo hàm & Tiếp tuyến", "percent": 80 },
+      { "title": "Chương 3 · Tích phân & Tổng Riemann", "percent": 55 },
+      { "title": "Chương 4 · Chuỗi số & Khai triển Taylor", "percent": 25 }
+    ]
+  },
   "submissions": [
     {
       "id": 1,
