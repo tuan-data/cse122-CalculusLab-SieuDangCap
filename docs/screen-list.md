@@ -4,8 +4,8 @@
 
 | # | Vai trò | Tệp giao diện | Tên màn hình | CRUD | Người phụ trách | Trạng thái |
 | :-: | :--- | :--- | :--- | :---: | :---: | :--- |
-| 1 | Khách | `index.html` | Trang chủ giới thiệu | R | SV1 (Cường) | Đang làm |
-| 2 | Khách | `pages/courses.html` | Danh sách khóa học | R/C | SV1 (Cường) | Cần làm |
+| 1 | Khách | `index.html` | Trang chủ giới thiệu | R | SV1 (Cường) | Hoàn thành (PR #1) |
+| 2 | Khách | `pages/courses.html` | Danh sách khóa học | R/C | SV1 (Cường) | Hoàn thành |
 | 3 | Khách | `pages/gallery.html` | Gallery đồ thị công khai | R | SV1 (Cường) | Cần làm |
 | 4 | Sinh viên | `pages/lesson-view.html` | Học bài tương tác & đồ thị động | R | SV1 (Cường) | Cần làm |
 | 5 | Sinh viên | `pages/practice.html` | Làm bài tập & lời giải từng bước | R/C/U | SV1 (Cường) | Cần làm |

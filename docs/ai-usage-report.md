@@ -23,3 +23,11 @@
 - **Phần sinh viên tự thực hiện & chỉnh sửa:** Đối chiếu từng thành phần giao diện với frame Figma `148:3`, kiểm thử kéo thanh trượt `x₀` kiểm chứng hệ số góc đạo hàm `f'(x₀) = 0.75x₀² − 1`, kiểm thử 3 trạng thái `?state=loading`, `?state=empty`, `?state=error` và kiểm tra co giãn màn hình ở kích thước `390px`.
 - **Cách kiểm chứng:** Mở trang qua VS Code Live Server, kiểm tra DevTools Console không có lỗi đỏ, thu nhỏ khung nhìn trình duyệt về `390px` kiểm tra menu hamburger và lưới 1 cột.
 - **Điều học được:** Cách ánh xạ tọa độ Toán học `(x, y)` sang hệ tọa độ pixel của thẻ `<canvas>`, cách dùng CSS Grid/Flexbox chuyển từ 2–3 cột trên Desktop về 1 cột trên Mobile, và cách tách trạng thái giao diện khi gọi dữ liệu bất đồng bộ `fetch`.
+
+### 3. Hiện thực màn hình Danh sách khóa học (`pages/courses.html` — Vai Khách, SV1)
+- **Công cụ:** Gemini / Antigravity AI Assistant + Figma MCP
+- **Prompt chính:** Chuyển thiết kế Figma `G02 · courses.html — Danh sách khóa học (Khách)` (Node `143:506`) gồm khung `Cozy Sidebar`, `Cozy TopBar`, lưới 3 thẻ học phần Giải tích 1–2 và thẻ chứng nhận hoàn thành sang HTML5 ngữ nghĩa, CSS Responsive `390px` (drawer menu) và module JS lọc học kỳ, tìm kiếm, xem Đề cương (Syllabus) và biểu mẫu Đăng ký học phần (`R/C`) có kiểm tra hợp lệ.
+- **Phần AI sinh:** Khung giao diện `pages/courses.html`, CSS dùng chung cho `Cozy Sidebar` / `Cozy TopBar` / hộp thoại Modal / Dark Mode trong `css/style.css` & `css/responsive.css`, cùng logic lọc và validate form trong `js/modules/courses.js`.
+- **Phần sinh viên tự thực hiện & chỉnh sửa:** Đối chiếu 12 biểu tượng SVG và màu sắc thanh tiến độ (`#C2591F`, `#059669`, `#B45309`) với Figma, kiểm thử lọc theo `HKI` / `HKII`, thử nhập sai/bỏ trống form Đăng ký khóa học để kiểm chứng báo lỗi đỏ `#E11D48` và lưu dữ liệu mới vào `localStorage`.
+- **Cách kiểm chứng:** Chạy trực tiếp trên VS Code Live Server, kiểm tra DevTools Console không có lỗi, thử nghiệm `?state=loading`, `?state=empty`, `?state=error` và kiểm tra ngăn kéo Sidebar ở màn hình Mobile `390px`.
+- **Điều học được:** Cách tái sử dụng hệ thống khung Sidebar/TopBar đồng nhất cho các trang tiếp theo, kỹ thuật lọc mảng kết hợp nhiều điều kiện (từ khóa + học kỳ) và cách kiểm tra dữ liệu biểu mẫu phía client trước khi lưu vào Mock API.
