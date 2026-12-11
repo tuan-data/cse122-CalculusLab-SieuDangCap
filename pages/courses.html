@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="CalculusLab — Danh sách khóa học Giải tích 1 & 2, lọc theo học kỳ, xem đề cương chi tiết và đăng ký học phần."
+  />
+  <title>CalculusLab — Danh sách khóa học Giải tích 1–2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body class="app-shell-body">
+  <div class="app-shell">
+    <!-- Lớp phủ đóng menu trên Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- Thanh điều hướng bên trái (Cozy Sidebar — 232px) -->
+    <aside class="cozy-sidebar" id="appSidebar" aria-label="Menu điều hướng hệ thống">
+      <a href="../index.html" class="sidebar-brand" aria-label="Về trang chủ CalculusLab">
+        <span class="sidebar-logo-box">
+          <img
+            src="../assets/images/logo.png"
+            alt="CalculusLab Logo"
+            width="34"
+            height="34"
+            class="sidebar-logo-img"
+          />
+        </span>
+        <span class="sidebar-brand-text">Calculus<span class="sidebar-brand-accent">Lab</span></span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Danh mục màn hình">
+        <a href="../index.html" class="sidebar-link">
+          <img src="../assets/icons/nav-overview.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Tổng quan</span>
+        </a>
+        <a href="lesson-view.html" class="sidebar-link">
+          <img src="../assets/icons/nav-lesson.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Học bài &amp; Đồ thị</span>
+        </a>
+        <a href="practice.html" class="sidebar-link">
+          <img src="../assets/icons/nav-practice.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Luyện tập</span>
+        </a>
+        <a href="exam-taking.html" class="sidebar-link">
+          <img src="../assets/icons/nav-exam.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Phòng thi ảo</span>
+        </a>
+        <a href="flashcards.html" class="sidebar-link">
+          <img src="../assets/icons/nav-flashcards.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Flashcards</span>
+        </a>
+        <a href="courses.html" class="sidebar-link active" aria-current="page">
+          <img src="../assets/icons/nav-courses.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Khóa học</span>
+        </a>
+        <a href="gallery.html" class="sidebar-link">
+          <img src="../assets/icons/nav-gallery.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Gallery đồ thị</span>
+        </a>
+        <a href="my-progress.html" class="sidebar-link">
+          <img src="../assets/icons/nav-progress.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Bảng điểm</span>
+        </a>
+        <a href="lesson-editor.html" class="sidebar-link">
+          <img src="../assets/icons/nav-lecturer.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Giảng viên</span>
+        </a>
+        <a href="admin-dashboard.html" class="sidebar-link">
+          <img src="../assets/icons/nav-admin.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Quản trị</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-streak" aria-label="Chuỗi ngày học liên tiếp">
+        <span class="streak-label">Streak</span>
+        <strong class="streak-value">5 ngày</strong>
+      </div>
+    </aside>
+
+    <!-- Không gian làm việc bên phải -->
+    <div class="app-workspace">
+      <!-- Thanh công cụ trên cùng (Cozy TopBar) -->
+      <header class="cozy-topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="mobile-menu-toggle app-sidebar-toggle"
+            id="sidebarToggleBtn"
+            aria-label="Mở danh mục điều hướng"
+            aria-expanded="false"
+            aria-controls="appSidebar"
+          >
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+          </button>
+
+          <div class="topbar-search">
+            <label for="courseSearchInput" class="sr-only">Tìm kiếm khóa học hoặc chủ đề</label>
+            <input
+              type="search"
+              id="courseSearchInput"
+              class="topbar-search-input"
+              placeholder="Tìm bài giảng, công thức, đồ thị..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button
+            type="button"
+            class="theme-switch"
+            id="themeToggleBtn"
+            aria-label="Chuyển đổi giao diện Sáng hoặc Tối"
+            aria-pressed="false"
+          >
+            <span class="theme-knob">
+              <img src="../assets/icons/icon-sun.svg" alt="" width="14" height="14" />
+            </span>
+            <span class="theme-moon">
+              <img src="../assets/icons/icon-moon.svg" alt="" width="13" height="13" />
+            </span>
+          </button>
+
+          <a href="flashcards.html" class="topbar-quick-btn">Học nhanh · 5p</a>
+
+          <a href="profile.html" class="topbar-avatar" aria-label="Hồ sơ Nguyễn Mạnh Cường">NC</a>
+        </div>
+      </header>
+
+      <!-- Nội dung chính Danh sách Khóa học (G02 · courses.html) -->
+      <main class="workspace-main">
+        <section class="courses-header-block" aria-labelledby="coursesPageTitle">
+          <div class="courses-heading-row">
+            <div>
+              <h1 id="coursesPageTitle" class="workspace-title">
+                Lộ trình Khóa học Giải tích 1–2 chuẩn Đại học
+              </h1>
+              <p class="workspace-subtitle">
+                Mỗi chương đều tích hợp bài giảng đồ thị động, bài luyện tập từng bước và đề kiểm tra bấm giờ.
+              </p>
+            </div>
+
+            <div class="courses-toolbar" role="toolbar" aria-label="Bộ lọc học kỳ và đăng ký học phần">
+              <div class="semester-filters" role="group" aria-label="Lọc theo học kỳ">
+                <button type="button" class="filter-chip active" data-semester="all">Tất cả</button>
+                <button type="button" class="filter-chip" data-semester="HKI">HKI · Giải tích 1</button>
+                <button type="button" class="filter-chip" data-semester="HKII">HKII · Giải tích 2</button>
+              </div>
+              <button type="button" class="btn btn-enroll-open" id="openEnrollModalBtn">
+                + Đăng ký học phần
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Vùng thông báo trạng thái dữ liệu (Loading / Empty / Error) -->
+        <div id="coursesApiStatus" class="api-status-banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- Lưới 3 Thẻ Khóa học (Course_1, Course_2, Course_3) -->
+        <section aria-label="Danh sách học phần Giải tích">
+          <div class="courses-grid" id="coursesGrid">
+            <article class="course-card" data-course-id="1" data-semester="HKI">
+              <div class="course-pill pill-terracotta">HKI · Giải tích 1</div>
+              <h2 class="course-title">Giới hạn, Đạo hàm &amp; Tiếp tuyến</h2>
+              <p class="course-meta">12 bài giảng · 45 bài tập · 320 SV</p>
+              <div class="course-progress-block">
+                <span class="course-progress-label text-terracotta">72% hoàn thành</span>
+                <div class="course-progress-track" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100">
+                  <div class="course-progress-fill fill-terracotta" style="width: 72%"></div>
+                </div>
+              </div>
+              <div class="course-actions">
+                <a href="lesson-view.html?courseId=1" class="btn btn-course-primary">Vào học ngay</a>
+                <button type="button" class="btn btn-course-syllabus" data-syllabus-id="1">Đề cương</button>
+              </div>
+            </article>
+
+            <article class="course-card" data-course-id="2" data-semester="HKI">
+              <div class="course-pill pill-emerald">HKI · Giải tích 1</div>
+              <h2 class="course-title">Tích phân xác định &amp; Tổng Riemann</h2>
+              <p class="course-meta">10 bài giảng · 38 bài tập · Mô phỏng Δx</p>
+              <div class="course-progress-block">
+                <span class="course-progress-label text-emerald">45% hoàn thành</span>
+                <div class="course-progress-track" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100">
+                  <div class="course-progress-fill fill-emerald" style="width: 45%"></div>
+                </div>
+              </div>
+              <div class="course-actions">
+                <a href="lesson-view.html?courseId=2" class="btn btn-course-primary">Vào học ngay</a>
+                <button type="button" class="btn btn-course-syllabus" data-syllabus-id="2">Đề cương</button>
+              </div>
+            </article>
+
+            <article class="course-card" data-course-id="3" data-semester="HKII">
+              <div class="course-pill pill-amber">HKII · Giải tích 2</div>
+              <h2 class="course-title">Chuỗi số, Chuỗi Taylor &amp; Luyện thi</h2>
+              <p class="course-meta">14 bài giảng · 120 Flashcards · 10 Đề thi</p>
+              <div class="course-progress-block">
+                <span class="course-progress-label text-amber">20% hoàn thành</span>
+                <div class="course-progress-track" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+                  <div class="course-progress-fill fill-amber" style="width: 20%"></div>
+                </div>
+              </div>
+              <div class="course-actions">
+                <a href="lesson-view.html?courseId=3" class="btn btn-course-primary">Vào học ngay</a>
+                <button type="button" class="btn btn-course-syllabus" data-syllabus-id="3">Đề cương</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Khung Chứng nhận hoàn thành (CourseSummary) -->
+        <section class="course-summary-banner" aria-labelledby="certHeading">
+          <div class="summary-copy">
+            <h2 id="certHeading" class="summary-title">
+              Chứng nhận hoàn thành học phần Giải tích 1–2
+            </h2>
+            <p class="summary-desc">
+              Hoàn thành tối thiểu 80% bài giảng tương tác và đạt từ 7.0 điểm trở lên trong Phòng thi ảo để mở khóa huy hiệu Bậc thầy Giải tích.
+            </p>
+          </div>
+          <a href="exam-taking.html" class="btn btn-summary-exam">Vào Phòng thi ảo →</a>
+        </section>
+
+        <!-- Chân trang bo góc trong Workspace (CalculusLabFooter) -->
+        <footer class="workspace-footer">
+          <div class="footer-brand">
+            <img
+              src="../assets/images/logo.png"
+              alt=""
+              width="24"
+              height="24"
+              class="footer-logo"
+            />
+            <span class="footer-title">CalculusLab · Giải tích 1–2 (CSE122 BTL-01)</span>
+          </div>
+
+          <p class="footer-credits">
+            Nhóm thực hiện: Nguyễn Mạnh Cường, Doãn Tuấn Anh, Từ Thị Trà My &nbsp;&nbsp;·&nbsp;&nbsp;
+            <a href="../index.html" class="footer-link">Điều khoản</a> ·
+            <a href="gallery.html" class="footer-link">Hỗ trợ</a> · © 2026
+          </p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Hộp thoại Xem Đề cương (Syllabus Modal) -->
+  <div class="modal-backdrop" id="syllabusModal" role="dialog" aria-modal="true" aria-labelledby="syllabusModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="course-pill pill-terracotta" id="syllabusSemesterBadge">HKI · Giải tích 1</span>
+          <h2 id="syllabusModalTitle" class="modal-title">Đề cương học phần</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeSyllabusModalBtn" aria-label="Đóng hộp thoại">✕</button>
+      </div>
+      <p class="modal-subtitle" id="syllabusModalSummary"></p>
+      <ul class="syllabus-chapter-list" id="syllabusChapterList"></ul>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-course-syllabus" id="syllabusEnrollSwitchBtn">Đăng ký học phần này</button>
+        <a href="lesson-view.html" class="btn btn-course-primary" id="syllabusStartLink">Vào học ngay →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp thoại Đăng ký Khóa học có Kiểm tra hợp lệ biểu mẫu (R/C) -->
+  <div class="modal-backdrop" id="enrollModal" role="dialog" aria-modal="true" aria-labelledby="enrollModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="course-pill pill-terracotta">ĐĂNG KÝ HỌC PHẦN</span>
+          <h2 id="enrollModalTitle" class="modal-title">Đăng ký lộ trình Giải tích</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeEnrollModalBtn" aria-label="Đóng biểu mẫu">✕</button>
+      </div>
+
+      <form id="courseEnrollForm" class="enroll-form" novalidate>
+        <div class="form-field">
+          <label for="enrollFullName" class="form-label">Họ và tên sinh viên <span class="req-star">*</span></label>
+          <input
+            type="text"
+            id="enrollFullName"
+            name="fullName"
+            class="form-input"
+            placeholder="Ví dụ: Nguyễn Mạnh Cường"
+          />
+          <p class="form-error" id="errFullName" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="enrollEmail" class="form-label">Email trường / cá nhân <span class="req-star">*</span></label>
+          <input
+            type="email"
+            id="enrollEmail"
+            name="email"
+            class="form-input"
+            placeholder="Ví dụ: 241001@e.tlu.edu.vn"
+          />
+          <p class="form-error" id="errEmail" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="enrollCourseSelect" class="form-label">Chọn học phần đăng ký <span class="req-star">*</span></label>
+          <select id="enrollCourseSelect" name="courseId" class="form-input">
+            <option value="">-- Chọn khóa học --</option>
+            <option value="1">HKI · Giới hạn, Đạo hàm &amp; Tiếp tuyến</option>
+            <option value="2">HKI · Tích phân xác định &amp; Tổng Riemann</option>
+            <option value="3">HKII · Chuỗi số, Chuỗi Taylor &amp; Luyện thi</option>
+          </select>
+          <p class="form-error" id="errCourseSelect" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="enrollGoal" class="form-label">Mục tiêu điểm số (4.0 – 10.0) <span class="req-star">*</span></label>
+          <input
+            type="number"
+            id="enrollGoal"
+            name="targetScore"
+            class="form-input"
+            min="4"
+            max="10"
+            step="0.5"
+            value="8.5"
+          />
+          <p class="form-error" id="errGoal" hidden></p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-course-syllabus" id="cancelEnrollBtn">Hủy</button>
+          <button type="submit" class="btn btn-course-primary">Xác nhận đăng ký</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Thông báo nổi (Toast) -->
+  <div class="toast-notification" id="coursesToast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/courses.js" defer></script>
+</body>
+</html>
