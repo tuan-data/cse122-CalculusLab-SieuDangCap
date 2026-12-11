@@ -7,23 +7,73 @@
   "courses": [
     {
       "id": 1,
-      "code": "CALC101",
-      "title": "Giải tích 1 — Giới hạn, Đạo hàm & Tích phân một biến",
+      "code": "CALC101-A",
+      "title": "Giới hạn, Đạo hàm & Tiếp tuyến",
       "semester": "HKI",
-      "chaptersCount": 4,
-      "lessonsCount": 14,
+      "semesterBadge": "HKI · Giải tích 1",
+      "accent": "terracotta",
+      "lessonsCount": 12,
+      "exercisesCount": 45,
+      "studentsCount": 320,
+      "metaText": "12 bài giảng · 45 bài tập · 320 SV",
+      "progressPercent": 72,
       "status": "active",
-      "summary": "Nắm vững bản chất hình học của giới hạn, tiếp tuyến đạo hàm và tổng Riemann qua đồ thị động."
+      "summary": "Nắm vững bản chất hình học của giới hạn hàm số, đạo hàm là hệ số góc tiếp tuyến và ứng dụng khảo sát sự biến thiên.",
+      "syllabus": [
+        { "week": "Tuần 1–2", "topic": "Giới hạn dãy số, giới hạn hàm số & khử dạng vô định 0/0, ∞/∞" },
+        { "week": "Tuần 3–4", "topic": "Hàm số liên tục, điểm gián đoạn và định lý giá trị trung gian" },
+        { "week": "Tuần 5–6", "topic": "Đạo hàm, vi phân và mô phỏng đường tiếp tuyến động tại điểm x₀" }
+      ]
     },
     {
       "id": 2,
-      "code": "CALC102",
-      "title": "Giải tích 2 — Chuỗi số, Khai triển Taylor & Hàm nhiều biến",
-      "semester": "HKII",
-      "chaptersCount": 4,
-      "lessonsCount": 12,
+      "code": "CALC101-B",
+      "title": "Tích phân xác định & Tổng Riemann",
+      "semester": "HKI",
+      "semesterBadge": "HKI · Giải tích 1",
+      "accent": "emerald",
+      "lessonsCount": 10,
+      "exercisesCount": 38,
+      "studentsCount": 285,
+      "metaText": "10 bài giảng · 38 bài tập · Mô phỏng Δx",
+      "progressPercent": 45,
       "status": "active",
-      "summary": "Quan sát xấp xỉ đa thức Taylor hội tụ từng bậc và ứng dụng tích phân bội trực quan."
+      "summary": "Thực hành kéo thanh trượt a, b, Δx để quan sát tổng diện tích hình chữ nhật Riemann hội tụ về tích phân xác định.",
+      "syllabus": [
+        { "week": "Tuần 7–8", "topic": "Nguyên hàm, tích phân bất định & phương pháp đổi biến / từng phần" },
+        { "week": "Tuần 9–10", "topic": "Phân hoạch đoạn [a, b], tổng Riemann và công thức Newton–Leibniz" },
+        { "week": "Tuần 11", "topic": "Ứng dụng tích phân tính diện tích hình phẳng & thể tích vật thể tròn xoay" }
+      ]
+    },
+    {
+      "id": 3,
+      "code": "CALC102",
+      "title": "Chuỗi số, Chuỗi Taylor & Luyện thi",
+      "semester": "HKII",
+      "semesterBadge": "HKII · Giải tích 2",
+      "accent": "amber",
+      "lessonsCount": 14,
+      "exercisesCount": 60,
+      "studentsCount": 240,
+      "metaText": "14 bài giảng · 120 Flashcards · 10 Đề thi",
+      "progressPercent": 20,
+      "status": "active",
+      "summary": "Khám phá tiêu chuẩn hội tụ của chuỗi số dương, xấp xỉ đa thức Taylor/Maclaurin và luyện đề bấm giờ toàn màn hình.",
+      "syllabus": [
+        { "week": "Tuần 1–3", "topic": "Chuỗi số dương, tiêu chuẩn D'Alembert, Cauchy và tích phân" },
+        { "week": "Tuần 4–6", "topic": "Chuỗi lũy thừa, bán kính hội tụ và đa thức Taylor xấp xỉ hàm eˣ, sin(x)" },
+        { "week": "Tuần 7–8", "topic": "Ôn tập 120 Flashcards công thức & thi thử 10 đề kiểm tra bấm giờ" }
+      ]
+    }
+  ],
+  "enrollments": [
+    {
+      "id": 1,
+      "courseId": 1,
+      "fullName": "Nguyễn Mạnh Cường",
+      "email": "241001@e.tlu.edu.vn",
+      "targetScore": 8.5,
+      "createdAt": "2026-12-09T14:00:00Z"
     }
   ],
   "chapters": [
