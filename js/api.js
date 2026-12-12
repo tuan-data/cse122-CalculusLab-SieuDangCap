@@ -6,7 +6,7 @@
 (function (global) {
   "use strict";
 
-  const STORAGE_KEY = "calculuslab_mock_db_v1";
+  const STORAGE_KEY = "calculuslab_mock_db_v2";
 
   function resolveDbPath() {
     const inPagesDir = window.location.pathname.replace(/\\/g, "/").includes("/pages/");
@@ -68,8 +68,18 @@
     return data;
   }
 
+  function saveDatabase(nextDb) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextDb));
+    } catch (_err) {
+      /* Ignore storage quota error */
+    }
+    return nextDb;
+  }
+
   global.CalculusApi = {
     loadDatabase,
+    saveDatabase,
     getForcedState
   };
 })(window);
