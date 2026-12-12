@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="CalculusLab — Hệ thống hỗ trợ giảng dạy và học tập trực quan môn Toán cao cấp (Giải tích 1 & 2)."
+  />
+  <title>CalculusLab — Trang chủ giới thiệu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="guest-home-body">
+  <!-- Thanh điều hướng Khách (GuestTopNav) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="Trang chủ CalculusLab">
+        <img
+          src="assets/images/logo.png"
+          alt="Biểu tượng CalculusLab"
+          width="34"
+          height="34"
+          class="brand-logo"
+        />
+        <span class="brand-text">Calculus<span class="brand-accent">Lab</span></span>
+      </a>
+
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobileMenuToggle"
+        aria-label="Mở menu điều hướng"
+        aria-expanded="false"
+        aria-controls="guestPrimaryNav"
+      >
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="guestPrimaryNav" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-link active" aria-current="page">Giới thiệu</a>
+        <a href="pages/courses.html" class="nav-link">Khóa học</a>
+        <a href="pages/gallery.html" class="nav-link">Gallery đồ thị</a>
+        <a href="pages/lesson-view.html" class="nav-link">Học thử miễn phí</a>
+      </nav>
+
+      <div class="header-actions" id="guestHeaderActions">
+        <a href="pages/login.html" class="btn btn-login">Đăng nhập</a>
+        <a href="pages/register.html" class="btn btn-register">Học miễn phí</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nội dung chính Trang chủ (G01 · index.html) -->
+  <main class="home-main">
+    <!-- Khu vực Hero & Đồ thị minh họa tương tác -->
+    <section class="hero-section" aria-labelledby="heroHeading">
+      <div class="hero-copy">
+        <div class="hero-badge">GIẢI TÍCH 1 &amp; 2 · HỌC TRỰC QUAN</div>
+
+        <h1 id="heroHeading" class="hero-heading">
+          Học Giải tích dễ hiểu hơn khi nhìn thấy
+          <span class="hero-highlight">đồ thị chuyển động</span>
+        </h1>
+
+        <p class="hero-description">
+          Tự tay kéo thanh trượt xem tiếp tuyến xoay theo đạo hàm, tổng Riemann hội tụ về tích phân và luyện tập có lời giải tách từng bước.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="pages/lesson-view.html" class="btn btn-cta-primary">Bắt đầu học miễn phí →</a>
+          <a href="pages/gallery.html" class="btn btn-cta-outline">Xem Gallery đồ thị</a>
+        </div>
+      </div>
+
+      <aside class="hero-preview-card" aria-label="Khung xem trước đồ thị Giải tích tương tác">
+        <div class="preview-card-header">
+          <p class="preview-formula">f(x) = 0.25x³ − x + 1.5 &nbsp;&nbsp;·&nbsp;&nbsp; Đồ thị tương tác</p>
+          <button
+            type="button"
+            class="preview-mode-btn"
+            id="toggleInteractiveBtn"
+            hidden
+          >
+            Mô phỏng trực tiếp
+          </button>
+        </div>
+
+        <div class="preview-stage" id="heroGraphStage">
+          <img
+            src="assets/images/hero-graph-preview.svg"
+            alt="Đồ thị hàm số f(x) = 0.25x³ − x + 1.5 kèm miền tổng Riemann và tiếp tuyến"
+            width="612"
+            height="296"
+            class="preview-svg"
+            id="heroStaticSvg"
+          />
+          <canvas
+            id="heroInteractiveCanvas"
+            width="612"
+            height="296"
+            class="preview-canvas"
+            hidden
+            aria-label="Đồ thị Canvas tương tác hàm bậc ba"
+          ></canvas>
+        </div>
+
+        <div class="preview-controls" id="heroSliderControls" hidden>
+          <label for="x0Range" class="slider-label">
+            Điểm tiếp tuyến <span class="math-var">x₀</span> =
+            <strong id="x0ValueText">-0.35</strong>
+          </label>
+          <input
+            type="range"
+            id="x0Range"
+            min="-2.0"
+            max="2.4"
+            step="0.05"
+            value="-0.35"
+          />
+          <span class="slope-output" id="slopeValueText">f′(x₀) = −0.91</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Vùng thông báo trạng thái dữ liệu Mock API (Loading / Empty / Error) -->
+    <div id="homeApiStatus" class="api-status-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- 3 Thẻ điểm nhấn tính năng (Feat_1, Feat_2, Feat_3) -->
+    <section class="features-section" aria-label="Tính năng nổi bật của hệ thống">
+      <div class="features-grid" id="homeFeaturesGrid">
+        <article class="feature-card">
+          <h2 class="feature-title">
+            <span id="lessonCountStat">24+</span> Bài giảng đồ thị động
+          </h2>
+          <p class="feature-text">
+            Kéo thanh trượt a, b, Δx và x₀ trực tiếp trên trình duyệt.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <h2 class="feature-title">
+            <span id="solutionCountStat">180+</span> Bài giải từng bước
+          </h2>
+          <p class="feature-text">
+            Tách bước Trước / Sau rõ ràng kèm video hướng dẫn chi tiết.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <h2 class="feature-title">Phòng thi ảo toàn màn hình</h2>
+          <p class="feature-text">
+            Thi thử bấm giờ với hệ thống giám sát chống gian lận.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chân trang dùng chung (CalculusLabFooter) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img
+          src="assets/images/logo.png"
+          alt=""
+          width="24"
+          height="24"
+          class="footer-logo"
+        />
+        <span class="footer-title">CalculusLab · Giải tích 1–2 (CSE122 BTL-01)</span>
+      </div>
+
+      <p class="footer-credits">
+        Nhóm thực hiện: Nguyễn Mạnh Cường, Doãn Tuấn Anh, Từ Thị Trà My &nbsp;&nbsp;·&nbsp;&nbsp;
+        <a href="pages/courses.html" class="footer-link">Điều khoản</a> ·
+        <a href="pages/gallery.html" class="footer-link">Hỗ trợ</a> · © 2026
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/api.js" defer></script>
+  <script src="js/modules/graph-canvas.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

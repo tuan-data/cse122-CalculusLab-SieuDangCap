@@ -1,0 +1,10 @@
+# CalculusLab — Liên kết Thiết kế & Quản lý Dự án (CSE122 BTL-01)
+
+Figma Design & Prototype:
+https://www.figma.com/design/6sSAhE6WbNBbkRespnJSHX/CalculusLab-%E2%80%94-Demo-UI-UX--CSE122-BTL-01-?node-id=148-2
+
+Trello Kanban Board:
+https://trello.com/b/yuAPr5m4/calculuslabsieudangcap
+
+GitHub Repository:
+https://github.com/tuan-data/cse122-CalculusLab-SieuDangCap
