@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalculusLab — Giảng viên · Chấm bài &amp; Nhận xét</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body class="app-shell-body">
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+    <aside class="cozy-sidebar" id="appSidebar" aria-label="Menu điều hướng hệ thống">
+      <a href="../index.html" class="sidebar-brand">
+        <span class="sidebar-logo-box"><img src="../assets/images/logo.png" alt="CalculusLab" width="34" height="34" class="sidebar-logo-img" /></span>
+        <span class="sidebar-brand-text">Calculus<span class="sidebar-brand-accent">Lab</span></span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="../index.html" class="sidebar-link"><img src="../assets/icons/nav-overview.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Tổng quan</span></a>
+        <a href="lesson-view.html" class="sidebar-link"><img src="../assets/icons/nav-lesson.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Học bài &amp; Đồ thị</span></a>
+        <a href="practice.html" class="sidebar-link"><img src="../assets/icons/nav-practice.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Luyện tập</span></a>
+        <a href="exam-taking.html" class="sidebar-link"><img src="../assets/icons/nav-exam.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Phòng thi ảo</span></a>
+        <a href="flashcards.html" class="sidebar-link"><img src="../assets/icons/nav-flashcards.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Flashcards</span></a>
+        <a href="courses.html" class="sidebar-link"><img src="../assets/icons/nav-courses.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Khóa học</span></a>
+        <a href="gallery.html" class="sidebar-link"><img src="../assets/icons/nav-gallery.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Gallery đồ thị</span></a>
+        <a href="my-progress.html" class="sidebar-link"><img src="../assets/icons/nav-progress.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Bảng điểm</span></a>
+        <a href="lesson-editor.html" class="sidebar-link active" aria-current="page"><img src="../assets/icons/nav-lecturer.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Giảng viên</span></a>
+        <a href="admin-dashboard.html" class="sidebar-link"><img src="../assets/icons/nav-admin.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Quản trị</span></a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-streak"><span class="streak-label">Vai trò</span><strong class="streak-value">Giảng viên</strong></div>
+    </aside>
+
+    <div class="app-workspace">
+      <header class="cozy-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-toggle app-sidebar-toggle" id="sidebarToggleBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="appSidebar">
+            <span class="hamburger-bar"></span><span class="hamburger-bar"></span><span class="hamburger-bar"></span>
+          </button>
+          <div><strong style="font-size:15px;">Cổng Giảng viên · Chấm bài &amp; Phản hồi</strong></div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn-sm" id="resetMockDbBtn">↻ Khôi phục dữ liệu mẫu</button>
+          <button type="button" class="theme-switch" id="themeToggleBtn" aria-label="Đổi giao diện Sáng/Tối" aria-pressed="false">
+            <span class="theme-knob"><img src="../assets/icons/icon-sun.svg" alt="" width="14" height="14" /></span>
+            <span class="theme-moon"><img src="../assets/icons/icon-moon.svg" alt="" width="13" height="13" /></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace-main">
+        <nav class="lecturer-subnav" aria-label="Điều hướng chức năng Giảng viên">
+          <div class="lecturer-tabs">
+            <a href="lesson-editor.html" class="lecturer-tab">Soạn bài giảng</a>
+            <a href="question-bank.html" class="lecturer-tab">Ngân hàng câu hỏi</a>
+            <a href="assignment-manager.html" class="lecturer-tab">Bài tập &amp; Đề thi</a>
+            <a href="grading.html" class="lecturer-tab active" aria-current="page">Chấm bài</a>
+            <a href="class-stats.html" class="lecturer-tab">Thống kê lớp</a>
+          </div>
+          <button type="button" class="btn btn-course-primary" id="openNewSubBtn" style="height:36px;flex:none;">+ Thêm bài nộp mẫu</button>
+        </nav>
+
+        <div class="api-status-banner" id="lecturerApiStatus" hidden></div>
+
+        <section class="metric-row--4" aria-label="Tổng quan chấm bài">
+          <div class="metric-box">
+            <span>Tổng bài nộp</span>
+            <strong id="statSubTotal">0</strong>
+          </div>
+          <div class="metric-box">
+            <span>Chờ chấm điểm</span>
+            <strong id="statSubPending" style="color:var(--color-amber-tangent);">0</strong>
+          </div>
+          <div class="metric-box">
+            <span>Đã chấm</span>
+            <strong id="statSubGraded" style="color:var(--color-teal-integral);">0</strong>
+          </div>
+          <div class="metric-box">
+            <span>Điểm trung bình</span>
+            <strong id="statSubAvg">0.0</strong>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="lecturer-toolbar" style="margin-bottom:16px;">
+            <h1 class="workspace-title" style="font-size:18px;margin:0;">Danh sách bài nộp của sinh viên</h1>
+            <div class="lecturer-filters">
+              <select id="filterSubAssign" class="form-input" style="height:36px;width:auto;" aria-label="Lọc theo bài tập">
+                <option value="all">Tất cả bài tập</option>
+              </select>
+              <select id="filterSubStatus" class="form-input" style="height:36px;width:auto;" aria-label="Lọc theo trạng thái">
+                <option value="all">Mọi trạng thái</option>
+                <option value="pending">Chờ chấm</option>
+                <option value="graded">Đã chấm</option>
+              </select>
+              <input type="search" id="filterSubSearch" class="form-input" style="height:36px;width:200px;" placeholder="Tìm tên sinh viên..." aria-label="Tìm sinh viên" />
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Sinh viên</th>
+                  <th>Bài tập</th>
+                  <th>Thời gian nộp</th>
+                  <th>Trạng thái</th>
+                  <th>Điểm</th>
+                  <th>Nhận xét</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="gradingTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="workspace-footer">
+          <div class="footer-brand">
+            <img src="../assets/images/logo.png" alt="" width="24" height="24" class="footer-logo" />
+            <span class="footer-title">CalculusLab · Phân hệ Giảng viên (CSE122 BTL-01)</span>
+          </div>
+          <p class="footer-credits">Nhóm thực hiện: Nguyễn Mạnh Cường, Doãn Tuấn Anh, Từ Thị Trà My · © 2026</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Chấm bài / Sửa điểm -->
+  <div class="modal-backdrop" id="gradeModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width:560px;max-height:92vh;overflow-y:auto;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="gradeModalTitle">Chấm bài sinh viên</h2>
+          <p class="modal-subtitle" id="gradeModalSub">Nhập điểm số (0 – 10) và nhận xét chi tiết.</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeGradeModal" aria-label="Đóng">✕</button>
+      </div>
+
+      <form id="gradeForm" novalidate>
+        <input type="hidden" id="gradeSubIdInput" />
+
+        <div id="newSubFields" hidden>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="subStudentSelect" class="form-label">Sinh viên</label>
+              <select id="subStudentSelect" class="form-input"></select>
+            </div>
+            <div class="form-field">
+              <label for="subAssignSelect" class="form-label">Bài tập</label>
+              <select id="subAssignSelect" class="form-input"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="gradeAnswerPreview" class="form-label">Bài làm của sinh viên</label>
+          <textarea id="gradeAnswerPreview" class="form-textarea" placeholder="Nội dung bài làm của sinh viên..."></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="gradeScoreInput" class="form-label">Điểm số (0.0 – 10.0) *</label>
+          <input type="number" id="gradeScoreInput" class="form-input" min="0" max="10" step="0.1" placeholder="VD: 8.5" required />
+          <p class="form-error" id="gradeScoreErr" hidden>Điểm số phải nằm trong khoảng từ 0 đến 10.</p>
+        </div>
+
+        <div class="form-field">
+          <label for="gradeFeedbackInput" class="form-label">Nhận xét của giảng viên</label>
+          <textarea id="gradeFeedbackInput" class="form-textarea" placeholder="Nhập phản hồi cho sinh viên..."></textarea>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;" id="quickFeedbackChips">
+            <button type="button" class="btn-sm" data-quick-fb="Trình bày logic, bước biến đổi chính xác.">+ Trình bày tốt</button>
+            <button type="button" class="btn-sm" data-quick-fb="Cần kiểm tra lại bước tính đạo hàm và điều kiện xác định.">+ Lưu ý đạo hàm</button>
+            <button type="button" class="btn-sm" data-quick-fb="Hướng làm đúng nhưng còn nhầm dấu ở bước kết luận.">+ Nhầm dấu kết luận</button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-course-syllabus" id="cancelGradeModal">Hủy</button>
+          <button type="submit" class="btn btn-course-primary">Lưu điểm &amp; Nhận xét</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận xóa -->
+  <div class="modal-backdrop" id="deleteSubModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width:420px;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Xác nhận xóa bài nộp</h2>
+          <p class="modal-subtitle" id="deleteSubDesc">Bạn chắc chắn muốn xóa bản ghi bài nộp này?</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeDeleteSubModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-course-syllabus" id="cancelDeleteSubBtn">Hủy</button>
+        <button type="button" class="btn btn-course-primary" id="confirmDeleteSubBtn" style="background-color:var(--color-rose-alert);border-color:var(--color-rose-alert);">Xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-notification" id="appToast" role="status" aria-live="polite" hidden></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/shell.js" defer></script>
+  <script src="../js/modules/lecturer-common.js" defer></script>
+  <script src="../js/modules/grading.js" defer></script>
+</body>
+</html>

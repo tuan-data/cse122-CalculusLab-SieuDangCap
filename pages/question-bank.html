@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalculusLab — Giảng viên · Ngân hàng câu hỏi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body class="app-shell-body">
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+    <aside class="cozy-sidebar" id="appSidebar" aria-label="Menu điều hướng hệ thống">
+      <a href="../index.html" class="sidebar-brand">
+        <span class="sidebar-logo-box"><img src="../assets/images/logo.png" alt="CalculusLab" width="34" height="34" class="sidebar-logo-img" /></span>
+        <span class="sidebar-brand-text">Calculus<span class="sidebar-brand-accent">Lab</span></span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="../index.html" class="sidebar-link"><img src="../assets/icons/nav-overview.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Tổng quan</span></a>
+        <a href="lesson-view.html" class="sidebar-link"><img src="../assets/icons/nav-lesson.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Học bài &amp; Đồ thị</span></a>
+        <a href="practice.html" class="sidebar-link"><img src="../assets/icons/nav-practice.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Luyện tập</span></a>
+        <a href="exam-taking.html" class="sidebar-link"><img src="../assets/icons/nav-exam.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Phòng thi ảo</span></a>
+        <a href="flashcards.html" class="sidebar-link"><img src="../assets/icons/nav-flashcards.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Flashcards</span></a>
+        <a href="courses.html" class="sidebar-link"><img src="../assets/icons/nav-courses.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Khóa học</span></a>
+        <a href="gallery.html" class="sidebar-link"><img src="../assets/icons/nav-gallery.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Gallery đồ thị</span></a>
+        <a href="my-progress.html" class="sidebar-link"><img src="../assets/icons/nav-progress.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Bảng điểm</span></a>
+        <a href="lesson-editor.html" class="sidebar-link active" aria-current="page"><img src="../assets/icons/nav-lecturer.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Giảng viên</span></a>
+        <a href="admin-dashboard.html" class="sidebar-link"><img src="../assets/icons/nav-admin.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Quản trị</span></a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-streak"><span class="streak-label">Vai trò</span><strong class="streak-value">Giảng viên</strong></div>
+    </aside>
+
+    <div class="app-workspace">
+      <header class="cozy-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-toggle app-sidebar-toggle" id="sidebarToggleBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="appSidebar">
+            <span class="hamburger-bar"></span><span class="hamburger-bar"></span><span class="hamburger-bar"></span>
+          </button>
+          <div><strong style="font-size:15px;">Cổng Giảng viên · Ngân hàng câu hỏi</strong></div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn-sm" id="resetMockDbBtn">↻ Khôi phục dữ liệu mẫu</button>
+          <button type="button" class="theme-switch" id="themeToggleBtn" aria-label="Đổi giao diện Sáng/Tối" aria-pressed="false">
+            <span class="theme-knob"><img src="../assets/icons/icon-sun.svg" alt="" width="14" height="14" /></span>
+            <span class="theme-moon"><img src="../assets/icons/icon-moon.svg" alt="" width="13" height="13" /></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace-main">
+        <nav class="lecturer-subnav" aria-label="Điều hướng chức năng Giảng viên">
+          <div class="lecturer-tabs">
+            <a href="lesson-editor.html" class="lecturer-tab">Soạn bài giảng</a>
+            <a href="question-bank.html" class="lecturer-tab active" aria-current="page">Ngân hàng câu hỏi</a>
+            <a href="assignment-manager.html" class="lecturer-tab">Bài tập &amp; Đề thi</a>
+            <a href="grading.html" class="lecturer-tab">Chấm bài</a>
+            <a href="class-stats.html" class="lecturer-tab">Thống kê lớp</a>
+          </div>
+          <button type="button" class="btn btn-course-primary" id="openAddQuestionBtn" style="height:36px;flex:none;">+ Thêm câu hỏi</button>
+        </nav>
+
+        <div class="api-status-banner" id="lecturerApiStatus" hidden></div>
+
+        <section class="panel-card">
+          <div class="lecturer-toolbar" style="margin-bottom:16px;">
+            <div>
+              <h1 class="workspace-title" style="font-size:18px;margin:0;">Kho câu hỏi Giải tích (<span id="questionCountLabel">0</span>)</h1>
+              <p class="workspace-subtitle" style="margin:4px 0 0;">Đồng bộ trực tiếp với trang Luyện tập &amp; tạo đề kiểm tra của Sinh viên.</p>
+            </div>
+            <div class="lecturer-filters">
+              <select id="filterQType" class="form-input" style="height:36px;width:auto;" aria-label="Lọc loại câu hỏi">
+                <option value="all">Mọi hình thức</option>
+                <option value="trac_nghiem">Trắc nghiệm</option>
+                <option value="tu_luan">Tự luận</option>
+              </select>
+              <select id="filterQDiff" class="form-input" style="height:36px;width:auto;" aria-label="Lọc độ khó">
+                <option value="all">Mọi độ khó</option>
+                <option value="co_ban">Cơ bản</option>
+                <option value="trung_binh">Trung bình</option>
+                <option value="nang_cao">Nâng cao</option>
+              </select>
+              <input type="search" id="filterQSearch" class="form-input" style="height:36px;width:210px;" placeholder="Tìm nội dung câu hỏi..." aria-label="Tìm câu hỏi" />
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Nội dung câu hỏi</th>
+                  <th>Bài giảng</th>
+                  <th>Loại</th>
+                  <th>Độ khó</th>
+                  <th>Đáp án</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="questionTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="workspace-footer">
+          <div class="footer-brand">
+            <img src="../assets/images/logo.png" alt="" width="24" height="24" class="footer-logo" />
+            <span class="footer-title">CalculusLab · Phân hệ Giảng viên (CSE122 BTL-01)</span>
+          </div>
+          <p class="footer-credits">Nhóm thực hiện: Nguyễn Mạnh Cường, Doãn Tuấn Anh, Từ Thị Trà My · © 2026</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa câu hỏi -->
+  <div class="modal-backdrop" id="questionModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="questionModalTitle" style="max-width:620px;max-height:92vh;overflow-y:auto;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="questionModalTitle">Thêm câu hỏi mới</h2>
+          <p class="modal-subtitle">Hỗ trợ công thức LaTeX ($...$) và lời giải từng bước.</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeQuestionModalBtn" aria-label="Đóng">✕</button>
+      </div>
+
+      <form id="questionForm" novalidate>
+        <input type="hidden" id="qIdInput" />
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="qLessonSelect" class="form-label">Bài giảng liên kết</label>
+            <select id="qLessonSelect" class="form-input"></select>
+          </div>
+          <div class="form-field">
+            <label for="qTypeSelect" class="form-label">Loại câu hỏi</label>
+            <select id="qTypeSelect" class="form-input">
+              <option value="trac_nghiem">Trắc nghiệm</option>
+              <option value="tu_luan">Tự luận</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="qDiffSelect" class="form-label">Độ khó</label>
+            <select id="qDiffSelect" class="form-input">
+              <option value="co_ban">Cơ bản</option>
+              <option value="trung_binh">Trung bình</option>
+              <option value="nang_cao">Nâng cao</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="qStatusSelect" class="form-label">Trạng thái</label>
+            <select id="qStatusSelect" class="form-input">
+              <option value="active">Đang sử dụng (active)</option>
+              <option value="hidden">Tạm ẩn (hidden)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="qContentInput" class="form-label">Nội dung câu hỏi *</label>
+          <textarea id="qContentInput" class="form-textarea" placeholder="VD: Tính giới hạn $\lim_{x \to 2} \frac{x^2 - 4}{x - 2}$" required></textarea>
+          <p class="form-error" id="qContentErr" hidden>Vui lòng nhập nội dung câu hỏi.</p>
+          <div class="katex-preview-box" id="qContentPreview">Xem trước công thức câu hỏi...</div>
+        </div>
+
+        <div id="qOptionsGroup" class="form-field">
+          <label class="form-label">4 phương án trắc nghiệm (A, B, C, D)</label>
+          <div class="form-row-2">
+            <input type="text" id="qOpt0" class="form-input" placeholder="Đáp án A" />
+            <input type="text" id="qOpt1" class="form-input" placeholder="Đáp án B" />
+            <input type="text" id="qOpt2" class="form-input" placeholder="Đáp án C" />
+            <input type="text" id="qOpt3" class="form-input" placeholder="Đáp án D" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="qAnswerInput" class="form-label">Đáp án đúng *</label>
+          <input type="text" id="qAnswerInput" class="form-input" placeholder="Nhập chính xác giá trị đáp án đúng" required />
+          <p class="form-error" id="qAnswerErr" hidden>Vui lòng nhập đáp án đúng.</p>
+        </div>
+
+        <div class="form-field">
+          <label for="qStepsInput" class="form-label">Lời giải từng bước (mỗi dòng 1 bước)</label>
+          <textarea id="qStepsInput" class="form-textarea" placeholder="Bước 1: ...&#10;Bước 2: ...&#10;Bước 3: ..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-course-syllabus" id="cancelQuestionModalBtn">Hủy</button>
+          <button type="submit" class="btn btn-course-primary">Lưu câu hỏi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận xóa -->
+  <div class="modal-backdrop" id="deleteQuestionModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width:420px;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Xác nhận xóa câu hỏi</h2>
+          <p class="modal-subtitle" id="deleteQuestionDesc">Câu hỏi sẽ bị xóa khỏi ngân hàng.</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeDeleteQModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-course-syllabus" id="cancelDeleteQBtn">Hủy</button>
+        <button type="button" class="btn btn-course-primary" id="confirmDeleteQBtn" style="background-color:var(--color-rose-alert);border-color:var(--color-rose-alert);">Xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-notification" id="appToast" role="status" aria-live="polite" hidden></div>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer crossorigin="anonymous"></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/shell.js" defer></script>
+  <script src="../js/modules/lecturer-common.js" defer></script>
+  <script src="../js/modules/question-bank.js" defer></script>
+</body>
+</html>

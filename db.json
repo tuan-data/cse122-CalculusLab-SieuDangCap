@@ -79,8 +79,8 @@
   "chapters": [
     { "id": 1, "courseId": 1, "order": 1, "title": "Chương 1 · Giới hạn & Liên tục", "status": "active" },
     { "id": 2, "courseId": 1, "order": 2, "title": "Chương 2 · Đạo hàm & Tiếp tuyến", "status": "active" },
-    { "id": 3, "courseId": 1, "order": 3, "title": "Chương 3 · Tích phân & Tổng Riemann", "status": "active" },
-    { "id": 4, "courseId": 2, "order": 1, "title": "Chương 4 · Chuỗi số & Khai triển Taylor", "status": "active" }
+    { "id": 3, "courseId": 2, "order": 1, "title": "Chương 3 · Tích phân & Tổng Riemann", "status": "active" },
+    { "id": 4, "courseId": 3, "order": 1, "title": "Chương 4 · Chuỗi số & Khai triển Taylor", "status": "active" }
   ],
   "lessons": [
     {
@@ -88,7 +88,8 @@
       "courseId": 1,
       "chapterId": 1,
       "title": "Giới hạn hàm số và ý nghĩa hình học",
-      "formula": "0.5*x*x - 1",
+      "formula": "sin(x) / x",
+      "latexNote": "Giới hạn cơ bản: $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$.",
       "hasGraph": true,
       "durationMin": 20,
       "status": "published"
@@ -98,19 +99,32 @@
       "courseId": 1,
       "chapterId": 2,
       "title": "Đạo hàm và hệ số góc đường tiếp tuyến",
-      "formula": "0.25*x*x*x - x + 1.5",
+      "formula": "0.25*x^3 - x + 1.5",
+      "latexNote": "Hệ số góc tiếp tuyến tại $x_0$: $k = f'(x_0) = \\lim_{\\Delta x \\to 0} \\frac{f(x_0+\\Delta x)-f(x_0)}{\\Delta x}$.",
       "hasGraph": true,
       "durationMin": 25,
       "status": "published"
     },
     {
       "id": 3,
-      "courseId": 1,
+      "courseId": 2,
       "chapterId": 3,
       "title": "Tổng Riemann hội tụ về tích phân xác định",
-      "formula": "0.25*x*x*x - x + 1.5",
+      "formula": "-0.3*x^2 + x + 1",
+      "latexNote": "Tích phân xác định: $\\int_a^b f(x)\\,dx = \\lim_{\\Delta x \\to 0} \\sum_{i=1}^n f(x_i^*)\\Delta x$.",
       "hasGraph": true,
       "durationMin": 30,
+      "status": "published"
+    },
+    {
+      "id": 4,
+      "courseId": 3,
+      "chapterId": 4,
+      "title": "Khai triển chuỗi Taylor và xấp xỉ đa thức",
+      "formula": "1 + x + x^2/2 + x^3/6",
+      "latexNote": "Đa thức Taylor bậc 3 quanh $x=0$ của $e^x$: $P_3(x) = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!}$.",
+      "hasGraph": true,
+      "durationMin": 35,
       "status": "published"
     }
   ],
@@ -128,6 +142,22 @@
       "lessonId": 2,
       "title": "Viết phương trình tiếp tuyến của đồ thị bậc ba",
       "difficulty": "trung_binh",
+      "type": "tu_luan",
+      "status": "open"
+    },
+    {
+      "id": 3,
+      "lessonId": 3,
+      "title": "Tính tổng Riemann trên đoạn [0, 3]",
+      "difficulty": "trung_binh",
+      "type": "trac_nghiem",
+      "status": "open"
+    },
+    {
+      "id": 4,
+      "lessonId": 4,
+      "title": "Xấp xỉ hàm eˣ bằng đa thức Taylor bậc 3",
+      "difficulty": "nang_cao",
       "type": "tu_luan",
       "status": "open"
     }
@@ -161,6 +191,34 @@
         "Bước 3: Kết luận hệ số góc tiếp tuyến tại x₀ = 2 là k = 2."
       ],
       "status": "active"
+    },
+    {
+      "id": 3,
+      "lessonId": 3,
+      "type": "trac_nghiem",
+      "difficulty": "co_ban",
+      "content": "Giá trị tích phân xác định ∫₀¹ x² dx bằng bao nhiêu?",
+      "options": ["1/2", "1/3", "1/4", "1"],
+      "answer": "1/3",
+      "steps": [
+        "Bước 1: Tìm nguyên hàm F(x) = x³ / 3.",
+        "Bước 2: Áp dụng công thức Newton–Leibniz: F(1) − F(0) = 1/3 − 0 = 1/3."
+      ],
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "lessonId": 4,
+      "type": "trac_nghiem",
+      "difficulty": "nang_cao",
+      "content": "Hệ số của x³ trong khai triển Maclaurin của hàm f(x) = eˣ là:",
+      "options": ["1/2", "1/3", "1/6", "1/24"],
+      "answer": "1/6",
+      "steps": [
+        "Bước 1: Công thức Maclaurin: f(x) = ∑ [f⁽ⁿ⁾(0) / n!] · xⁿ.",
+        "Bước 2: Với f(x) = eˣ thì f⁽³⁾(0) = 1 và 3! = 6, nên hệ số của x³ là 1/6."
+      ],
+      "status": "active"
     }
   ],
   "flashcards": [
@@ -177,6 +235,20 @@
       "front": "Định nghĩa tích phân xác định qua tổng Riemann",
       "back": "∫[a→b] f(x) dx = lim (Δx → 0) ∑ f(xᵢ*) · Δx",
       "example": "Khi chia nhỏ bước Δx, tổng diện tích các hình chữ nhật hội tụ về diện tích dưới đường cong."
+    },
+    {
+      "id": 3,
+      "topic": "Giới hạn",
+      "front": "Giới hạn lượng giác cơ bản lim (x → 0) sin(x)/x",
+      "back": "lim (x → 0) sin(x) / x = 1 (với x tính theo radian).",
+      "example": "Suy ra lim (x → 0) sin(3x) / x = 3."
+    },
+    {
+      "id": 4,
+      "topic": "Chuỗi Taylor",
+      "front": "Khai triển Maclaurin của hàm mũ eˣ",
+      "back": "eˣ = 1 + x + x²/2! + x³/3! + ... + xⁿ/n! + ...",
+      "example": "Xấp xỉ bậc 3 tại x = 1: P₃(1) = 1 + 1 + 0.5 + 0.167 = 2.667."
     }
   ],
   "galleryGraphs": [
@@ -290,15 +362,60 @@
       "id": 1,
       "studentId": 10,
       "assignmentId": 1,
+      "answerText": "Phân tích tử số x² − 4 = (x − 2)(x + 2), rút gọn (x − 2) với x ≠ 2, thay x = 2 được 4.",
       "score": 8.5,
       "feedback": "Trình bày bước rút gọn nhân tử rõ ràng.",
       "status": "graded",
       "submittedAt": "2026-12-08T14:20:00Z"
+    },
+    {
+      "id": 2,
+      "studentId": 11,
+      "assignmentId": 1,
+      "answerText": "Áp dụng quy tắc L'Hôpital: đạo hàm tử 2x, mẫu 1, tại x = 2 kết quả là 4.",
+      "score": null,
+      "feedback": "",
+      "status": "pending",
+      "submittedAt": "2026-12-10T09:15:00Z"
+    },
+    {
+      "id": 3,
+      "studentId": 12,
+      "assignmentId": 2,
+      "answerText": "f'(x) = 0.75x² − 1 => f'(2) = 2, f(2) = 1.5. Tiếp tuyến y = 2(x − 2) + 1.5.",
+      "score": 9.5,
+      "feedback": "Chính xác cả hệ số góc và phương trình tiếp tuyến.",
+      "status": "graded",
+      "submittedAt": "2026-12-10T16:40:00Z"
+    },
+    {
+      "id": 4,
+      "studentId": 13,
+      "assignmentId": 2,
+      "answerText": "Tính nhầm f'(2) = 3 nên phương trình tiếp tuyến bị sai hệ số góc.",
+      "score": 4.5,
+      "feedback": "Cần kiểm tra lại đạo hàm của 0.25x³ là 0.75x².",
+      "status": "graded",
+      "submittedAt": "2026-12-11T08:05:00Z"
+    },
+    {
+      "id": 5,
+      "studentId": 14,
+      "assignmentId": 1,
+      "answerText": "Rút gọn (x² − 4)/(x − 2) = x + 2 → lim = 4.",
+      "score": null,
+      "feedback": "",
+      "status": "pending",
+      "submittedAt": "2026-12-11T11:30:00Z"
     }
   ],
   "users": [
     { "id": 1, "fullName": "Từ Thị Trà My", "email": "admin@calculuslab.edu.vn", "role": "admin", "status": "active" },
     { "id": 2, "fullName": "Doãn Tuấn Anh", "email": "lecturer@calculuslab.edu.vn", "role": "lecturer", "status": "active" },
-    { "id": 10, "fullName": "Nguyễn Mạnh Cường", "email": "student@calculuslab.edu.vn", "role": "student", "status": "active" }
+    { "id": 10, "fullName": "Nguyễn Mạnh Cường", "email": "student@calculuslab.edu.vn", "role": "student", "status": "active" },
+    { "id": 11, "fullName": "Lê Minh Hoàng", "email": "241002@e.tlu.edu.vn", "role": "student", "status": "active" },
+    { "id": 12, "fullName": "Phạm Thu Hà", "email": "241003@e.tlu.edu.vn", "role": "student", "status": "active" },
+    { "id": 13, "fullName": "Trần Quốc Bảo", "email": "241004@e.tlu.edu.vn", "role": "student", "status": "active" },
+    { "id": 14, "fullName": "Vũ Ngọc Ánh", "email": "241005@e.tlu.edu.vn", "role": "student", "status": "active" }
   ]
 }
