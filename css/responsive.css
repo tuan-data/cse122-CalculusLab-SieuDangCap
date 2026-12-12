@@ -361,7 +361,24 @@
 
   .gallery-grid,
   .lesson-layout,
-  .exam-grid {
+  .exam-grid,
+  .stats-charts-grid,
+  .form-row-2 {
     grid-template-columns: 1fr;
+  }
+
+  .metric-row--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lecturer-tabs {
+    width: 100%;
+  }
+
+  .lecturer-tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 12px;
+    padding: 0 10px;
   }
 }

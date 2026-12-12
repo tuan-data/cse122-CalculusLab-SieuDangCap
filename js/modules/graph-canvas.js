@@ -43,6 +43,53 @@
     }
   };
 
+  function compileCustomFormula(rawExpr) {
+    const cleaned = String(rawExpr || "").trim();
+    if (!cleaned || !/^[0-9xX+\-*/^().,\sA-Za-z_]+$/.test(cleaned)) {
+      return null;
+    }
+    const jsExpr = cleaned
+      .replace(/\^/g, "**")
+      .replace(/\bln\s*\(/gi, "Math.log(")
+      .replace(/\blog\s*\(/gi, "Math.log10(")
+      .replace(/\b(sin|cos|tan|asin|acos|atan|sqrt|abs|exp|floor|ceil|round|pow|min|max)\s*\(/gi, function (_m, fn) {
+        return "Math." + fn.toLowerCase() + "(";
+      })
+      .replace(/\bpi\b/gi, "Math.PI")
+      .replace(/\be\b/g, "Math.E")
+      .replace(/\bX\b/g, "x");
+
+    try {
+      const fn = new Function("x", "\"use strict\"; return (" + jsExpr + ");");
+      const testVal = fn(1);
+      if (typeof testVal !== "number") return null;
+      return {
+        label: "f(x) = " + cleaned,
+        fn: function (x) {
+          try {
+            const v = fn(x);
+            return Number.isFinite(v) ? v : NaN;
+          } catch (_e) {
+            return NaN;
+          }
+        },
+        dfn: function (x) {
+          const h = 1e-4;
+          try {
+            const y1 = fn(x + h);
+            const y0 = fn(x - h);
+            if (!Number.isFinite(y1) || !Number.isFinite(y0)) return NaN;
+            return (y1 - y0) / (2 * h);
+          } catch (_e) {
+            return NaN;
+          }
+        }
+      };
+    } catch (_err) {
+      return null;
+    }
+  }
+
   function evalCubic(x) { return FUNCTIONS.cubic.fn(x); }
   function evalCubicDerivative(x) { return FUNCTIONS.cubic.dfn(x); }
 
@@ -60,6 +107,7 @@
 
     const state = {
       funcKey: options.funcKey || "cubic",
+      customFormula: options.customFormula || "",
       xMin: options.xMin !== undefined ? options.xMin : -1.6,
       xMax: options.xMax !== undefined ? options.xMax : 3.4,
       yMin: options.yMin !== undefined ? options.yMin : -0.45,
@@ -89,8 +137,16 @@
       return state.xMin + ((px - pad.left) / plotW) * (state.xMax - state.xMin);
     }
 
+    function resolveFunctionObj() {
+      if (state.funcKey === "custom" && state.customFormula) {
+        const compiled = compileCustomFormula(state.customFormula);
+        if (compiled) return compiled;
+      }
+      return FUNCTIONS[state.funcKey] || FUNCTIONS.cubic;
+    }
+
     function render() {
-      const fObj = FUNCTIONS[state.funcKey] || FUNCTIONS.cubic;
+      const fObj = resolveFunctionObj();
       ctx.save();
       ctx.scale(dpr, dpr);
 
@@ -310,6 +366,7 @@
 
   global.CalculusGraphEngine = {
     FUNCTIONS,
+    compileCustomFormula,
     evalCubic,
     evalCubicDerivative,
     createHeroGraph: createGraph,
