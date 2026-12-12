@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalculusLab — Bảng điểm &amp; Tiến độ của tôi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body class="app-shell-body">
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+    <aside class="cozy-sidebar" id="appSidebar" aria-label="Menu điều hướng hệ thống">
+      <a href="../index.html" class="sidebar-brand">
+        <span class="sidebar-logo-box"><img src="../assets/images/logo.png" alt="CalculusLab" width="34" height="34" class="sidebar-logo-img" /></span>
+        <span class="sidebar-brand-text">Calculus<span class="sidebar-brand-accent">Lab</span></span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="../index.html" class="sidebar-link"><img src="../assets/icons/nav-overview.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Tổng quan</span></a>
+        <a href="lesson-view.html" class="sidebar-link"><img src="../assets/icons/nav-lesson.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Học bài &amp; Đồ thị</span></a>
+        <a href="practice.html" class="sidebar-link"><img src="../assets/icons/nav-practice.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Luyện tập</span></a>
+        <a href="exam-taking.html" class="sidebar-link"><img src="../assets/icons/nav-exam.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Phòng thi ảo</span></a>
+        <a href="flashcards.html" class="sidebar-link"><img src="../assets/icons/nav-flashcards.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Flashcards</span></a>
+        <a href="courses.html" class="sidebar-link"><img src="../assets/icons/nav-courses.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Khóa học</span></a>
+        <a href="gallery.html" class="sidebar-link"><img src="../assets/icons/nav-gallery.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Gallery đồ thị</span></a>
+        <a href="my-progress.html" class="sidebar-link active" aria-current="page"><img src="../assets/icons/nav-progress.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Bảng điểm</span></a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-streak"><span class="streak-label">Streak</span><strong class="streak-value">5 ngày</strong></div>
+    </aside>
+
+    <div class="app-workspace">
+      <header class="cozy-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-toggle app-sidebar-toggle" id="sidebarToggleBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="appSidebar">
+            <span class="hamburger-bar"></span><span class="hamburger-bar"></span><span class="hamburger-bar"></span>
+          </button>
+          <strong style="font-size:15px;">Bảng điểm &amp; Tiến độ học tập · Nguyễn Mạnh Cường</strong>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="theme-switch" id="themeToggleBtn" aria-label="Đổi giao diện Sáng/Tối" aria-pressed="false">
+            <span class="theme-knob"><img src="../assets/icons/icon-sun.svg" alt="" width="14" height="14" /></span>
+            <span class="theme-moon"><img src="../assets/icons/icon-moon.svg" alt="" width="13" height="13" /></span>
+          </button>
+          <a href="exam-taking.html" class="topbar-quick-btn">Thi thử ngay</a>
+          <span class="topbar-avatar">NC</span>
+        </div>
+      </header>
+
+      <main class="workspace-main">
+        <section class="features-grid" aria-label="Chỉ số tổng quan">
+          <article class="panel-card">
+            <span style="font-size:12.5px;color:var(--color-stone-500);">Điểm ước tính</span>
+            <h2 id="progEstScore" style="margin:8px 0 0;font-size:28px;color:var(--color-terracotta-dark);">8.6 / 10</h2>
+          </article>
+          <article class="panel-card">
+            <span style="font-size:12.5px;color:var(--color-stone-500);">Độ chính xác</span>
+            <h2 id="progAccuracy" style="margin:8px 0 0;font-size:28px;color:#059669;">84%</h2>
+          </article>
+          <article class="panel-card">
+            <span style="font-size:12.5px;color:var(--color-stone-500);">Điểm tích lũy (XP)</span>
+            <h2 id="progXp" style="margin:8px 0 0;font-size:28px;color:var(--color-espresso-900);">4,841 XP</h2>
+          </article>
+        </section>
+
+        <section class="lesson-layout" aria-label="Chi tiết tiến độ và lịch sử điểm">
+          <div class="panel-card">
+            <h2 style="margin:0 0 14px;font-size:17px;">Tiến độ theo chương Giải tích 1–2</h2>
+            <div id="progChaptersList" style="display:flex;flex-direction:column;gap:14px;"></div>
+          </div>
+
+          <div class="panel-card">
+            <h2 style="margin:0 0 14px;font-size:17px;">Lịch sử nộp bài &amp; Điểm số</h2>
+            <div style="overflow-x:auto;">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Bài kiểm tra / Bài tập</th><th>Điểm</th><th>Trạng thái</th></tr>
+                </thead>
+                <tbody id="progSubmissionsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <footer class="workspace-footer">
+          <div class="footer-brand">
+            <img src="../assets/images/logo.png" alt="" width="24" height="24" class="footer-logo" />
+            <span class="footer-title">CalculusLab · Giải tích 1–2 (CSE122 BTL-01)</span>
+          </div>
+          <p class="footer-credits">Nhóm thực hiện: Nguyễn Mạnh Cường, Doãn Tuấn Anh, Từ Thị Trà My · © 2026</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/shell.js" defer></script>
+  <script src="../js/modules/progress.js" defer></script>
+</body>
+</html>
