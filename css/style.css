@@ -1754,26 +1754,51 @@ input {
 
 .form-textarea {
   width: 100%;
-  min-height: 86px;
-  padding: 10px 12px;
+  min-height: 92px;
+  padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
+  border: 1px solid var(--color-btn-border);
+  background-color: var(--color-cream-bar);
   color: var(--color-espresso-900);
   font-family: inherit;
   font-size: 13.5px;
+  line-height: 1.5;
   resize: vertical;
 }
 
 .form-textarea:focus {
   outline: none;
   border-color: var(--color-terracotta);
+  background-color: var(--color-surface);
+}
+
+.panel-card form,
+.modal-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-checkbox-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.form-checkbox-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-terracotta);
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .form-row-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
 }
 
 .katex-preview-box {
