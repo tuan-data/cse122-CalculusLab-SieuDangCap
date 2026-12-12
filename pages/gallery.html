@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalculusLab — Gallery đồ thị công khai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body class="app-shell-body">
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+    <aside class="cozy-sidebar" id="appSidebar" aria-label="Menu điều hướng hệ thống">
+      <a href="../index.html" class="sidebar-brand">
+        <span class="sidebar-logo-box"><img src="../assets/images/logo.png" alt="CalculusLab" width="34" height="34" class="sidebar-logo-img" /></span>
+        <span class="sidebar-brand-text">Calculus<span class="sidebar-brand-accent">Lab</span></span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="../index.html" class="sidebar-link"><img src="../assets/icons/nav-overview.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Tổng quan</span></a>
+        <a href="lesson-view.html" class="sidebar-link"><img src="../assets/icons/nav-lesson.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Học bài &amp; Đồ thị</span></a>
+        <a href="practice.html" class="sidebar-link"><img src="../assets/icons/nav-practice.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Luyện tập</span></a>
+        <a href="exam-taking.html" class="sidebar-link"><img src="../assets/icons/nav-exam.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Phòng thi ảo</span></a>
+        <a href="flashcards.html" class="sidebar-link"><img src="../assets/icons/nav-flashcards.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Flashcards</span></a>
+        <a href="courses.html" class="sidebar-link"><img src="../assets/icons/nav-courses.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Khóa học</span></a>
+        <a href="gallery.html" class="sidebar-link active" aria-current="page"><img src="../assets/icons/nav-gallery.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Gallery đồ thị</span></a>
+        <a href="my-progress.html" class="sidebar-link"><img src="../assets/icons/nav-progress.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Bảng điểm</span></a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-streak"><span class="streak-label">Streak</span><strong class="streak-value">5 ngày</strong></div>
+    </aside>
+
+    <div class="app-workspace">
+      <header class="cozy-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-toggle app-sidebar-toggle" id="sidebarToggleBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="appSidebar">
+            <span class="hamburger-bar"></span><span class="hamburger-bar"></span><span class="hamburger-bar"></span>
+          </button>
+          <div class="topbar-search">
+            <label for="gallerySearchInput" class="sr-only">Tìm đồ thị hàm số</label>
+            <input type="search" id="gallerySearchInput" class="topbar-search-input" placeholder="Tìm hàm số, chủ đề (Đạo hàm, Tích phân...)" />
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="theme-switch" id="themeToggleBtn" aria-label="Đổi giao diện Sáng/Tối" aria-pressed="false">
+            <span class="theme-knob"><img src="../assets/icons/icon-sun.svg" alt="" width="14" height="14" /></span>
+            <span class="theme-moon"><img src="../assets/icons/icon-moon.svg" alt="" width="13" height="13" /></span>
+          </button>
+          <a href="flashcards.html" class="topbar-quick-btn">Học nhanh · 5p</a>
+          <a href="my-progress.html" class="topbar-avatar">NC</a>
+        </div>
+      </header>
+
+      <main class="workspace-main">
+        <section class="courses-header-block">
+          <div class="courses-heading-row">
+            <div>
+              <h1 class="workspace-title">Gallery Đồ thị Tương tác</h1>
+              <p class="workspace-subtitle">Khám phá các mô hình hàm số kinh điển — rê chuột xem tọa độ hoặc bấm phóng to để kéo thanh trượt.</p>
+            </div>
+            <div class="semester-filters" id="galleryCategoryFilters">
+              <button type="button" class="filter-chip active" data-cat="all">Tất cả</button>
+              <button type="button" class="filter-chip" data-cat="Đạo hàm">Đạo hàm</button>
+              <button type="button" class="filter-chip" data-cat="Tích phân">Tích phân</button>
+              <button type="button" class="filter-chip" data-cat="Giới hạn">Giới hạn</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="galleryApiStatus" class="api-status-banner" role="status" aria-live="polite" hidden></div>
+
+        <section aria-label="Danh sách đồ thị mẫu">
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </section>
+
+        <footer class="workspace-footer">
+          <div class="footer-brand">
+            <img src="../assets/images/logo.png" alt="" width="24" height="24" class="footer-logo" />
+            <span class="footer-title">CalculusLab · Giải tích 1–2 (CSE122 BTL-01)</span>
+          </div>
+          <p class="footer-credits">Nhóm thực hiện: Nguyễn Mạnh Cường, Doãn Tuấn Anh, Từ Thị Trà My · © 2026</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Phóng to Đồ thị + Tooltip tọa độ -->
+  <div class="modal-backdrop" id="graphZoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomModalTitle" hidden>
+    <div class="modal-card" style="max-width: 680px;">
+      <div class="modal-header">
+        <div>
+          <span class="course-pill pill-terracotta" id="zoomModalCat">Đạo hàm</span>
+          <h2 id="zoomModalTitle" class="modal-title">Đồ thị phóng to</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeZoomModalBtn" aria-label="Đóng">✕</button>
+      </div>
+      <p class="modal-subtitle" id="zoomModalDesc"></p>
+      <div class="gallery-plot-box"><canvas id="zoomModalCanvas" width="612" height="296"></canvas></div>
+      <div class="modal-footer">
+        <a href="lesson-view.html" class="btn btn-course-primary">Mở trong phòng học tương tác →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/shell.js" defer></script>
+  <script src="../js/modules/graph-canvas.js" defer></script>
+  <script src="../js/modules/gallery.js" defer></script>
+</body>
+</html>
