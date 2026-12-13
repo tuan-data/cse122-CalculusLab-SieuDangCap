@@ -284,6 +284,41 @@
       });
     });
 
+    document.getElementById("usersContent").addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-act]");
+      if (!btn || !currentDb) return;
+      const act = btn.getAttribute("data-act");
+      const id = btn.getAttribute("data-id");
+      const user = currentDb.users.find(function (u) { return String(u.id) === String(id); });
+      if (!user) return;
+
+      if (act === "edit") {
+        openModal(user);
+      } else if (act === "approve") {
+        user.status = "active";
+        window.CalculusApi.saveDatabase(currentDb);
+        window.AdminLayout.showToast("Đã duyệt tài khoản " + user.fullName + "!");
+        render();
+      } else if (act === "lock") {
+        user.status = "locked";
+        window.CalculusApi.saveDatabase(currentDb);
+        window.AdminLayout.showToast("Đã khóa tạm thời tài khoản " + user.fullName + " (bảo toàn dữ liệu).");
+        render();
+      } else if (act === "unlock") {
+        user.status = "active";
+        window.CalculusApi.saveDatabase(currentDb);
+        window.AdminLayout.showToast("Đã mở khóa tài khoản " + user.fullName + "!");
+        render();
+      }
+    });
+
+    document.getElementById("btnOpenUserModal").addEventListener("click", function () { openModal(null); });
+    document.getElementById("btnCloseUserModal").addEventListener("click", closeModal);
+    document.getElementById("btnCancelUserModal").addEventListener("click", closeModal);
+    document.getElementById("userModal").addEventListener("click", function (e) {
+      if (e.target.id === "userModal") closeModal();
+    });
+
     loadUsers();
   });
 })();
