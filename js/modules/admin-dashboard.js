@@ -55,4 +55,10 @@
     if (btn) btn.addEventListener("click", function () { loadDashboard({ forceRefresh: true, ignoreForcedState: true }); });
   }
 
+  function getAccentBarClass(accent) {
+    if (accent === "emerald") return "fill-emerald";
+    if (accent === "amber") return "fill-amber";
+    return "fill-terracotta";
+  }
+
 })();
