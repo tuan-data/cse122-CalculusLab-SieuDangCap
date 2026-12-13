@@ -59,4 +59,24 @@
     });
   }
 
+  function renderActionButtons(u) {
+    const esc = window.AdminLayout.escapeHtml;
+    const approveBtn = u.status === "pending"
+      ? '<button type="button" class="btn btn-sm btn-terracotta" data-act="approve" data-id="' + esc(u.id) + '">Duyệt</button>'
+      : "";
+    const lockBtn = u.role === "admin"
+      ? ""
+      : u.status === "locked"
+        ? '<button type="button" class="btn btn-sm btn-soft-warm" data-act="unlock" data-id="' + esc(u.id) + '">Mở khóa</button>'
+        : '<button type="button" class="btn btn-sm btn-danger-soft" data-act="lock" data-id="' + esc(u.id) + '">Khóa</button>';
+
+    return (
+      '<div class="admin-action-row">' +
+      approveBtn +
+      '<button type="button" class="btn btn-sm btn-outline-stone" data-act="edit" data-id="' + esc(u.id) + '">Sửa</button>' +
+      lockBtn +
+      "</div>"
+    );
+  }
+
 })();
