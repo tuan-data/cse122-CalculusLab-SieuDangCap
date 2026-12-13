@@ -198,5 +198,17 @@
       "  </div>" +
       "</section>";
 
+    root.querySelectorAll("[data-quick-approve]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const uid = btn.getAttribute("data-quick-approve");
+        const target = (currentDb.users || []).find(function (u) { return String(u.id) === String(uid); });
+        if (!target) return;
+        target.status = "active";
+        window.CalculusApi.saveDatabase(currentDb);
+        window.AdminLayout.showToast("Đã phê duyệt tài khoản " + target.fullName + "!");
+        renderReady(root, currentDb);
+      });
+    });
   }
+
 })();
