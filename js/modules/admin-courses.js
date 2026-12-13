@@ -250,4 +250,40 @@
     }
   }
 
+  document.addEventListener("DOMContentLoaded", function () {
+    window.AdminLayout.init({
+      activePage: "admin-courses",
+      searchPlaceholder: "Tìm nhanh mã học phần...",
+      quickHref: "courses.html",
+      quickLabel: "Xem trang SV",
+      onTopSearch: function (val) {
+        document.getElementById("courseSearchInput").value = val;
+        uiState = "ready";
+        render();
+      }
+    });
+
+    document.getElementById("courseSearchInput").addEventListener("input", function () { uiState = "ready"; render(); });
+    document.getElementById("courseSemFilter").addEventListener("change", function () { uiState = "ready"; render(); });
+    document.getElementById("courseStatusFilter").addEventListener("change", function () { uiState = "ready"; render(); });
+
+    document.querySelectorAll("[data-course-view]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        viewMode = btn.getAttribute("data-course-view");
+        document.querySelectorAll("[data-course-view]").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-course-state]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        uiState = btn.getAttribute("data-course-state");
+        render();
+      });
+    });
+
+    loadCourses();
+  });
 })();
