@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý Khóa học &amp; Chương — CalculusLab Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/design-tokens.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="app-shell-body">
+  <div class="app-shell">
+    <div id="adminSidebarMount"></div>
+
+    <div class="app-workspace">
+      <div id="adminTopbarMount"></div>
+
+      <main class="workspace-main">
+        <div class="courses-heading-row">
+          <div>
+            <h1 class="workspace-title">Quản lý Khóa học &amp; Chương mục</h1>
+            <p class="workspace-subtitle">Khóa học tạo tại đây được lưu thẳng vào CalculusApi và hiển thị đồng bộ sang trang Danh mục khóa học của Sinh viên.</p>
+          </div>
+          <div class="admin-action-row">
+            <a href="courses.html" class="btn btn-sm btn-outline-stone">🎓 Xem giao diện SV</a>
+            <button type="button" class="btn btn-sm btn-terracotta" id="btnOpenCourseModal">➕ Tạo khóa học mới</button>
+          </div>
+        </div>
+
+        <div id="adminFooterMount"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/admin-layout.js" defer></script>
+  <script src="../js/modules/admin-courses.js" defer></script>
+</body>
+</html>
