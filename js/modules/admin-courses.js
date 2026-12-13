@@ -164,4 +164,15 @@
     }
   }
 
+  function setErr(inputId, errId, msg) {
+    const input = document.getElementById(inputId);
+    const err = document.getElementById(errId);
+    if (input) input.classList.toggle("is-invalid", Boolean(msg));
+    if (err) {
+      err.textContent = msg || "";
+      err.hidden = !msg;
+    }
+    return !msg;
+  }
+
 })();
