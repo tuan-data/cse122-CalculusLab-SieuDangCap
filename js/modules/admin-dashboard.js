@@ -27,4 +27,19 @@
       "</div></section>";
   }
 
+  function renderEmpty(root) {
+    root.innerHTML =
+      '<section class="admin-panel"><div class="ui-state-box">' +
+      '  <div class="ui-state-icon">📊</div>' +
+      '  <h2 class="ui-state-title">Chưa có dữ liệu thống kê hệ thống</h2>' +
+      '  <p class="ui-state-desc">Kho dữ liệu hiện chưa có khóa học hoặc người dùng nào. Hãy tải lại từ db.json hoặc tạo khóa học đầu tiên.</p>' +
+      '  <div class="admin-action-row">' +
+      '    <a href="admin-courses.html" class="btn btn-sm btn-terracotta">Tạo khóa học mới</a>' +
+      '    <button type="button" class="btn btn-sm btn-outline-stone" id="dashEmptyResetBtn">Tải lại dữ liệu</button>' +
+      "  </div>" +
+      "</div></section>";
+    const btn = document.getElementById("dashEmptyResetBtn");
+    if (btn) btn.addEventListener("click", function () { loadDashboard({ forceRefresh: true, ignoreForcedState: true }); });
+  }
+
 })();
