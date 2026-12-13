@@ -22,4 +22,39 @@
   --space-6: 24px;
   --space-8: 32px;
 
+  /* Semantic Status Palette (Bo sung cho Admin / Giang vien / Sinh vien) */
+  --status-success-text: #047857;
+  --status-success-bg: #d1fae5;
+  --status-success-border: #a7f3d0;
+
+  --status-warning-text: #b45309;
+  --status-warning-bg: #fef3c7;
+  --status-warning-border: #fde68a;
+
+  --status-danger-text: #be123c;
+  --status-danger-bg: #ffe4e6;
+  --status-danger-border: #fecdd3;
+
+  --status-info-text: #1d4ed8;
+  --status-info-bg: #dbeafe;
+  --status-info-border: #bfdbfe;
+
+  --status-neutral-text: #57534e;
+  --status-neutral-bg: #f5f0e8;
+  --status-neutral-border: #e7d8c9;
+
+  /* Radii & Elevation */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --shadow-card: 0 10px 28px rgba(28, 25, 23, 0.05);
+  --shadow-modal: 0 24px 48px rgba(28, 25, 23, 0.18);
+
+  /* Z-index Layers */
+  --z-sidebar: 60;
+  --z-overlay: 55;
+  --z-modal: 120;
+  --z-toast: 150;
 }
+
