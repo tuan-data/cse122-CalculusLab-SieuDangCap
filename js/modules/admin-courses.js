@@ -44,4 +44,21 @@
     });
   }
 
+  function renderActions(c) {
+    const esc = window.AdminLayout.escapeHtml;
+    const chCount = getChaptersForCourse(c.id).length;
+    const isArchived = c.status === "archived";
+    const archiveBtn = isArchived
+      ? '<button type="button" class="btn btn-sm btn-soft-warm" data-cact="restore" data-id="' + esc(c.id) + '">Mở lại</button>'
+      : '<button type="button" class="btn btn-sm btn-danger-soft" data-cact="archive" data-id="' + esc(c.id) + '">Lưu trữ</button>';
+
+    return (
+      '<div class="admin-action-row">' +
+      '<button type="button" class="btn btn-sm btn-soft-warm" data-cact="chapters" data-id="' + esc(c.id) + '">Chương (' + chCount + ")</button>" +
+      '<button type="button" class="btn btn-sm btn-outline-stone" data-cact="edit" data-id="' + esc(c.id) + '">Sửa</button>' +
+      archiveBtn +
+      "</div>"
+    );
+  }
+
 })();
