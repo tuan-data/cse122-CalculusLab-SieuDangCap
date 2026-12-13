@@ -18,4 +18,13 @@
     });
   }
 
+  function renderLoading(root) {
+    root.innerHTML =
+      '<section class="admin-panel"><div class="ui-state-box">' +
+      '  <div class="ui-spinner" aria-label="Đang tải"></div>' +
+      '  <h2 class="ui-state-title">Đang tổng hợp báo cáo hệ thống...</h2>' +
+      '  <p class="ui-state-desc">Đang đọc số liệu người dùng, khóa học và bài nộp từ CalculusApi (db.json).</p>' +
+      "</div></section>";
+  }
+
 })();
