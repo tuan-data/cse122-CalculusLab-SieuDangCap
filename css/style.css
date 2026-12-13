@@ -1,6 +1,6 @@
-/* ==========================================================================
-   CalculusLab — Design System Tokens & Core Styles (CSE122 · BTL-01)
-   Figma Source: 02. Design System (UI Kit) & G01 · index.html (Node 148:3)
+﻿/* ==========================================================================
+   CalculusLab â€” Design System Tokens & Core Styles (CSE122 Â· BTL-01)
+   Figma Source: 02. Design System (UI Kit) & G01 Â· index.html (Node 148:3)
    ========================================================================== */
 
 :root {
@@ -89,7 +89,7 @@ input {
 }
 
 /* ==========================================================================
-   1. Top Navigation Bar (GuestTopNav — height 72px)
+   1. Top Navigation Bar (GuestTopNav â€” height 72px)
    ========================================================================== */
 
 .site-header {
@@ -278,7 +278,7 @@ input {
 }
 
 /* ==========================================================================
-   3. Main Content & Hero Section (G01 · index.html)
+   3. Main Content & Hero Section (G01 Â· index.html)
    ========================================================================== */
 
 .home-main {
@@ -351,7 +351,7 @@ input {
   flex-wrap: wrap;
 }
 
-/* Right Preview Card (GuestPreviewCard — 660x384) */
+/* Right Preview Card (GuestPreviewCard â€” 660x384) */
 .hero-preview-card {
   width: 100%;
   background-color: var(--color-surface);
@@ -434,7 +434,7 @@ input {
 }
 
 /* ==========================================================================
-   4. Feature Highlights Grid (Feat_1 · Feat_2 · Feat_3)
+   4. Feature Highlights Grid (Feat_1 Â· Feat_2 Â· Feat_3)
    ========================================================================== */
 
 .features-section {
@@ -516,7 +516,7 @@ input {
 }
 
 /* ==========================================================================
-   5. Shared Footer (CalculusLabFooter — height 56px)
+   5. Shared Footer (CalculusLabFooter â€” height 56px)
    ========================================================================== */
 
 .site-footer {
@@ -583,7 +583,7 @@ input {
 }
 
 /* ==========================================================================
-   6. App Workspace Shell: Cozy Sidebar + Cozy TopBar (G02 · courses.html)
+   6. App Workspace Shell: Cozy Sidebar + Cozy TopBar (G02 Â· courses.html)
    ========================================================================== */
 
 .app-shell-body {
@@ -841,7 +841,7 @@ input {
 }
 
 /* ==========================================================================
-   7. Courses Catalog Page Content (G02 · courses.html)
+   7. Courses Catalog Page Content (G02 Â· courses.html)
    ========================================================================== */
 
 .workspace-main {
@@ -1605,21 +1605,23 @@ input {
 }
 
 /* ==========================================================================
-   10. Lecturer Screens (Lesson Editor, Assignment Manager, Question Bank)
+   10. Lecturer Screens (Lesson Editor, Assignment Manager, Question Bank, Grading, Class Stats)
    ========================================================================== */
 
 .lecturer-subnav {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  padding: 6px;
+  padding: 6px 12px;
   border-radius: 18px;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
 }
 
-.lecturer-subnav-link {
+.lecturer-subnav-link,
+.lecturer-tab {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1632,15 +1634,24 @@ input {
   transition: background-color 0.16s ease, color 0.16s ease;
 }
 
-.lecturer-subnav-link:hover {
+.lecturer-subnav-link:hover,
+.lecturer-tab:hover {
   background-color: var(--color-cream-bar);
   color: var(--color-espresso-900);
 }
 
-.lecturer-subnav-link.active {
+.lecturer-subnav-link.active,
+.lecturer-tab.active {
   background-color: var(--color-warm-peach);
   color: var(--color-terracotta-dark);
   border: 1px solid var(--color-warm-peach-border);
+}
+
+.lecturer-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .lecturer-header-row {
@@ -1663,7 +1674,8 @@ input {
   border: 1px solid var(--color-border);
 }
 
-.lecturer-filter-group {
+.lecturer-filter-group,
+.lecturer-filters {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1784,7 +1796,8 @@ input {
   background-color: #ffe4e6;
 }
 
-.btn-table-action {
+.btn-table-action,
+.btn-sm {
   height: 32px;
   padding: 0 12px;
   border-radius: 999px;
@@ -1797,26 +1810,68 @@ input {
   white-space: nowrap;
 }
 
-.btn-table-action:hover {
+.btn-table-action:hover,
+.btn-sm:hover {
   border-color: var(--color-terracotta);
   color: var(--color-terracotta-dark);
 }
 
-.table-actions-cell {
+.btn-sm.is-primary {
+  background-color: var(--color-terracotta);
+  border-color: var(--color-terracotta);
+  color: #ffffff;
+}
+
+.btn-sm.is-danger {
+  border-color: #fecdd3;
+  background-color: var(--color-rose-soft);
+  color: var(--color-rose-alert);
+}
+
+.table-actions-cell,
+.action-group {
   display: flex;
   align-items: center;
   gap: 6px;
   flex-wrap: nowrap;
 }
 
-.table-scroll-wrap {
+.table-scroll-wrap,
+.table-scroll {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-.data-table th {
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 700;
   white-space: nowrap;
+}
+
+.status-badge.is-success {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.is-warning {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.is-danger {
+  background-color: #ffe4e6;
+  color: #be123c;
+}
+
+.status-badge.is-neutral {
+  background-color: var(--color-stage-bg);
+  color: var(--color-stone-600);
+  border: 1px solid var(--color-border);
 }
 
 .pill-amber {
@@ -1839,7 +1894,8 @@ input {
   color: #57534e;
 }
 
-.form-grid-2 {
+.form-grid-2,
+.form-row-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
@@ -1862,7 +1918,8 @@ input {
   cursor: pointer;
 }
 
-.latex-preview-box {
+.latex-preview-box,
+.katex-preview-box {
   padding: 12px 14px;
   border-radius: 12px;
   border: 1px dashed var(--color-warm-peach-border);
@@ -1899,7 +1956,8 @@ input {
   padding-right: 4px;
 }
 
-.lesson-item-card {
+.lesson-item-card,
+.lesson-list-item {
   padding: 14px 16px;
   border-radius: 16px;
   border: 1px solid var(--color-border);
@@ -1911,7 +1969,8 @@ input {
   transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
-.lesson-item-card.is-selected {
+.lesson-item-card.is-selected,
+.lesson-list-item.is-selected {
   border-color: var(--color-terracotta);
   background-color: var(--color-warm-peach);
 }
@@ -1984,7 +2043,8 @@ input {
   height: 38px;
 }
 
-.question-picker-list {
+.question-picker-list,
+.question-pick-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1996,7 +2056,8 @@ input {
   background-color: var(--color-cream-bar);
 }
 
-.question-picker-item {
+.question-picker-item,
+.question-pick-item {
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -2015,6 +2076,26 @@ input {
 
 .modal-card--wide {
   max-width: 660px;
+}
+
+.metric-row--4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stats-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stats-chart-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  background-color: var(--color-stage-bg);
 }
 
 /* State Feedback Cards (?state=loading|empty|error) */
@@ -2053,19 +2134,26 @@ input {
 [data-theme="dark"] .form-select,
 [data-theme="dark"] .form-textarea,
 [data-theme="dark"] .lesson-item-card,
+[data-theme="dark"] .lesson-list-item,
 [data-theme="dark"] .latex-preview-box,
+[data-theme="dark"] .katex-preview-box,
 [data-theme="dark"] .question-picker-list,
 [data-theme="dark"] .question-picker-item,
+[data-theme="dark"] .question-pick-list,
+[data-theme="dark"] .question-pick-item,
 [data-theme="dark"] .metric-box,
 [data-theme="dark"] .btn-secondary-outline,
-[data-theme="dark"] .btn-table-action {
+[data-theme="dark"] .btn-table-action,
+[data-theme="dark"] .btn-sm {
   background-color: #211c19;
   border-color: #3f3630;
   color: #f5f5f4;
 }
 
 [data-theme="dark"] .lesson-item-card.is-selected,
-[data-theme="dark"] .lecturer-subnav-link.active {
+[data-theme="dark"] .lesson-list-item.is-selected,
+[data-theme="dark"] .lecturer-subnav-link.active,
+[data-theme="dark"] .lecturer-tab.active {
   background-color: #3a2e27;
   border-color: #7c4a27;
   color: #fdba74;
@@ -2080,6 +2168,7 @@ input {
 
 [data-theme="dark"] .lesson-item-meta,
 [data-theme="dark"] .lecturer-subnav-link,
+[data-theme="dark"] .lecturer-tab,
 [data-theme="dark"] .tab-btn,
 [data-theme="dark"] .data-table th {
   color: #d6d3d1;
