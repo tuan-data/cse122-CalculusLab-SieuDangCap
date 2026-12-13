@@ -31,6 +31,18 @@
           </div>
         </div>
 
+        <!-- Thanh chuyen trang thai nhanh (ho tro ca ?state=loading/empty/error) -->
+        <div class="state-demo-strip" aria-label="Kiểm thử trạng thái giao diện">
+          <div class="state-demo-group">
+            <span>Trạng thái dữ liệu:</span>
+            <button type="button" class="btn btn-sm btn-soft-warm" data-dash-state="ready">Dữ liệu thật</button>
+            <button type="button" class="btn btn-sm btn-outline-stone" data-dash-state="loading">Đang tải</button>
+            <button type="button" class="btn btn-sm btn-outline-stone" data-dash-state="empty">Rỗng</button>
+            <button type="button" class="btn btn-sm btn-outline-stone" data-dash-state="error">Lỗi</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-stone" id="btnReloadDbJson">↺ Đồng bộ lại từ db.json</button>
+        </div>
+
         <div id="adminFooterMount"></div>
       </main>
     </div>
