@@ -12,6 +12,13 @@
   color: var(--color-stone-500);
 }
 
+.cozy-sidebar .sidebar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
 .app-sidebar-toggle {
   display: none;
   width: 40px;
@@ -437,7 +444,8 @@ textarea.form-input {
 [data-theme="dark"] .admin-select,
 [data-theme="dark"] .view-mode-toggle,
 [data-theme="dark"] .form-input,
-[data-theme="dark"] .btn-outline-stone {
+[data-theme="dark"] .btn-outline-stone,
+[data-theme="dark"] .app-sidebar-toggle {
   background-color: #241f1c;
   border-color: #3f3630;
   color: #f5f5f4;
@@ -468,6 +476,22 @@ textarea.form-input {
   border-color: #3f3630;
 }
 
+[data-theme="dark"] .sidebar-streak {
+  background-color: #342b26;
+  border: 1px solid #4a3d35;
+}
+
+[data-theme="dark"] .streak-value {
+  color: #fdba74;
+}
+
+[data-theme="dark"] .admin-kpi-icon,
+[data-theme="dark"] .btn-soft-warm {
+  background-color: #3a2e27;
+  border-color: #7c4a27;
+  color: #fdba74;
+}
+
 /* Responsive Admin Rules (Tablet & Mobile 390px) */
 @media (max-width: 1180px) {
   .admin-kpi-grid {
@@ -475,6 +499,12 @@ textarea.form-input {
   }
   .admin-split-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .app-sidebar-toggle {
+    display: inline-flex;
   }
 }
 

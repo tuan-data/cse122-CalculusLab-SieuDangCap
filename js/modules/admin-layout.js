@@ -99,7 +99,7 @@
       '<aside class="cozy-sidebar" id="appSidebar" aria-label="Điều hướng quản trị">' +
       '  <a href="../index.html" class="sidebar-brand">' +
       '    <span class="sidebar-logo-box">' +
-      '      <img src="../assets/images/logo.png" alt="CalculusLab" class="sidebar-logo-img" onerror="this.style.display='none'" />' +
+      '      <img src="../assets/images/logo.png" alt="CalculusLab" class="sidebar-logo-img" onerror="this.hidden=true" />' +
       "    </span>" +
       '    <span class="sidebar-brand-text">Calculus<span class="sidebar-brand-accent">Lab</span></span>' +
       "  </a>" +
@@ -149,7 +149,7 @@
     return (
       '<footer class="workspace-footer">' +
       '  <div class="footer-brand">' +
-      '    <img src="../assets/images/logo.png" alt="" width="24" height="24" class="footer-logo" onerror="this.style.display='none'" />' +
+      '    <img src="../assets/images/logo.png" alt="" width="24" height="24" class="footer-logo" onerror="this.hidden=true" />' +
       '    <span class="footer-title">CalculusLab · Khu vực Quản trị viên (SV3 — Từ Thị Trà My)</span>' +
       "  </div>" +
       '  <p class="footer-credits">' +
