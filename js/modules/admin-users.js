@@ -135,5 +135,33 @@
       return;
     }
 
+    if (viewMode === "table") {
+      const rows = list.map(function (u) {
+        const r = ROLE_META[u.role] || ROLE_META.student;
+        const s = STATUS_META[u.status] || STATUS_META.active;
+        return (
+          "<tr>" +
+          '  <td><span class="mono-code">#' + esc(u.id) + "</span></td>" +
+          "  <td>" +
+          '    <div class="admin-user-cell">' +
+          '      <span class="admin-avatar-sm">' + esc(getInitials(u.fullName)) + "</span>" +
+          '      <div><strong>' + esc(u.fullName) + '</strong><br /><span style="font-size:12px; color:var(--color-stone-500);">' + esc(u.email) + "</span></div>" +
+          "    </div>" +
+          "  </td>" +
+          '  <td><span class="status-pill ' + r.cls + '">' + r.label + "</span></td>" +
+          '  <td><span class="status-pill ' + s.cls + '">' + s.label + "</span></td>" +
+          "  <td>" + renderActionButtons(u) + "</td>" +
+          "</tr>"
+        );
+      }).join("");
+
+      container.innerHTML =
+        '<div class="admin-table-wrap">' +
+        '  <table class="data-table">' +
+        "    <thead><tr><th>ID</th><th>Người dùng</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>" +
+        "    <tbody>" + rows + "</tbody>" +
+        "  </table>" +
+        "</div>";
+    }
   }
 })();
