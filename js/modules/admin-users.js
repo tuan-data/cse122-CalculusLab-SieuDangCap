@@ -32,4 +32,12 @@
     return parts[0].slice(0, 2).toUpperCase();
   }
 
+  function setStateButtons(mode) {
+    document.querySelectorAll("[data-user-state]").forEach(function (btn) {
+      const active = btn.getAttribute("data-user-state") === mode;
+      btn.classList.toggle("btn-soft-warm", active);
+      btn.classList.toggle("btn-outline-stone", !active);
+    });
+  }
+
 })();
