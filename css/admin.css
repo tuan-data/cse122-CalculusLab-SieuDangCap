@@ -468,3 +468,31 @@ textarea.form-input {
   border-color: #3f3630;
 }
 
+/* Responsive Admin Rules (Tablet & Mobile 390px) */
+@media (max-width: 1180px) {
+  .admin-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-kpi-grid,
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .admin-toolbar,
+  .admin-panel-header,
+  .admin-panel-body {
+    padding: 14px 16px;
+  }
+  .admin-search-input {
+    max-width: none;
+    min-width: 100%;
+  }
+  .admin-select {
+    flex: 1;
+  }
+}
