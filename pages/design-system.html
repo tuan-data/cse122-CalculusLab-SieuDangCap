@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalculusLab — Design Tokens & Khung điều hướng (TASK-06)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/design-tokens.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="app-shell-body">
+  <div class="app-shell">
+    <div id="adminSidebarMount"></div>
+    <div class="app-workspace">
+      <div id="adminTopbarMount"></div>
+
+      <main class="workspace-main">
+        <div class="courses-heading-row">
+          <div>
+            <h1 class="workspace-title">Hệ thống CSS Design Tokens &amp; Khung điều hướng</h1>
+            <p class="workspace-subtitle">TASK-06 · SV3 (Từ Thị Trà My) — Chuẩn hóa bảng màu Warm Stone / Terracotta, nút bấm, nhãn trạng thái và 3 trạng thái UI dùng chung.</p>
+          </div>
+          <div class="admin-action-row">
+            <button type="button" class="btn btn-sm btn-terracotta" id="demoToastBtn">Thử thông báo Toast</button>
+            <a href="admin-dashboard.html" class="btn btn-sm btn-soft-warm">Mở Admin Dashboard →</a>
+          </div>
+        </div>
+
+        <section class="admin-panel">
+          <div class="admin-panel-header">
+            <h2 class="admin-panel-title">1. Bảng màu chuẩn CalculusLab (Figma Page 02)</h2>
+          </div>
+          <div class="admin-panel-body">
+            <div class="swatch-grid">
+              <div class="swatch-card">
+                <div class="swatch-box" style="background: var(--color-terracotta);"></div>
+                <div class="swatch-info"><strong>Terracotta Primary</strong><br /><span class="mono-code">#c2591f</span></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-box" style="background: var(--color-teal-integral);"></div>
+                <div class="swatch-info"><strong>Teal Integral</strong><br /><span class="mono-code">#0d9488</span></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-box" style="background: var(--color-amber-tangent);"></div>
+                <div class="swatch-info"><strong>Amber Tangent</strong><br /><span class="mono-code">#d97706</span></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-box" style="background: var(--color-blue-curve);"></div>
+                <div class="swatch-info"><strong>Blue Curve</strong><br /><span class="mono-code">#2563eb</span></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-box" style="background: var(--color-espresso-900);"></div>
+                <div class="swatch-info"><strong>Espresso 900</strong><br /><span class="mono-code">#1c1917</span></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-box" style="background: var(--color-warm-peach); border-bottom: 1px solid var(--color-border);"></div>
+                <div class="swatch-info"><strong>Warm Peach</strong><br /><span class="mono-code">#fff3e6</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-panel">
+          <div class="admin-panel-header">
+            <h2 class="admin-panel-title">2. Nút bấm &amp; Nhãn trạng thái nghiệp vụ</h2>
+          </div>
+          <div class="admin-panel-body" style="display:flex; flex-direction:column; gap:16px;">
+            <div class="admin-action-row">
+              <button type="button" class="btn btn-sm btn-terracotta">Chính (.btn-terracotta)</button>
+              <button type="button" class="btn btn-sm btn-soft-warm">Nổi nhẹ (.btn-soft-warm)</button>
+              <button type="button" class="btn btn-sm btn-outline-stone">Viền đá (.btn-outline-stone)</button>
+              <button type="button" class="btn btn-sm btn-danger-soft">Khóa / Cảnh báo (.btn-danger-soft)</button>
+            </div>
+            <div class="admin-action-row">
+              <span class="status-pill status-success">Hoạt động / Đang mở</span>
+              <span class="status-pill status-warning">Chờ duyệt / Bản nháp</span>
+              <span class="status-pill status-danger">Đã khóa</span>
+              <span class="status-pill status-info">Giảng viên</span>
+              <span class="status-pill status-neutral">Đã lưu trữ</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-panel">
+          <div class="admin-panel-header">
+            <h2 class="admin-panel-title">3. Mẫu 3 trạng thái bắt buộc (Loading / Empty / Error)</h2>
+          </div>
+          <div class="admin-card-grid">
+            <div class="admin-entity-card">
+              <div class="ui-state-box">
+                <div class="ui-spinner" aria-label="Đang tải"></div>
+                <h3 class="ui-state-title">Đang tải dữ liệu...</h3>
+                <p class="ui-state-desc">Đang đồng bộ từ Mock API (db.json / LocalStorage).</p>
+              </div>
+            </div>
+            <div class="admin-entity-card">
+              <div class="ui-state-box">
+                <div class="ui-state-icon">📭</div>
+                <h3 class="ui-state-title">Chưa có dữ liệu</h3>
+                <p class="ui-state-desc">Không tìm thấy bản ghi khớp với bộ lọc hiện tại.</p>
+              </div>
+            </div>
+            <div class="admin-entity-card">
+              <div class="ui-state-box is-error">
+                <div class="ui-state-icon">⚠️</div>
+                <h3 class="ui-state-title">Không thể tải dữ liệu</h3>
+                <p class="ui-state-desc">Kết nối Mock API gặp lỗi. Vui lòng thử tải lại.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="adminFooterMount"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/modules/admin-layout.js" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.AdminLayout.init({ activePage: "design-system", quickHref: "admin-users.html", quickLabel: "Tài khoản" });
+      var btn = document.getElementById("demoToastBtn");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          window.AdminLayout.showToast("Hệ thống Design Tokens & Toast thông báo đã sẵn sàng!");
+        });
+      }
+    });
+  </script>
+</body>
+</html>

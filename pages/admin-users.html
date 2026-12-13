@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý tài khoản — CalculusLab Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/design-tokens.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="app-shell-body">
+  <div class="app-shell">
+    <div id="adminSidebarMount"></div>
+
+    <div class="app-workspace">
+      <div id="adminTopbarMount"></div>
+
+      <main class="workspace-main">
+        <div class="courses-heading-row">
+          <div>
+            <h1 class="workspace-title">Quản lý tài khoản người dùng</h1>
+            <p class="workspace-subtitle">Tìm kiếm, lọc theo vai trò/trạng thái, duyệt Giảng viên và khóa/mở khóa mềm (không xóa cứng dữ liệu).</p>
+          </div>
+          <div class="admin-action-row">
+            <button type="button" class="btn btn-sm btn-terracotta" id="btnOpenUserModal">➕ Tạo tài khoản mới</button>
+          </div>
+        </div>
+
+        <div class="state-demo-strip">
+          <div class="state-demo-group">
+            <span>Kiểm thử trạng thái:</span>
+            <button type="button" class="btn btn-sm btn-soft-warm" data-user-state="ready">Dữ liệu thật</button>
+            <button type="button" class="btn btn-sm btn-outline-stone" data-user-state="loading">Đang tải</button>
+            <button type="button" class="btn btn-sm btn-outline-stone" data-user-state="empty">Rỗng</button>
+            <button type="button" class="btn btn-sm btn-outline-stone" data-user-state="error">Lỗi</button>
+          </div>
+          <span id="userCountSummary" style="font-weight:600;">Đang tải...</span>
+        </div>
+
+        <section class="admin-panel">
+          <div class="admin-toolbar">
+            <div class="admin-filters">
+              <input type="search" id="userSearchInput" class="admin-search-input" placeholder="Tìm theo họ tên, email hoặc ID..." aria-label="Tìm kiếm người dùng" />
+              <select id="userRoleFilter" class="admin-select" aria-label="Lọc theo vai trò">
+                <option value="all">Tất cả vai trò</option>
+                <option value="admin">Quản trị viên</option>
+                <option value="lecturer">Giảng viên</option>
+                <option value="student">Sinh viên</option>
+              </select>
+              <select id="userStatusFilter" class="admin-select" aria-label="Lọc theo trạng thái">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="active">Hoạt động</option>
+                <option value="pending">Chờ duyệt</option>
+                <option value="locked">Đã khóa</option>
+              </select>
+            </div>
+            <div class="view-mode-toggle" role="group" aria-label="Kiểu hiển thị">
+              <button type="button" class="view-mode-btn active" data-user-view="table">Bảng</button>
+              <button type="button" class="view-mode-btn" data-user-view="card">Thẻ</button>
+            </div>
+          </div>
+
+          <div id="usersContent"></div>
+        </section>
+
+        <div id="adminFooterMount"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Them / Sua Tai khoan -->
+  <div class="modal-backdrop" id="userModal" hidden role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="status-pill status-info">Quản trị tài khoản</span>
+          <h2 class="modal-title" id="userModalTitle">Tạo tài khoản mới</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseUserModal" aria-label="Đóng">✕</button>
+      </div>
+
+      <form id="userForm" class="enroll-form" novalidate>
+        <input type="hidden" id="uFieldId" />
+        <div class="form-field">
+          <label for="uFieldName" class="form-label">Họ và tên <span class="req-star">*</span></label>
+          <input type="text" id="uFieldName" class="form-input" placeholder="Ví dụ: TS. Phạm Minh Đức" required />
+          <p class="form-error" id="uErrName" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="uFieldEmail" class="form-label">Email đăng nhập <span class="req-star">*</span></label>
+          <input type="email" id="uFieldEmail" class="form-input" placeholder="ten@calculuslab.edu.vn" required />
+          <p class="form-error" id="uErrEmail" hidden></p>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="uFieldRole" class="form-label">Vai trò</label>
+            <select id="uFieldRole" class="form-input">
+              <option value="student">Sinh viên</option>
+              <option value="lecturer">Giảng viên</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="uFieldStatus" class="form-label">Trạng thái</label>
+            <select id="uFieldStatus" class="form-input">
+              <option value="active">Hoạt động</option>
+              <option value="pending">Chờ duyệt</option>
+              <option value="locked">Đã khóa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-outline-stone" id="btnCancelUserModal">Hủy</button>
+          <button type="submit" class="btn btn-sm btn-terracotta">Lưu tài khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/admin-layout.js" defer></script>
+  <script src="../js/modules/admin-users.js" defer></script>
+</body>
+</html>

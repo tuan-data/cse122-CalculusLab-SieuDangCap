@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng quan Quản trị viên — CalculusLab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/design-tokens.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="app-shell-body">
+  <div class="app-shell">
+    <div id="adminSidebarMount"></div>
+
+    <div class="app-workspace">
+      <div id="adminTopbarMount"></div>
+
+      <main class="workspace-main">
+        <div class="courses-heading-row">
+          <div>
+            <h1 class="workspace-title">Bảng điều khiển Quản trị viên (Admin Dashboard)</h1>
+            <p class="workspace-subtitle">Theo dõi toàn bộ tài khoản, khóa học Giải tích 1–2, bài nộp và tiến độ chấm điểm đồng bộ trực tiếp từ db.json.</p>
+          </div>
+          <div class="admin-action-row">
+            <a href="admin-users.html" class="btn btn-sm btn-outline-stone">👥 Quản lý tài khoản</a>
+            <a href="admin-courses.html" class="btn btn-sm btn-terracotta">➕ Quản lý khóa học</a>
+          </div>
+        </div>
+
+        <!-- Thanh chuyen trang thai nhanh (ho tro ca ?state=loading/empty/error) -->
+        <div class="state-demo-strip" aria-label="Kiểm thử trạng thái giao diện">
+          <div class="state-demo-group">
+            <span>Trạng thái dữ liệu:</span>
+            <button type="button" class="btn btn-sm btn-soft-warm" data-dash-state="ready">Dữ liệu thật</button>
+            <button type="button" class="btn btn-sm btn-outline-stone" data-dash-state="loading">Đang tải</button>
+            <button type="button" class="btn btn-sm btn-outline-stone" data-dash-state="empty">Rỗng</button>
+            <button type="button" class="btn btn-sm btn-outline-stone" data-dash-state="error">Lỗi</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-stone" id="btnReloadDbJson">↺ Đồng bộ lại từ db.json</button>
+        </div>
+
+        <div id="dashboardRoot"></div>
+
+        <div id="adminFooterMount"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/admin-layout.js" defer></script>
+  <script src="../js/modules/admin-dashboard.js" defer></script>
+</body>
+</html>

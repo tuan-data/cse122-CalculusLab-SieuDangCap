@@ -1,0 +1,247 @@
+/* ==========================================================================
+   CalculusLab — Extended CSS Design Tokens (TASK-06 | SV3: Tu Thi Tra My)
+   Dong bo 100% voi bang mau Warm Stone / Terracotta trong css/style.css & Figma
+   ========================================================================== */
+
+:root {
+  /* Typography Scale */
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 13.5px;
+  --text-base: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+
+  /* Spacing Scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Semantic Status Palette (Bo sung cho Admin / Giang vien / Sinh vien) */
+  --status-success-text: #047857;
+  --status-success-bg: #d1fae5;
+  --status-success-border: #a7f3d0;
+
+  --status-warning-text: #b45309;
+  --status-warning-bg: #fef3c7;
+  --status-warning-border: #fde68a;
+
+  --status-danger-text: #be123c;
+  --status-danger-bg: #ffe4e6;
+  --status-danger-border: #fecdd3;
+
+  --status-info-text: #1d4ed8;
+  --status-info-bg: #dbeafe;
+  --status-info-border: #bfdbfe;
+
+  --status-neutral-text: #57534e;
+  --status-neutral-bg: #f5f0e8;
+  --status-neutral-border: #e7d8c9;
+
+  /* Radii & Elevation */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --shadow-card: 0 10px 28px rgba(28, 25, 23, 0.05);
+  --shadow-modal: 0 24px 48px rgba(28, 25, 23, 0.18);
+
+  /* Z-index Layers */
+  --z-sidebar: 60;
+  --z-overlay: 55;
+  --z-modal: 120;
+  --z-toast: 150;
+}
+
+/* Warm Espresso Dark Mode Tokens */
+[data-theme="dark"] {
+  --status-success-text: #6ee7b7;
+  --status-success-bg: rgba(16, 185, 129, 0.16);
+  --status-success-border: rgba(16, 185, 129, 0.35);
+
+  --status-warning-text: #fcd34d;
+  --status-warning-bg: rgba(217, 119, 6, 0.18);
+  --status-warning-border: rgba(217, 119, 6, 0.36);
+
+  --status-danger-text: #fda4af;
+  --status-danger-bg: rgba(225, 29, 72, 0.18);
+  --status-danger-border: rgba(225, 29, 72, 0.36);
+
+  --status-info-text: #93c5fd;
+  --status-info-bg: rgba(37, 99, 235, 0.18);
+  --status-info-border: rgba(37, 99, 235, 0.36);
+
+  --status-neutral-text: #d6d3d1;
+  --status-neutral-bg: #342d29;
+  --status-neutral-border: #4a403a;
+}
+
+/* Shared Status Pills & Role Badges */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.status-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-success {
+  color: var(--status-success-text);
+  background: var(--status-success-bg);
+  border-color: var(--status-success-border);
+}
+
+.status-warning {
+  color: var(--status-warning-text);
+  background: var(--status-warning-bg);
+  border-color: var(--status-warning-border);
+}
+
+.status-danger {
+  color: var(--status-danger-text);
+  background: var(--status-danger-bg);
+  border-color: var(--status-danger-border);
+}
+
+.status-info {
+  color: var(--status-info-text);
+  background: var(--status-info-bg);
+  border-color: var(--status-info-border);
+}
+
+.status-neutral {
+  color: var(--status-neutral-text);
+  background: var(--status-neutral-bg);
+  border-color: var(--status-neutral-border);
+}
+
+/* Shared Compact Action Buttons */
+.btn-sm {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.btn-terracotta {
+  background-color: var(--color-terracotta);
+  border: 1px solid var(--color-terracotta);
+  color: #ffffff;
+}
+
+.btn-terracotta:hover {
+  background-color: var(--color-terracotta-dark);
+  border-color: var(--color-terracotta-dark);
+}
+
+.btn-soft-warm {
+  background-color: var(--color-warm-peach);
+  border: 1px solid var(--color-warm-peach-border);
+  color: var(--color-terracotta-dark);
+}
+
+.btn-soft-warm:hover {
+  background-color: #fde6cc;
+}
+
+.btn-outline-stone {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-btn-border);
+  color: var(--color-espresso-800);
+}
+
+.btn-outline-stone:hover {
+  border-color: var(--color-terracotta);
+  color: var(--color-terracotta);
+}
+
+.btn-danger-soft {
+  background-color: var(--status-danger-bg);
+  border: 1px solid var(--status-danger-border);
+  color: var(--status-danger-text);
+}
+
+.btn-danger-soft:hover {
+  filter: brightness(0.96);
+}
+
+/* 3 Trang thai UI chuan (Loading / Empty / Error) dung chung toan du an */
+.ui-state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 44px 20px;
+  gap: 10px;
+}
+
+.ui-state-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-warm-peach);
+  border: 1px solid var(--color-warm-peach-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.ui-state-box.is-error .ui-state-icon {
+  background: var(--status-danger-bg);
+  border-color: var(--status-danger-border);
+}
+
+.ui-state-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-espresso-900);
+}
+
+.ui-state-desc {
+  margin: 0;
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-stone-600);
+}
+
+.ui-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-terracotta);
+  animation: cl-spin 0.75s linear infinite;
+}
+
+@keyframes cl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mono-code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+}
