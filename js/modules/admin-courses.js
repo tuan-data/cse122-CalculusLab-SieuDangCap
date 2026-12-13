@@ -141,6 +141,27 @@
         "    <tbody>" + rows + "</tbody>" +
         "  </table>" +
         "</div>";
+    } else {
+      const cards = list.map(function (c) {
+        const isArchived = c.status === "archived";
+        const statusPill = isArchived
+          ? '<span class="status-pill status-neutral">Đã lưu trữ</span>'
+          : '<span class="status-pill status-success">Đang mở</span>';
+        return (
+          '<article class="admin-entity-card">' +
+          '  <div class="admin-entity-head">' +
+          '    <div><span class="mono-code" style="color:var(--color-terracotta);">' + esc(c.code || ("C-" + c.id)) + " · " + esc(c.semester) + '</span><h3 style="margin:4px 0 0; font-size:15.5px;">' + esc(c.title) + "</h3></div>" +
+          statusPill +
+          "  </div>" +
+          '  <p style="margin:0; font-size:12.5px; color:var(--color-stone-600); line-height:1.5;">' + esc(c.summary || "Chưa có mô tả.") + "</p>" +
+          '  <div style="font-size:12px; color:var(--color-stone-500);">' + esc(c.metaText || ((c.lessonsCount || 0) + " bài giảng · " + (c.studentsCount || 0) + " SV")) + "</div>" +
+          '  <div class="admin-entity-foot">' + renderActions(c) + "</div>" +
+          "</article>"
+        );
+      }).join("");
+
+      container.innerHTML = '<div class="admin-card-grid">' + cards + "</div>";
     }
   }
+
 })();
