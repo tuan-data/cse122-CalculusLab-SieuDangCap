@@ -24,4 +24,24 @@
     return all.filter(function (ch) { return String(ch.courseId) === String(courseId); });
   }
 
+  function getFilteredCourses() {
+    const courses = Array.isArray(currentDb && currentDb.courses) ? currentDb.courses : [];
+    const kw = (document.getElementById("courseSearchInput").value || "").trim().toLowerCase();
+    const sem = document.getElementById("courseSemFilter").value;
+    const st = document.getElementById("courseStatusFilter").value;
+
+    return courses.filter(function (c) {
+      const matchSem = sem === "all" || c.semester === sem;
+      const status = c.status || "active";
+      const matchStatus = st === "all" || status === st;
+      if (!matchSem || !matchStatus) return false;
+      if (!kw) return true;
+      return (
+        String(c.code || "").toLowerCase().includes(kw) ||
+        String(c.title || "").toLowerCase().includes(kw) ||
+        String(c.summary || "").toLowerCase().includes(kw)
+      );
+    });
+  }
+
 })();
