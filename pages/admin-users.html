@@ -72,6 +72,39 @@
     </div>
   </div>
 
+  <!-- Modal Them / Sua Tai khoan -->
+  <div class="modal-backdrop" id="userModal" hidden role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="status-pill status-info">Quản trị tài khoản</span>
+          <h2 class="modal-title" id="userModalTitle">Tạo tài khoản mới</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseUserModal" aria-label="Đóng">✕</button>
+      </div>
+
+      <form id="userForm" class="enroll-form" novalidate>
+        <input type="hidden" id="uFieldId" />
+        <div class="form-field">
+          <label for="uFieldName" class="form-label">Họ và tên <span class="req-star">*</span></label>
+          <input type="text" id="uFieldName" class="form-input" placeholder="Ví dụ: TS. Phạm Minh Đức" required />
+          <p class="form-error" id="uErrName" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="uFieldEmail" class="form-label">Email đăng nhập <span class="req-star">*</span></label>
+          <input type="email" id="uFieldEmail" class="form-input" placeholder="ten@calculuslab.edu.vn" required />
+          <p class="form-error" id="uErrEmail" hidden></p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-outline-stone" id="btnCancelUserModal">Hủy</button>
+          <button type="submit" class="btn btn-sm btn-terracotta">Lưu tài khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="../js/api.js" defer></script>
   <script src="../js/modules/admin-layout.js" defer></script>
   <script src="../js/modules/admin-users.js" defer></script>
