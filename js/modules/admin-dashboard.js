@@ -42,4 +42,17 @@
     if (btn) btn.addEventListener("click", function () { loadDashboard({ forceRefresh: true, ignoreForcedState: true }); });
   }
 
+  function renderError(root, msg) {
+    const esc = window.AdminLayout.escapeHtml;
+    root.innerHTML =
+      '<section class="admin-panel"><div class="ui-state-box is-error">' +
+      '  <div class="ui-state-icon">⚠️</div>' +
+      '  <h2 class="ui-state-title">Không thể tải báo cáo tổng quan</h2>' +
+      '  <p class="ui-state-desc">' + esc(msg || "Lỗi kết nối Mock API (db.json). Vui lòng mở bằng Live Server hoặc thử lại.") + "</p>" +
+      '  <button type="button" class="btn btn-sm btn-terracotta" id="dashRetryBtn">Thử tải lại</button>' +
+      "</div></section>";
+    const btn = document.getElementById("dashRetryBtn");
+    if (btn) btn.addEventListener("click", function () { loadDashboard({ forceRefresh: true, ignoreForcedState: true }); });
+  }
+
 })();
