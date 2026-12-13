@@ -199,4 +199,31 @@
     return !msg;
   }
 
+  function openModal(user) {
+    const modal = document.getElementById("userModal");
+    setError("uFieldName", "uErrName", "");
+    setError("uFieldEmail", "uErrEmail", "");
+
+    if (user) {
+      document.getElementById("userModalTitle").textContent = "Chỉnh sửa tài khoản #" + user.id;
+      document.getElementById("uFieldId").value = user.id;
+      document.getElementById("uFieldName").value = user.fullName || "";
+      document.getElementById("uFieldEmail").value = user.email || "";
+      document.getElementById("uFieldRole").value = user.role || "student";
+      document.getElementById("uFieldStatus").value = user.status || "active";
+    } else {
+      document.getElementById("userModalTitle").textContent = "Tạo tài khoản mới";
+      document.getElementById("userForm").reset();
+      document.getElementById("uFieldId").value = "";
+      document.getElementById("uFieldRole").value = "student";
+      document.getElementById("uFieldStatus").value = "active";
+    }
+    modal.hidden = false;
+    document.getElementById("uFieldName").focus();
+  }
+
+  function closeModal() {
+    document.getElementById("userModal").hidden = true;
+  }
+
 })();
