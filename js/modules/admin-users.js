@@ -1,0 +1,27 @@
+/* ==========================================================================
+   CalculusLab — Admin User Management Controller (pages/admin-users.html)
+   TASK-09 | SV3: Tu Thi Tra My
+   Tich hop truc tiep CalculusApi (db.json -> users[]), validate form,
+   loc/tim kiem, doi Bang/The, Duyet & Khoa/Mo khoa mem.
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  let currentDb = null;
+  let uiState = "ready";
+  let viewMode = "table";
+
+  const ROLE_META = {
+    admin: { label: "Quản trị viên", cls: "status-warning" },
+    lecturer: { label: "Giảng viên", cls: "status-info" },
+    student: { label: "Sinh viên", cls: "status-neutral" }
+  };
+
+  const STATUS_META = {
+    active: { label: "Hoạt động", cls: "status-success" },
+    pending: { label: "Chờ duyệt", cls: "status-warning" },
+    locked: { label: "Đã khóa", cls: "status-danger" }
+  };
+
+})();
