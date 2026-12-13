@@ -211,4 +211,39 @@
     });
   }
 
+  async function loadDashboard(options) {
+    const root = document.getElementById("dashboardRoot");
+    if (!root) return;
+    const opts = options || {};
+    const forced = opts.ignoreForcedState ? null : (window.CalculusApi ? window.CalculusApi.getForcedState() : null);
+
+    if (forced === "loading") {
+      activeMode = "loading";
+      setStateButtons("loading");
+      renderLoading(root);
+      return;
+    }
+
+    activeMode = "ready";
+    setStateButtons("ready");
+    renderLoading(root);
+
+    try {
+      const db = await window.CalculusApi.loadDatabase(opts);
+      currentDb = db;
+      const hasData = (db.users && db.users.length) || (db.courses && db.courses.length);
+      if (!hasData) {
+        activeMode = "empty";
+        setStateButtons("empty");
+        renderEmpty(root);
+      } else {
+        renderReady(root, db);
+      }
+    } catch (err) {
+      activeMode = "error";
+      setStateButtons("error");
+      renderError(root, err && err.message);
+    }
+  }
+
 })();
