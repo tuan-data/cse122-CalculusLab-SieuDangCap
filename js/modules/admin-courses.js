@@ -309,6 +309,42 @@
       }
     });
 
+    document.getElementById("chapterListBox").addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-toggle-ch]");
+      if (!btn || !currentDb) return;
+      const chId = btn.getAttribute("data-toggle-ch");
+      const ch = currentDb.chapters.find(function (item) { return String(item.id) === String(chId); });
+      if (!ch) return;
+      ch.status = ch.status === "archived" ? "active" : "archived";
+      window.CalculusApi.saveDatabase(currentDb);
+      window.AdminLayout.showToast(ch.status === "archived" ? "Đã lưu trữ chương!" : "Đã khôi phục chương!");
+      openChapterModal(document.getElementById("chCourseId").value);
+      render();
+    });
+
+    document.getElementById("chapterForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!currentDb) return;
+      const courseId = Number(document.getElementById("chCourseId").value);
+      const title = (document.getElementById("chFieldTitle").value || "").trim();
+      if (!setErr("chFieldTitle", "chErrTitle", title.length < 3 ? "Tên chương phải có ít nhất 3 ký tự." : "")) return;
+
+      const existing = getChaptersForCourse(courseId);
+      const maxId = currentDb.chapters.reduce(function (m, c) { return Math.max(m, Number(c.id) || 0); }, 0);
+      currentDb.chapters.push({
+        id: maxId + 1,
+        courseId: courseId,
+        order: existing.length + 1,
+        title: title,
+        status: "active"
+      });
+      window.CalculusApi.saveDatabase(currentDb);
+      document.getElementById("chFieldTitle").value = "";
+      window.AdminLayout.showToast("Đã thêm chương mới vào khóa học!");
+      openChapterModal(courseId);
+      render();
+    });
+
     loadCourses();
   });
 })();
