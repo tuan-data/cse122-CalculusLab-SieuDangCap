@@ -71,6 +71,70 @@
     </div>
   </div>
 
+  <!-- Modal Tao / Sua Khoa hoc -->
+  <div class="modal-backdrop" id="courseModal" hidden role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="status-pill status-warning">Cấu trúc học phần</span>
+          <h2 class="modal-title" id="courseModalTitle">Tạo khóa học mới</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseCourseModal" aria-label="Đóng">✕</button>
+      </div>
+
+      <form id="courseForm" class="enroll-form" novalidate>
+        <input type="hidden" id="cFieldId" />
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="cFieldCode" class="form-label">Mã học phần <span class="req-star">*</span></label>
+            <input type="text" id="cFieldCode" class="form-input mono-code" placeholder="VD: CALC103" required />
+            <p class="form-error" id="cErrCode" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="cFieldSemester" class="form-label">Học kỳ</label>
+            <select id="cFieldSemester" class="form-input">
+              <option value="HKI">HKI · Giải tích 1</option>
+              <option value="HKII">HKII · Giải tích 2</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="cFieldTitle" class="form-label">Tên khóa học <span class="req-star">*</span></label>
+          <input type="text" id="cFieldTitle" class="form-input" placeholder="VD: Phương trình vi phân &amp; Ứng dụng" required />
+          <p class="form-error" id="cErrTitle" hidden></p>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="cFieldLessons" class="form-label">Số bài giảng <span class="req-star">*</span></label>
+            <input type="number" id="cFieldLessons" class="form-input" min="1" max="50" value="10" required />
+            <p class="form-error" id="cErrLessons" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="cFieldAccent" class="form-label">Màu thẻ hiển thị</label>
+            <select id="cFieldAccent" class="form-input">
+              <option value="terracotta">Terracotta (Cam đất)</option>
+              <option value="emerald">Emerald (Xanh ngọc)</option>
+              <option value="amber">Amber (Hổ phách)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="cFieldSummary" class="form-label">Mô tả khóa học <span class="req-star">*</span></label>
+          <textarea id="cFieldSummary" class="form-input" rows="3" placeholder="Tóm tắt nội dung chính và tính năng trực quan..." required></textarea>
+          <p class="form-error" id="cErrSummary" hidden></p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-outline-stone" id="btnCancelCourseModal">Hủy</button>
+          <button type="submit" class="btn btn-sm btn-terracotta">Lưu khóa học</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="../js/api.js" defer></script>
   <script src="../js/modules/admin-layout.js" defer></script>
   <script src="../js/modules/admin-courses.js" defer></script>
