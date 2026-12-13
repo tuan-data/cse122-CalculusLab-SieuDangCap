@@ -132,3 +132,53 @@
   border-color: var(--status-neutral-border);
 }
 
+/* Shared Compact Action Buttons */
+.btn-sm {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.btn-terracotta {
+  background-color: var(--color-terracotta);
+  border: 1px solid var(--color-terracotta);
+  color: #ffffff;
+}
+
+.btn-terracotta:hover {
+  background-color: var(--color-terracotta-dark);
+  border-color: var(--color-terracotta-dark);
+}
+
+.btn-soft-warm {
+  background-color: var(--color-warm-peach);
+  border: 1px solid var(--color-warm-peach-border);
+  color: var(--color-terracotta-dark);
+}
+
+.btn-soft-warm:hover {
+  background-color: #fde6cc;
+}
+
+.btn-outline-stone {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-btn-border);
+  color: var(--color-espresso-800);
+}
+
+.btn-outline-stone:hover {
+  border-color: var(--color-terracotta);
+  color: var(--color-terracotta);
+}
+
+.btn-danger-soft {
+  background-color: var(--status-danger-bg);
+  border: 1px solid var(--status-danger-border);
+  color: var(--status-danger-text);
+}
+
+.btn-danger-soft:hover {
+  filter: brightness(0.96);
+}
+
