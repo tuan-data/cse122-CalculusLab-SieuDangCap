@@ -246,4 +246,28 @@
     }
   }
 
+  document.addEventListener("DOMContentLoaded", function () {
+    window.AdminLayout.init({
+      activePage: "admin-dashboard",
+      searchPlaceholder: "Tìm nhanh tài khoản hoặc khóa học...",
+      quickHref: "admin-courses.html",
+      quickLabel: "+ Khóa học"
+    });
+
+    const root = document.getElementById("dashboardRoot");
+    document.querySelectorAll("[data-dash-state]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const mode = btn.getAttribute("data-dash-state");
+        activeMode = mode;
+        setStateButtons(mode);
+        if (mode === "loading") return renderLoading(root);
+        if (mode === "empty") return renderEmpty(root);
+        if (mode === "error") return renderError(root, "Đang mô phỏng trạng thái lỗi kết nối Mock API để kiểm thử.");
+        if (currentDb) renderReady(root, currentDb);
+        else loadDashboard({ ignoreForcedState: true });
+      });
+    });
+
+    loadDashboard();
+  });
 })();
