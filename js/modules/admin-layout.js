@@ -58,5 +58,106 @@
     }
   ];
 
+  function renderSidebar(activePage) {
+    const groupsHtml = NAV_GROUPS.map(function (group) {
+      const linksHtml = group.items
+        .map(function (item) {
+          const isActive = item.id === activePage ? " active" : "";
+          const aria = item.id === activePage ? ' aria-current="page"' : "";
+          return (
+            '<a href="' +
+            item.href +
+            '" class="sidebar-link' +
+            isActive +
+            '"' +
+            aria +
+            ">" +
+            '<span class="sidebar-icon" aria-hidden="true">' +
+            item.icon +
+            "</span>" +
+            "<span>" +
+            item.label +
+            "</span>" +
+            "</a>"
+          );
+        })
+        .join("");
+
+      return (
+        '<div class="sidebar-group-title">' +
+        group.title +
+        "</div>" +
+        '<nav class="sidebar-nav" aria-label="' +
+        group.title +
+        '">' +
+        linksHtml +
+        "</nav>"
+      );
+    }).join("");
+
+    return (
+      '<aside class="cozy-sidebar" id="appSidebar" aria-label="Điều hướng quản trị">' +
+      '  <a href="../index.html" class="sidebar-brand">' +
+      '    <span class="sidebar-logo-box">' +
+      '      <img src="../assets/images/logo.png" alt="CalculusLab" class="sidebar-logo-img" onerror="this.style.display='none'" />' +
+      "    </span>" +
+      '    <span class="sidebar-brand-text">Calculus<span class="sidebar-brand-accent">Lab</span></span>' +
+      "  </a>" +
+      groupsHtml +
+      '  <div class="sidebar-spacer"></div>' +
+      '  <div class="sidebar-streak">' +
+      '    <span class="streak-label">Vai trò hiện tại</span>' +
+      '    <span class="streak-value">Admin · SV3</span>' +
+      "  </div>" +
+      "</aside>" +
+      '<div class="sidebar-overlay" id="sidebarOverlay" hidden></div>'
+    );
+  }
+
+  function renderTopbar(options) {
+    const placeholder = (options && options.searchPlaceholder) || "Tìm nhanh trong khu vực Quản trị...";
+    const quickHref = (options && options.quickHref) || "admin-courses.html";
+    const quickLabel = (options && options.quickLabel) || "Khóa học";
+
+    return (
+      '<header class="cozy-topbar">' +
+      '  <div class="topbar-left">' +
+      '    <button type="button" class="app-sidebar-toggle" id="sidebarToggleBtn" aria-label="Mở menu" aria-expanded="false">☰</button>' +
+      '    <div class="topbar-search">' +
+      '      <input type="search" id="globalAdminSearch" class="topbar-search-input" placeholder="' +
+      escapeHtml(placeholder) +
+      '" aria-label="Tìm kiếm nhanh" />' +
+      "    </div>" +
+      "  </div>" +
+      '  <div class="topbar-right">' +
+      '    <button type="button" class="theme-switch" id="themeToggleBtn" aria-label="Chuyển chế độ Sáng/Tối" aria-pressed="false">' +
+      '      <span class="theme-knob" aria-hidden="true">☀</span>' +
+      '      <span class="theme-moon" aria-hidden="true">🌙</span>' +
+      "    </button>" +
+      '    <a href="' +
+      quickHref +
+      '" class="topbar-quick-btn">' +
+      escapeHtml(quickLabel) +
+      "</a>" +
+      '    <div class="topbar-avatar" title="Từ Thị Trà My — Quản trị viên">TM</div>' +
+      "  </div>" +
+      "</header>"
+    );
+  }
+
+  function renderFooter() {
+    return (
+      '<footer class="workspace-footer">' +
+      '  <div class="footer-brand">' +
+      '    <img src="../assets/images/logo.png" alt="" width="24" height="24" class="footer-logo" onerror="this.style.display='none'" />' +
+      '    <span class="footer-title">CalculusLab · Khu vực Quản trị viên (SV3 — Từ Thị Trà My)</span>' +
+      "  </div>" +
+      '  <p class="footer-credits">' +
+      "    CSE122 BTL-01 · Nhóm: Nguyễn Mạnh Cường, Doãn Tuấn Anh, Từ Thị Trà My · © 2026" +
+      "  </p>" +
+      "</footer>"
+    );
+  }
+
   global.AdminLayout = { showToast, escapeHtml };
 })(window);
