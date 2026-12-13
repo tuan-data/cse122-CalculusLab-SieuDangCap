@@ -41,6 +41,32 @@
           <span id="userCountSummary" style="font-weight:600;">Đang tải...</span>
         </div>
 
+        <section class="admin-panel">
+          <div class="admin-toolbar">
+            <div class="admin-filters">
+              <input type="search" id="userSearchInput" class="admin-search-input" placeholder="Tìm theo họ tên, email hoặc ID..." aria-label="Tìm kiếm người dùng" />
+              <select id="userRoleFilter" class="admin-select" aria-label="Lọc theo vai trò">
+                <option value="all">Tất cả vai trò</option>
+                <option value="admin">Quản trị viên</option>
+                <option value="lecturer">Giảng viên</option>
+                <option value="student">Sinh viên</option>
+              </select>
+              <select id="userStatusFilter" class="admin-select" aria-label="Lọc theo trạng thái">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="active">Hoạt động</option>
+                <option value="pending">Chờ duyệt</option>
+                <option value="locked">Đã khóa</option>
+              </select>
+            </div>
+            <div class="view-mode-toggle" role="group" aria-label="Kiểu hiển thị">
+              <button type="button" class="view-mode-btn active" data-user-view="table">Bảng</button>
+              <button type="button" class="view-mode-btn" data-user-view="card">Thẻ</button>
+            </div>
+          </div>
+
+          <div id="usersContent"></div>
+        </section>
+
         <div id="adminFooterMount"></div>
       </main>
     </div>
