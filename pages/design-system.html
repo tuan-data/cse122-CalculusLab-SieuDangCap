@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalculusLab — Design Tokens & Khung điều hướng (TASK-06)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/design-tokens.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="app-shell-body">
+  <div class="app-shell">
+    <div id="adminSidebarMount"></div>
+    <div class="app-workspace">
+      <div id="adminTopbarMount"></div>
+
+      <main class="workspace-main">
+        <div class="courses-heading-row">
+          <div>
+            <h1 class="workspace-title">Hệ thống CSS Design Tokens &amp; Khung điều hướng</h1>
+            <p class="workspace-subtitle">TASK-06 · SV3 (Từ Thị Trà My) — Chuẩn hóa bảng màu Warm Stone / Terracotta, nút bấm, nhãn trạng thái và 3 trạng thái UI dùng chung.</p>
+          </div>
+          <div class="admin-action-row">
+            <button type="button" class="btn btn-sm btn-terracotta" id="demoToastBtn">Thử thông báo Toast</button>
+            <a href="admin-dashboard.html" class="btn btn-sm btn-soft-warm">Mở Admin Dashboard →</a>
+          </div>
+        </div>
+
+        <section class="admin-panel">
+          <div class="admin-panel-header">
+            <h2 class="admin-panel-title">1. Bảng màu chuẩn CalculusLab (Figma Page 02)</h2>
+          </div>
+          <div class="admin-panel-body">
+            <div class="swatch-grid">
+              <div class="swatch-card">
+                <div class="swatch-box" style="background: var(--color-terracotta);"></div>
+                <div class="swatch-info"><strong>Terracotta Primary</strong><br /><span class="mono-code">#c2591f</span></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-box" style="background: var(--color-teal-integral);"></div>
+                <div class="swatch-info"><strong>Teal Integral</strong><br /><span class="mono-code">#0d9488</span></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-box" style="background: var(--color-amber-tangent);"></div>
+                <div class="swatch-info"><strong>Amber Tangent</strong><br /><span class="mono-code">#d97706</span></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-box" style="background: var(--color-blue-curve);"></div>
+                <div class="swatch-info"><strong>Blue Curve</strong><br /><span class="mono-code">#2563eb</span></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-box" style="background: var(--color-espresso-900);"></div>
+                <div class="swatch-info"><strong>Espresso 900</strong><br /><span class="mono-code">#1c1917</span></div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-box" style="background: var(--color-warm-peach); border-bottom: 1px solid var(--color-border);"></div>
+                <div class="swatch-info"><strong>Warm Peach</strong><br /><span class="mono-code">#fff3e6</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="adminFooterMount"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/modules/admin-layout.js" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.AdminLayout.init({ activePage: "design-system", quickHref: "admin-users.html", quickLabel: "Tài khoản" });
+      var btn = document.getElementById("demoToastBtn");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          window.AdminLayout.showToast("Hệ thống Design Tokens & Toast thông báo đã sẵn sàng!");
+        });
+      }
+    });
+  </script>
+</body>
+</html>
