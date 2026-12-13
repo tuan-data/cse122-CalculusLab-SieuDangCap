@@ -319,6 +319,46 @@
       if (e.target.id === "userModal") closeModal();
     });
 
+    document.getElementById("userForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!currentDb) return;
+
+      const id = document.getElementById("uFieldId").value;
+      const fullName = (document.getElementById("uFieldName").value || "").trim();
+      const email = (document.getElementById("uFieldEmail").value || "").trim();
+      const role = document.getElementById("uFieldRole").value;
+      const status = document.getElementById("uFieldStatus").value;
+
+      const v1 = setError("uFieldName", "uErrName", fullName.length < 3 ? "Họ và tên phải có ít nhất 3 ký tự." : "");
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const v2 = setError("uFieldEmail", "uErrEmail", !emailOk ? "Email chưa đúng định dạng (vd: ten@calculuslab.edu.vn)." : "");
+      if (!v1 || !v2) return;
+
+      if (id) {
+        const idx = currentDb.users.findIndex(function (u) { return String(u.id) === String(id); });
+        if (idx !== -1) {
+          currentDb.users[idx] = Object.assign({}, currentDb.users[idx], { fullName, email, role, status });
+          window.CalculusApi.saveDatabase(currentDb);
+          window.AdminLayout.showToast("Đã cập nhật tài khoản " + fullName + "!");
+        }
+      } else {
+        const maxId = currentDb.users.reduce(function (m, u) { return Math.max(m, Number(u.id) || 0); }, 10);
+        currentDb.users.unshift({
+          id: maxId + 1,
+          fullName: fullName,
+          email: email,
+          role: role,
+          status: status
+        });
+        window.CalculusApi.saveDatabase(currentDb);
+        window.AdminLayout.showToast("Đã tạo tài khoản mới cho " + fullName + "!");
+      }
+
+      closeModal();
+      uiState = "ready";
+      render();
+    });
+
     loadUsers();
   });
 })();
