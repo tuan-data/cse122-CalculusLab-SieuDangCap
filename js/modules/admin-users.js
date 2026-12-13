@@ -162,6 +162,30 @@
         "    <tbody>" + rows + "</tbody>" +
         "  </table>" +
         "</div>";
+    } else {
+      const cards = list.map(function (u) {
+        const r = ROLE_META[u.role] || ROLE_META.student;
+        const s = STATUS_META[u.status] || STATUS_META.active;
+        return (
+          '<article class="admin-entity-card">' +
+          '  <div class="admin-entity-head">' +
+          '    <div class="admin-user-cell">' +
+          '      <span class="admin-avatar-sm">' + esc(getInitials(u.fullName)) + "</span>" +
+          '      <div><strong>' + esc(u.fullName) + '</strong><br /><span style="font-size:12px; color:var(--color-stone-500);">' + esc(u.email) + "</span></div>" +
+          "    </div>" +
+          '    <span class="status-pill ' + s.cls + '">' + s.label + "</span>" +
+          "  </div>" +
+          '  <div style="display:flex; justify-content:space-between; align-items:center;">' +
+          '    <span class="status-pill ' + r.cls + '">' + r.label + "</span>" +
+          '    <span class="mono-code" style="color:var(--color-stone-500);">ID #' + esc(u.id) + "</span>" +
+          "  </div>" +
+          '  <div class="admin-entity-foot">' + renderActionButtons(u) + "</div>" +
+          "</article>"
+        );
+      }).join("");
+
+      container.innerHTML = '<div class="admin-card-grid">' + cards + "</div>";
     }
   }
+
 })();
