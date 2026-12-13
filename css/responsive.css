@@ -364,4 +364,37 @@
   .exam-grid {
     grid-template-columns: 1fr;
   }
+
+  .lecturer-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lecturer-filter-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-input-inline {
+    max-width: none;
+    width: 100%;
+  }
+
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .tab-bar {
+    width: 100%;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .btn-create-primary {
+    width: 100%;
+  }
 }
