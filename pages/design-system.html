@@ -85,6 +85,35 @@
           </div>
         </section>
 
+        <section class="admin-panel">
+          <div class="admin-panel-header">
+            <h2 class="admin-panel-title">3. Mẫu 3 trạng thái bắt buộc (Loading / Empty / Error)</h2>
+          </div>
+          <div class="admin-card-grid">
+            <div class="admin-entity-card">
+              <div class="ui-state-box">
+                <div class="ui-spinner" aria-label="Đang tải"></div>
+                <h3 class="ui-state-title">Đang tải dữ liệu...</h3>
+                <p class="ui-state-desc">Đang đồng bộ từ Mock API (db.json / LocalStorage).</p>
+              </div>
+            </div>
+            <div class="admin-entity-card">
+              <div class="ui-state-box">
+                <div class="ui-state-icon">📭</div>
+                <h3 class="ui-state-title">Chưa có dữ liệu</h3>
+                <p class="ui-state-desc">Không tìm thấy bản ghi khớp với bộ lọc hiện tại.</p>
+              </div>
+            </div>
+            <div class="admin-entity-card">
+              <div class="ui-state-box is-error">
+                <div class="ui-state-icon">⚠️</div>
+                <h3 class="ui-state-title">Không thể tải dữ liệu</h3>
+                <p class="ui-state-desc">Kết nối Mock API gặp lỗi. Vui lòng thử tải lại.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <div id="adminFooterMount"></div>
       </main>
     </div>
