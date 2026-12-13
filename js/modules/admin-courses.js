@@ -225,4 +225,29 @@
     document.getElementById("chapterModal").hidden = false;
   }
 
+  async function loadCourses(options) {
+    const opts = options || {};
+    const forced = opts.ignoreForcedState ? null : (window.CalculusApi ? window.CalculusApi.getForcedState() : null);
+
+    if (forced === "loading") {
+      uiState = "loading";
+      render();
+      return;
+    }
+
+    uiState = "loading";
+    render();
+
+    try {
+      currentDb = await window.CalculusApi.loadDatabase(opts);
+      if (!Array.isArray(currentDb.courses)) currentDb.courses = [];
+      if (!Array.isArray(currentDb.chapters)) currentDb.chapters = [];
+      uiState = forced === "empty" ? "empty" : "ready";
+      render();
+    } catch (_err) {
+      uiState = "error";
+      render();
+    }
+  }
+
 })();
