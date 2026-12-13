@@ -19,4 +19,9 @@
     });
   }
 
+  function getChaptersForCourse(courseId) {
+    const all = Array.isArray(currentDb && currentDb.chapters) ? currentDb.chapters : [];
+    return all.filter(function (ch) { return String(ch.courseId) === String(courseId); });
+  }
+
 })();
