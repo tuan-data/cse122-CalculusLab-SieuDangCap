@@ -268,6 +268,14 @@
       });
     });
 
+    const reloadBtn = document.getElementById("btnReloadDbJson");
+    if (reloadBtn) {
+      reloadBtn.addEventListener("click", function () {
+        loadDashboard({ forceRefresh: true, ignoreForcedState: true });
+        window.AdminLayout.showToast("Đã đồng bộ dữ liệu mới nhất từ db.json!");
+      });
+    }
+
     loadDashboard();
   });
 })();
