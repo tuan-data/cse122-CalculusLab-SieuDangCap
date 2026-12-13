@@ -135,6 +135,33 @@
     </div>
   </div>
 
+  <!-- Modal Quan ly Chuong (dong bo db.chapters[]) -->
+  <div class="modal-backdrop" id="chapterModal" hidden role="dialog" aria-modal="true" aria-labelledby="chapterModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="status-pill status-info">Danh mục chương</span>
+          <h2 class="modal-title" id="chapterModalTitle">Quản lý chương</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseChapterModal" aria-label="Đóng">✕</button>
+      </div>
+
+      <div id="chapterListBox" style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;"></div>
+
+      <form id="chapterForm" class="enroll-form" novalidate style="padding-top:14px; border-top:1px solid var(--color-border);">
+        <input type="hidden" id="chCourseId" />
+        <div class="form-field">
+          <label for="chFieldTitle" class="form-label">Thêm chương mới <span class="req-star">*</span></label>
+          <input type="text" id="chFieldTitle" class="form-input" placeholder="VD: Chương 5 · Tích phân bội và ứng dụng" required />
+          <p class="form-error" id="chErrTitle" hidden></p>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-sm btn-terracotta">➕ Thêm chương</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="../js/api.js" defer></script>
   <script src="../js/modules/admin-layout.js" defer></script>
   <script src="../js/modules/admin-courses.js" defer></script>
