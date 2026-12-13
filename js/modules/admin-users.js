@@ -250,4 +250,40 @@
     }
   }
 
+  document.addEventListener("DOMContentLoaded", function () {
+    window.AdminLayout.init({
+      activePage: "admin-users",
+      searchPlaceholder: "Tìm nhanh tài khoản...",
+      quickHref: "admin-dashboard.html",
+      quickLabel: "Tổng quan",
+      onTopSearch: function (val) {
+        document.getElementById("userSearchInput").value = val;
+        uiState = "ready";
+        render();
+      }
+    });
+
+    document.getElementById("userSearchInput").addEventListener("input", function () { uiState = "ready"; render(); });
+    document.getElementById("userRoleFilter").addEventListener("change", function () { uiState = "ready"; render(); });
+    document.getElementById("userStatusFilter").addEventListener("change", function () { uiState = "ready"; render(); });
+
+    document.querySelectorAll("[data-user-view]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        viewMode = btn.getAttribute("data-user-view");
+        document.querySelectorAll("[data-user-view]").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-user-state]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        uiState = btn.getAttribute("data-user-state");
+        render();
+      });
+    });
+
+    loadUsers();
+  });
 })();
