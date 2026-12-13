@@ -117,5 +117,30 @@
       return;
     }
 
+    if (viewMode === "table") {
+      const rows = list.map(function (c) {
+        const isArchived = c.status === "archived";
+        const statusPill = isArchived
+          ? '<span class="status-pill status-neutral">Đã lưu trữ</span>'
+          : '<span class="status-pill status-success">Đang mở</span>';
+        return (
+          "<tr>" +
+          '  <td><span class="mono-code" style="color:var(--color-terracotta);">' + esc(c.code || ("C-" + c.id)) + "</span></td>" +
+          '  <td><strong>' + esc(c.title) + '</strong><br /><span style="font-size:12px; color:var(--color-stone-500);">' + esc(c.semesterBadge || c.semester) + "</span></td>" +
+          "  <td>" + (c.lessonsCount || 0) + " bài · " + (c.studentsCount || 0) + " SV</td>" +
+          "  <td>" + statusPill + "</td>" +
+          "  <td>" + renderActions(c) + "</td>" +
+          "</tr>"
+        );
+      }).join("");
+
+      container.innerHTML =
+        '<div class="admin-table-wrap">' +
+        '  <table class="data-table">' +
+        "    <thead><tr><th>Mã HP</th><th>Tên khóa học</th><th>Quy mô</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>" +
+        "    <tbody>" + rows + "</tbody>" +
+        "  </table>" +
+        "</div>";
+    }
   }
 })();
