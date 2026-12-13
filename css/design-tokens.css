@@ -58,3 +58,26 @@
   --z-toast: 150;
 }
 
+/* Warm Espresso Dark Mode Tokens */
+[data-theme="dark"] {
+  --status-success-text: #6ee7b7;
+  --status-success-bg: rgba(16, 185, 129, 0.16);
+  --status-success-border: rgba(16, 185, 129, 0.35);
+
+  --status-warning-text: #fcd34d;
+  --status-warning-bg: rgba(217, 119, 6, 0.18);
+  --status-warning-border: rgba(217, 119, 6, 0.36);
+
+  --status-danger-text: #fda4af;
+  --status-danger-bg: rgba(225, 29, 72, 0.18);
+  --status-danger-border: rgba(225, 29, 72, 0.36);
+
+  --status-info-text: #93c5fd;
+  --status-info-bg: rgba(37, 99, 235, 0.18);
+  --status-info-border: rgba(37, 99, 235, 0.36);
+
+  --status-neutral-text: #d6d3d1;
+  --status-neutral-bg: #342d29;
+  --status-neutral-border: #4a403a;
+}
+
