@@ -42,6 +42,30 @@
           <span id="courseCountSummary" style="font-weight:600;">Đang tải...</span>
         </div>
 
+        <section class="admin-panel">
+          <div class="admin-toolbar">
+            <div class="admin-filters">
+              <input type="search" id="courseSearchInput" class="admin-search-input" placeholder="Tìm theo mã học phần, tên khóa học..." aria-label="Tìm kiếm khóa học" />
+              <select id="courseSemFilter" class="admin-select" aria-label="Lọc theo học kỳ">
+                <option value="all">Tất cả học kỳ</option>
+                <option value="HKI">HKI · Giải tích 1</option>
+                <option value="HKII">HKII · Giải tích 2</option>
+              </select>
+              <select id="courseStatusFilter" class="admin-select" aria-label="Lọc theo trạng thái">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="active">Đang mở</option>
+                <option value="archived">Đã lưu trữ</option>
+              </select>
+            </div>
+            <div class="view-mode-toggle" role="group" aria-label="Kiểu hiển thị">
+              <button type="button" class="view-mode-btn active" data-course-view="table">Bảng</button>
+              <button type="button" class="view-mode-btn" data-course-view="card">Thẻ</button>
+            </div>
+          </div>
+
+          <div id="coursesContent"></div>
+        </section>
+
         <div id="adminFooterMount"></div>
       </main>
     </div>
