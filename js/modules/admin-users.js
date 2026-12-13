@@ -79,4 +79,61 @@
     );
   }
 
+  function render() {
+    const container = document.getElementById("usersContent");
+    const countLabel = document.getElementById("userCountSummary");
+    const esc = window.AdminLayout.escapeHtml;
+    if (!container) return;
+
+    setStateButtons(uiState);
+
+    if (uiState === "loading") {
+      if (countLabel) countLabel.textContent = "Đang tải...";
+      container.innerHTML =
+        '<div class="ui-state-box">' +
+        '  <div class="ui-spinner"></div>' +
+        '  <h2 class="ui-state-title">Đang tải danh sách tài khoản...</h2>' +
+        '  <p class="ui-state-desc">Đang truy xuất dữ liệu người dùng từ CalculusApi.</p>' +
+        "</div>";
+      return;
+    }
+
+    if (uiState === "error") {
+      if (countLabel) countLabel.textContent = "Lỗi kết nối";
+      container.innerHTML =
+        '<div class="ui-state-box is-error">' +
+        '  <div class="ui-state-icon">⚠️</div>' +
+        '  <h2 class="ui-state-title">Không thể tải danh sách tài khoản</h2>' +
+        '  <p class="ui-state-desc">Kết nối Mock API gặp lỗi. Vui lòng thử tải lại.</p>' +
+        '  <button type="button" class="btn btn-sm btn-terracotta" id="btnRetryUsers">Thử tải lại</button>' +
+        "</div>";
+      document.getElementById("btnRetryUsers").addEventListener("click", function () {
+        loadUsers({ forceRefresh: true, ignoreForcedState: true });
+      });
+      return;
+    }
+
+    const list = uiState === "empty" ? [] : getFilteredUsers();
+    const total = Array.isArray(currentDb && currentDb.users) ? currentDb.users.length : 0;
+    if (countLabel) countLabel.textContent = "Hiển thị " + list.length + " / " + total + " tài khoản";
+
+    if (list.length === 0) {
+      container.innerHTML =
+        '<div class="ui-state-box">' +
+        '  <div class="ui-state-icon">👥</div>' +
+        '  <h2 class="ui-state-title">Chưa có tài khoản nào phù hợp</h2>' +
+        '  <p class="ui-state-desc">Hãy đặt lại bộ lọc tìm kiếm hoặc bấm "Tạo tài khoản mới".</p>' +
+        '  <button type="button" class="btn btn-sm btn-outline-stone" id="btnResetUserFilters">Đặt lại bộ lọc</button>' +
+        "</div>";
+      document.getElementById("btnResetUserFilters").addEventListener("click", function () {
+        document.getElementById("userSearchInput").value = "";
+        document.getElementById("userRoleFilter").value = "all";
+        document.getElementById("userStatusFilter").value = "all";
+        uiState = "ready";
+        render();
+      });
+      return;
+    }
+
+  }
 })();
