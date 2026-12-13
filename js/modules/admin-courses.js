@@ -175,4 +175,27 @@
     return !msg;
   }
 
+  function openCourseModal(course) {
+    ["Code", "Title", "Lessons", "Summary"].forEach(function (k) {
+      setErr("cField" + k, "cErr" + k, "");
+    });
+    if (course) {
+      document.getElementById("courseModalTitle").textContent = "Chỉnh sửa khóa học (" + (course.code || course.id) + ")";
+      document.getElementById("cFieldId").value = course.id;
+      document.getElementById("cFieldCode").value = course.code || "";
+      document.getElementById("cFieldSemester").value = course.semester || "HKI";
+      document.getElementById("cFieldTitle").value = course.title || "";
+      document.getElementById("cFieldLessons").value = course.lessonsCount || 10;
+      document.getElementById("cFieldAccent").value = course.accent || "terracotta";
+      document.getElementById("cFieldSummary").value = course.summary || "";
+    } else {
+      document.getElementById("courseModalTitle").textContent = "Tạo khóa học mới";
+      document.getElementById("courseForm").reset();
+      document.getElementById("cFieldId").value = "";
+      document.getElementById("cFieldLessons").value = 10;
+    }
+    document.getElementById("courseModal").hidden = false;
+    document.getElementById("cFieldCode").focus();
+  }
+
 })();
