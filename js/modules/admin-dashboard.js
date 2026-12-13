@@ -61,4 +61,10 @@
     return "fill-terracotta";
   }
 
+  function getRoleLabel(role) {
+    if (role === "admin") return "Quản trị viên";
+    if (role === "lecturer") return "Giảng viên";
+    return "Sinh viên";
+  }
+
 })();
