@@ -97,6 +97,25 @@
           <p class="form-error" id="uErrEmail" hidden></p>
         </div>
 
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="uFieldRole" class="form-label">Vai trò</label>
+            <select id="uFieldRole" class="form-input">
+              <option value="student">Sinh viên</option>
+              <option value="lecturer">Giảng viên</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="uFieldStatus" class="form-label">Trạng thái</label>
+            <select id="uFieldStatus" class="form-input">
+              <option value="active">Hoạt động</option>
+              <option value="pending">Chờ duyệt</option>
+              <option value="locked">Đã khóa</option>
+            </select>
+          </div>
+        </div>
+
         <div class="modal-footer">
           <button type="button" class="btn btn-sm btn-outline-stone" id="btnCancelUserModal">Hủy</button>
           <button type="submit" class="btn btn-sm btn-terracotta">Lưu tài khoản</button>
