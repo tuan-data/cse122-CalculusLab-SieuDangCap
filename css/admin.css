@@ -422,3 +422,49 @@ textarea.form-input {
   font-size: 12px;
 }
 
+/* Dark Mode Overrides for Admin Components */
+[data-theme="dark"] .admin-kpi-card,
+[data-theme="dark"] .admin-panel,
+[data-theme="dark"] .swatch-card {
+  background-color: #292320;
+  border-color: #3f3630;
+}
+
+[data-theme="dark"] .admin-entity-card,
+[data-theme="dark"] .state-demo-strip,
+[data-theme="dark"] .chapter-row,
+[data-theme="dark"] .admin-search-input,
+[data-theme="dark"] .admin-select,
+[data-theme="dark"] .view-mode-toggle,
+[data-theme="dark"] .form-input,
+[data-theme="dark"] .btn-outline-stone {
+  background-color: #241f1c;
+  border-color: #3f3630;
+  color: #f5f5f4;
+}
+
+[data-theme="dark"] .admin-kpi-value,
+[data-theme="dark"] .admin-panel-title,
+[data-theme="dark"] .ui-state-title,
+[data-theme="dark"] .form-label {
+  color: #fafaf9;
+}
+
+[data-theme="dark"] .admin-kpi-note,
+[data-theme="dark"] .ui-state-desc,
+[data-theme="dark"] .activity-meta,
+[data-theme="dark"] .state-demo-strip {
+  color: #d6d3d1;
+}
+
+[data-theme="dark"] .admin-bar-track {
+  background-color: #3a322d;
+}
+
+[data-theme="dark"] .data-table td,
+[data-theme="dark"] .data-table th,
+[data-theme="dark"] .admin-panel-header,
+[data-theme="dark"] .admin-toolbar {
+  border-color: #3f3630;
+}
+
