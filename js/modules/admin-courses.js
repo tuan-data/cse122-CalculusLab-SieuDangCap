@@ -345,6 +345,73 @@
       render();
     });
 
+    document.getElementById("courseForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!currentDb) return;
+
+      const id = document.getElementById("cFieldId").value;
+      const code = (document.getElementById("cFieldCode").value || "").trim().toUpperCase();
+      const semester = document.getElementById("cFieldSemester").value;
+      const title = (document.getElementById("cFieldTitle").value || "").trim();
+      const lessonsCount = Number(document.getElementById("cFieldLessons").value);
+      const accent = document.getElementById("cFieldAccent").value;
+      const summary = (document.getElementById("cFieldSummary").value || "").trim();
+
+      const v1 = setErr("cFieldCode", "cErrCode", code.length < 3 ? "Mã học phần tối thiểu 3 ký tự." : "");
+      const v2 = setErr("cFieldTitle", "cErrTitle", title.length < 4 ? "Tên khóa học tối thiểu 4 ký tự." : "");
+      const v3 = setErr("cFieldLessons", "cErrLessons", (!lessonsCount || lessonsCount < 1) ? "Số bài giảng phải lớn hơn 0." : "");
+      const v4 = setErr("cFieldSummary", "cErrSummary", summary.length < 10 ? "Mô tả ngắn tối thiểu 10 ký tự." : "");
+      if (!v1 || !v2 || !v3 || !v4) return;
+
+      const semesterBadge = semester === "HKI" ? "HKI · Giải tích 1" : "HKII · Giải tích 2";
+      if (id) {
+        const idx = currentDb.courses.findIndex(function (c) { return String(c.id) === String(id); });
+        if (idx !== -1) {
+          const old = currentDb.courses[idx];
+          currentDb.courses[idx] = Object.assign({}, old, {
+            code, semester, semesterBadge, title, lessonsCount, accent, summary,
+            metaText: lessonsCount + " bài giảng · " + (old.exercisesCount || 30) + " bài tập · " + (old.studentsCount || 0) + " SV"
+          });
+          window.CalculusApi.saveDatabase(currentDb);
+          window.AdminLayout.showToast("Đã cập nhật khóa học " + code + "!");
+        }
+      } else {
+        const maxId = currentDb.courses.reduce(function (m, c) { return Math.max(m, Number(c.id) || 0); }, 0);
+        currentDb.courses.unshift({
+          id: maxId + 1,
+          code: code,
+          title: title,
+          semester: semester,
+          semesterBadge: semesterBadge,
+          accent: accent,
+          lessonsCount: lessonsCount,
+          exercisesCount: 30,
+          studentsCount: 0,
+          metaText: lessonsCount + " bài giảng · 30 bài tập · 0 SV",
+          progressPercent: 0,
+          status: "active",
+          summary: summary,
+          syllabus: [
+            { week: "Tuần 1–3", topic: "Nền tảng lý thuyết & đồ thị trực quan cho " + title }
+          ]
+        });
+        window.CalculusApi.saveDatabase(currentDb);
+        window.AdminLayout.showToast("Đã tạo khóa học " + code + "! Sinh viên có thể thấy ngay ở trang Khóa học.");
+      }
+
+      document.getElementById("courseModal").hidden = true;
+      uiState = "ready";
+      render();
+    });
+
+    document.getElementById("btnOpenCourseModal").addEventListener("click", function () { openCourseModal(null); });
+    document.getElementById("btnCloseCourseModal").addEventListener("click", function () { document.getElementById("courseModal").hidden = true; });
+    document.getElementById("btnCancelCourseModal").addEventListener("click", function () { document.getElementById("courseModal").hidden = true; });
+    document.getElementById("courseModal").addEventListener("click", function (e) { if (e.target.id === "courseModal") e.target.hidden = true; });
+
+    document.getElementById("btnCloseChapterModal").addEventListener("click", function () { document.getElementById("chapterModal").hidden = true; });
+    document.getElementById("chapterModal").addEventListener("click", function (e) { if (e.target.id === "chapterModal") e.target.hidden = true; });
+
     loadCourses();
   });
 })();
