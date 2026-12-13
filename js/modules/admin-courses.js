@@ -284,6 +284,31 @@
       });
     });
 
+    document.getElementById("coursesContent").addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-cact]");
+      if (!btn || !currentDb) return;
+      const act = btn.getAttribute("data-cact");
+      const id = btn.getAttribute("data-id");
+      const course = currentDb.courses.find(function (c) { return String(c.id) === String(id); });
+      if (!course) return;
+
+      if (act === "edit") {
+        openCourseModal(course);
+      } else if (act === "chapters") {
+        openChapterModal(course.id);
+      } else if (act === "archive") {
+        course.status = "archived";
+        window.CalculusApi.saveDatabase(currentDb);
+        window.AdminLayout.showToast("Đã lưu trữ khóa học " + course.code + " (không xóa cứng dữ liệu).");
+        render();
+      } else if (act === "restore") {
+        course.status = "active";
+        window.CalculusApi.saveDatabase(currentDb);
+        window.AdminLayout.showToast("Đã mở lại khóa học " + course.code + "!");
+        render();
+      }
+    });
+
     loadCourses();
   });
 })();
