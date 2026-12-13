@@ -198,4 +198,31 @@
     document.getElementById("cFieldCode").focus();
   }
 
+  function openChapterModal(courseId) {
+    const course = (currentDb.courses || []).find(function (c) { return String(c.id) === String(courseId); });
+    if (!course) return;
+    const esc = window.AdminLayout.escapeHtml;
+
+    document.getElementById("chCourseId").value = course.id;
+    document.getElementById("chapterModalTitle").textContent = "Chương mục · " + (course.code || ("C-" + course.id));
+    setErr("chFieldTitle", "chErrTitle", "");
+
+    const chapters = getChaptersForCourse(course.id);
+    const box = document.getElementById("chapterListBox");
+    if (chapters.length === 0) {
+      box.innerHTML = '<div style="text-align:center; padding:12px; color:var(--color-stone-500); font-size:13px;">Khóa học này chưa có chương nào. Hãy thêm chương đầu tiên bên dưới.</div>';
+    } else {
+      box.innerHTML = chapters.map(function (ch) {
+        const archived = ch.status === "archived";
+        return (
+          '<div class="chapter-row' + (archived ? " is-archived" : "") + '">' +
+          '  <div><strong>' + esc(ch.title) + '</strong><br /><span style="font-size:11.5px; color:var(--color-stone-500);">Thứ tự #' + (ch.order || 1) + " · " + (archived ? "Đã lưu trữ" : "Đang mở") + "</span></div>" +
+          '  <button type="button" class="btn btn-sm btn-outline-stone" data-toggle-ch="' + esc(ch.id) + '">' + (archived ? "Khôi phục" : "Lưu trữ") + "</button>" +
+          "</div>"
+        );
+      }).join("");
+    }
+    document.getElementById("chapterModal").hidden = false;
+  }
+
 })();
