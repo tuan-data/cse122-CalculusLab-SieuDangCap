@@ -61,4 +61,61 @@
     );
   }
 
+  function render() {
+    const container = document.getElementById("coursesContent");
+    const countEl = document.getElementById("courseCountSummary");
+    const esc = window.AdminLayout.escapeHtml;
+    if (!container) return;
+
+    setStateButtons(uiState);
+
+    if (uiState === "loading") {
+      if (countEl) countEl.textContent = "Đang tải...";
+      container.innerHTML =
+        '<div class="ui-state-box">' +
+        '  <div class="ui-spinner"></div>' +
+        '  <h2 class="ui-state-title">Đang tải danh mục khóa học...</h2>' +
+        '  <p class="ui-state-desc">Đang đồng bộ danh sách khóa học và chương từ db.json.</p>' +
+        "</div>";
+      return;
+    }
+
+    if (uiState === "error") {
+      if (countEl) countEl.textContent = "Lỗi kết nối";
+      container.innerHTML =
+        '<div class="ui-state-box is-error">' +
+        '  <div class="ui-state-icon">⚠️</div>' +
+        '  <h2 class="ui-state-title">Không thể tải danh sách khóa học</h2>' +
+        '  <p class="ui-state-desc">Lỗi kết nối Mock API. Hãy kiểm tra Live Server hoặc thử tải lại.</p>' +
+        '  <button type="button" class="btn btn-sm btn-terracotta" id="btnRetryCourses">Thử tải lại</button>' +
+        "</div>";
+      document.getElementById("btnRetryCourses").addEventListener("click", function () {
+        loadCourses({ forceRefresh: true, ignoreForcedState: true });
+      });
+      return;
+    }
+
+    const list = uiState === "empty" ? [] : getFilteredCourses();
+    const total = Array.isArray(currentDb && currentDb.courses) ? currentDb.courses.length : 0;
+    if (countEl) countEl.textContent = "Hiển thị " + list.length + " / " + total + " khóa học";
+
+    if (list.length === 0) {
+      container.innerHTML =
+        '<div class="ui-state-box">' +
+        '  <div class="ui-state-icon">📚</div>' +
+        '  <h2 class="ui-state-title">Chưa có khóa học nào phù hợp</h2>' +
+        '  <p class="ui-state-desc">Thử đặt lại bộ lọc hoặc bấm "Tạo khóa học mới" để khởi tạo học phần.</p>' +
+        '  <button type="button" class="btn btn-sm btn-outline-stone" id="btnResetCourseFilters">Đặt lại bộ lọc</button>' +
+        "</div>";
+      document.getElementById("btnResetCourseFilters").addEventListener("click", function () {
+        document.getElementById("courseSearchInput").value = "";
+        document.getElementById("courseSemFilter").value = "all";
+        document.getElementById("courseStatusFilter").value = "all";
+        uiState = "ready";
+        render();
+      });
+      return;
+    }
+
+  }
 })();
