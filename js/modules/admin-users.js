@@ -40,4 +40,23 @@
     });
   }
 
+  function getFilteredUsers() {
+    const users = Array.isArray(currentDb && currentDb.users) ? currentDb.users : [];
+    const kw = (document.getElementById("userSearchInput").value || "").trim().toLowerCase();
+    const role = document.getElementById("userRoleFilter").value;
+    const status = document.getElementById("userStatusFilter").value;
+
+    return users.filter(function (u) {
+      const matchRole = role === "all" || u.role === role;
+      const matchStatus = status === "all" || u.status === status;
+      if (!matchRole || !matchStatus) return false;
+      if (!kw) return true;
+      return (
+        String(u.fullName || "").toLowerCase().includes(kw) ||
+        String(u.email || "").toLowerCase().includes(kw) ||
+        String(u.id || "").toLowerCase().includes(kw)
+      );
+    });
+  }
+
 })();
