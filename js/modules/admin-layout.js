@@ -159,5 +159,74 @@
     );
   }
 
-  global.AdminLayout = { showToast, escapeHtml };
+  function bindShellEvents(options) {
+    const sidebar = document.getElementById("appSidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+    const toggleBtn = document.getElementById("sidebarToggleBtn");
+
+    function setOpen(open) {
+      if (!sidebar || !toggleBtn) return;
+      sidebar.classList.toggle("is-open", open);
+      toggleBtn.setAttribute("aria-expanded", String(open));
+      if (overlay) overlay.hidden = !open;
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function () {
+        setOpen(toggleBtn.getAttribute("aria-expanded") !== "true");
+      });
+    }
+    if (overlay) {
+      overlay.addEventListener("click", function () {
+        setOpen(false);
+      });
+    }
+
+    const themeBtn = document.getElementById("themeToggleBtn");
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      if (themeBtn) themeBtn.setAttribute("aria-pressed", "true");
+    }
+    if (themeBtn) {
+      themeBtn.addEventListener("click", function () {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          document.documentElement.removeAttribute("data-theme");
+          localStorage.setItem(THEME_KEY, "light");
+          themeBtn.setAttribute("aria-pressed", "false");
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          localStorage.setItem(THEME_KEY, "dark");
+          themeBtn.setAttribute("aria-pressed", "true");
+        }
+      });
+    }
+
+    const topSearch = document.getElementById("globalAdminSearch");
+    if (topSearch && options && typeof options.onTopSearch === "function") {
+      topSearch.addEventListener("input", function (evt) {
+        options.onTopSearch(evt.target.value || "");
+      });
+    }
+  }
+
+  function init(options) {
+    const opts = options || {};
+    const sideMount = document.getElementById("adminSidebarMount");
+    const topMount = document.getElementById("adminTopbarMount");
+    const footMount = document.getElementById("adminFooterMount");
+
+    if (sideMount) sideMount.outerHTML = renderSidebar(opts.activePage || "");
+    if (topMount) topMount.outerHTML = renderTopbar(opts);
+    if (footMount) footMount.outerHTML = renderFooter();
+
+    bindShellEvents(opts);
+  }
+
+  global.AdminLayout = {
+    init,
+    showToast,
+    escapeHtml
+  };
 })(window);
