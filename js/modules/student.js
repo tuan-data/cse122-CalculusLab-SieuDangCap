@@ -596,7 +596,7 @@ async function initLessonView(session) {
     });
   });
 
-  // Sự kiện kéo 5 thanh trượt x₀, Δx, a, b, n
+  // Sự kiện kéo 5 thanh trượt x₀, Δx, a, b, n (giữ cận tích phân a < b hợp lệ)
   const bindSlider = (inputId, labelId, paramKey) => {
     const el = document.getElementById(inputId);
     if (!el) return;
@@ -604,8 +604,25 @@ async function initLessonView(session) {
       if (paramKey === 'dx' || paramKey === 'n') {
         engine.stopAnimation();
       }
-      document.getElementById(labelId).textContent = el.value;
-      engine.updateParams({ [paramKey]: Number(el.value) });
+      let nextVal = Number(el.value);
+      if (paramKey === 'a') {
+        const bEl = document.getElementById('sliderB');
+        const curB = bEl ? Number(bEl.value) : 2.2;
+        if (nextVal >= curB - 0.1) {
+          nextVal = Number((curB - 0.2).toFixed(1));
+          el.value = String(nextVal);
+        }
+      } else if (paramKey === 'b') {
+        const aEl = document.getElementById('sliderA');
+        const curA = aEl ? Number(aEl.value) : -1.5;
+        if (nextVal <= curA + 0.1) {
+          nextVal = Number((curA + 0.2).toFixed(1));
+          el.value = String(nextVal);
+        }
+      }
+      const lbl = document.getElementById(labelId);
+      if (lbl) lbl.textContent = String(nextVal);
+      engine.updateParams({ [paramKey]: nextVal });
     });
   };
   bindSlider('sliderX0', 'valX0', 'x0');
@@ -635,15 +652,47 @@ async function initLessonView(session) {
   document.getElementById('lessonZoomOutBtn')?.addEventListener('click', () => engine.zoom(0.84));
   document.getElementById('lessonResetGraphBtn')?.addEventListener('click', () => engine.resetView());
 
+  const lessonFormulaInput = document.getElementById('lessonFormulaInput');
+  const lessonFormulaFeedback = document.getElementById('lessonFormulaFeedback');
+
+  lessonFormulaInput?.addEventListener('input', () => {
+    lessonFormulaInput.classList.remove('is-invalid');
+  });
+
   document.getElementById('lessonFormulaForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const expr = document.getElementById('lessonFormulaInput').value.trim();
+    const expr = (lessonFormulaInput?.value || '').trim();
+    if (!expr) {
+      if (lessonFormulaFeedback) lessonFormulaFeedback.textContent = 'Vui lòng nhập biểu thức hàm số f(x).';
+      lessonFormulaInput?.classList.add('is-invalid');
+      return;
+    }
     try {
       engine.setExpression(expr);
+      lessonFormulaInput?.classList.remove('is-invalid');
       showToast(`Đã cập nhật hàm số y = ${expr}`, 'success');
     } catch (err) {
+      if (lessonFormulaFeedback) lessonFormulaFeedback.textContent = err.message;
+      lessonFormulaInput?.classList.add('is-invalid');
       showToast(err.message, 'danger');
     }
+  });
+
+  document.querySelectorAll('[data-lesson-formula]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const expr = String(chip.dataset.lessonFormula || '').trim();
+      if (!expr) return;
+      try {
+        engine.setExpression(expr);
+        if (lessonFormulaInput) {
+          lessonFormulaInput.value = expr;
+          lessonFormulaInput.classList.remove('is-invalid');
+        }
+        showToast(`Đã nạp hàm mẫu y = ${expr}`, 'info');
+      } catch (err) {
+        showToast(err.message, 'danger');
+      }
+    });
   });
 
   markDoneBtn?.addEventListener('click', async () => {
@@ -681,10 +730,27 @@ async function initLessonView(session) {
     });
   });
 
-  document.getElementById('saveLessonNoteBtn')?.addEventListener('click', () => {
+  const noteStatusEl = document.getElementById('lessonNoteStatus');
+  const persistCurrentNote = (silent = false) => {
     if (!noteArea || !currentLesson) return;
     localStorage.setItem(`calculuslab_note_${session.user.id}_${currentLesson.id}`, noteArea.value);
-    showToast('Đã lưu ghi chú cá nhân cho bài học này.', 'success');
+    const timeStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+    if (noteStatusEl) {
+      noteStatusEl.textContent = silent ? `Đã tự động lưu nháp lúc ${timeStr}.` : `Đã lưu ghi chú lúc ${timeStr}.`;
+    }
+    if (!silent) showToast('Đã lưu ghi chú cá nhân cho bài học này.', 'success');
+  };
+
+  let noteAutosaveTimer = null;
+  noteArea?.addEventListener('input', () => {
+    if (noteStatusEl) noteStatusEl.textContent = 'Đang nhập ghi chú...';
+    clearTimeout(noteAutosaveTimer);
+    noteAutosaveTimer = setTimeout(() => persistCurrentNote(true), 600);
+  });
+
+  document.getElementById('saveLessonNoteBtn')?.addEventListener('click', () => {
+    clearTimeout(noteAutosaveTimer);
+    persistCurrentNote(false);
   });
 
   if (currentLesson) {
