@@ -33,7 +33,7 @@
         <h1 class="h4 fw-bold mb-0">Thẻ Flashcards 2 mặt (3D Flip) &amp; Mini Quiz cuối kỳ</h1>
       </div>
       <div class="d-flex align-items-center gap-2">
-        <span class="cl-badge cl-badge-completed tabular-nums" id="flashcardMasteryCounter">Đã thuộc: 0/6 thẻ</span>
+        <span class="cl-badge cl-badge-completed tabular-nums" id="flashcardMasteryCounter" role="status" aria-live="polite">Đã thuộc: 0/6 thẻ</span>
         <select id="flashcardFilterSelect" class="form-select form-select-sm" style="min-width: 175px;" aria-label="Lọc trạng thái thẻ">
           <option value="ALL">Tất cả thẻ công thức</option>
           <option value="REVIEW">Cần ôn lại</option>
@@ -48,9 +48,10 @@
         <div class="cl-flashcard-scene mb-3" id="flashcardScene" role="button" tabindex="0" aria-pressed="false" aria-label="Thẻ công thức 2 mặt — nhấn chuột, phím Space hoặc Enter để lật thẻ"></div>
 
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-          <div class="d-flex gap-2">
+          <div class="d-flex flex-wrap gap-2">
             <button type="button" class="btn btn-outline-neutral btn-sm" id="prevFlashcardBtn">← Thẻ trước</button>
             <button type="button" class="btn btn-outline-neutral btn-sm" id="nextFlashcardBtn">Thẻ tiếp →</button>
+            <button type="button" class="btn btn-outline-neutral btn-sm" id="shuffleFlashcardsBtn" title="Xáo trộn ngẫu nhiên thứ tự thẻ"><i class="bi bi-shuffle"></i> Xáo trộn</button>
           </div>
           <div class="d-flex gap-2">
             <button type="button" class="btn btn-outline-warning btn-sm" id="markReviewBtn"><i class="bi bi-arrow-repeat"></i> Cần ôn lại</button>
