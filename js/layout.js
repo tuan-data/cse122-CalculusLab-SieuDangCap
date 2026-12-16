@@ -696,12 +696,15 @@ export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khi�
   const navItemsHtml = buildNavItemsHtml(getRoleMenu(role, root), currentFile);
   const titleLabel = getUserTitleLabel(user.equippedTitle);
 
+  const simState = (new URLSearchParams(window.location.search).get('state') || '').toLowerCase();
   let unreadCount = 0;
-  try {
-    const notifications = await getCollection('notifications');
-    unreadCount = notifications.filter((n) => !n.isRead && isNotificationForUser(n, user, role)).length;
-  } catch {
-    unreadCount = 0;
+  if (simState !== 'empty' && simState !== 'error' && simState !== 'loading') {
+    try {
+      const notifications = await getCollection('notifications');
+      unreadCount = notifications.filter((n) => !n.isRead && isNotificationForUser(n, user, role)).length;
+    } catch {
+      unreadCount = 0;
+    }
   }
 
   const shellHost = document.getElementById('clAppShell');
