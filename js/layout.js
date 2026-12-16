@@ -11,11 +11,21 @@ import {
   getCurrentSession,
   getRoleHomePath,
   getRoleLabel,
+  syncSessionUser,
   logout,
   APPEARANCE_CACHE_KEY
 } from './auth.js';
 
 const THEME_KEY = 'calculuslab_theme_v30';
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 /* ---------- 1. BỘ 10 AVATAR SVG CHỦ ĐỀ TOÁN / GIẢI TÍCH / STEM ---------- */
 export const AVATAR_PRESETS = [
@@ -107,6 +117,23 @@ function getFrameEmblemHtml(frameId) {
   return '';
 }
 
+let avatarSvgUidCounter = 0;
+
+export function uniquifyAvatarSvg(svgHtml) {
+  const uid = ++avatarSvgUidCounter;
+  return String(svgHtml || '')
+    .replace(/\bid="av-g(\d+)"/g, `id="av-g$1-${uid}"`)
+    .replace(/url\(#av-g(\d+)\)/g, `url(#av-g$1-${uid})`);
+}
+
+export function isNotificationForUser(n, user, role) {
+  if (!n || n.status === 'archived') return false;
+  if (n.userId != null && n.userId !== '') {
+    return Boolean(user && Number(n.userId) === Number(user.id));
+  }
+  return n.role === role;
+}
+
 /**
  * Render Avatar người dùng đồng bộ kèm Khung viền XP ở mọi kích thước (30px -> 96px)
  */
@@ -120,11 +147,11 @@ export function renderUserAvatar(user, options = {}) {
 
   let innerHtml = '';
   if (avType === 'upload' && String(avVal).startsWith('data:image/')) {
-    const safeAlt = String(safeUser.fullName || 'Avatar').replace(/"/g, '&quot;');
-    innerHtml = `<img src="${avVal}" alt="${safeAlt}" class="cl-user-avatar-img" />`;
+    const safeAlt = escapeHtml(safeUser.fullName || 'Avatar');
+    innerHtml = `<img src="${escapeHtml(avVal)}" alt="${safeAlt}" class="cl-user-avatar-img" />`;
   } else if (avType === 'preset') {
     const preset = AVATAR_PRESETS.find((p) => p.id === avVal) || AVATAR_PRESETS[0];
-    innerHtml = `<span class="cl-user-avatar-svg">${preset.svg}</span>`;
+    innerHtml = `<span class="cl-user-avatar-svg">${uniquifyAvatarSvg(preset.svg)}</span>`;
   } else {
     const colorObj = AVATAR_INITIAL_COLORS.find((c) => c.id === avVal) || AVATAR_INITIAL_COLORS[0];
     innerHtml = `<span class="cl-user-avatar-initials" style="background: ${colorObj.gradient};">${getInitials(safeUser.fullName)}</span>`;
@@ -265,7 +292,7 @@ export function startLiveRewardPreview(reward, durationSec = 5) {
   bar.id = 'clLivePreviewBar';
   bar.className = 'cl-preview-floating-bar';
   bar.innerHTML = `
-    <span class="small fw-bold"><i class="bi bi-eye-fill text-primary me-1"></i>Đang xem thử: ${reward.name} (<span id="clPreviewSecLeft" class="tabular-nums">${left}</span>s)</span>
+    <span class="small fw-bold"><i class="bi bi-eye-fill text-primary me-1"></i>Đang xem thử: ${escapeHtml(reward.name)} (<span id="clPreviewSecLeft" class="tabular-nums">${left}</span>s)</span>
     <button type="button" class="btn btn-outline-neutral btn-sm py-0 px-2" id="clStopPreviewNowBtn" style="min-height:28px;">Dừng</button>
   `;
   document.body.appendChild(bar);
@@ -337,7 +364,7 @@ export function refreshShellUserWidgets(customUser = null) {
   document.querySelectorAll('[data-cl-sidebar-title]').forEach((el) => {
     if (titleLabel) {
       el.hidden = false;
-      el.innerHTML = `<i class="bi bi-award-fill"></i> ${titleLabel}`;
+      el.innerHTML = `<i class="bi bi-award-fill"></i> ${escapeHtml(titleLabel)}`;
     } else {
       el.hidden = true;
       el.textContent = '';
@@ -349,6 +376,18 @@ window.addEventListener('calculuslab:user-updated', (e) => {
   const updatedUser = e.detail?.user || getCurrentSession().user;
   applyUserAppearance(updatedUser);
   refreshShellUserWidgets(updatedUser);
+});
+
+window.addEventListener('calculuslab:remote-sync', async () => {
+  const current = getCurrentSession();
+  if (current.isAuthenticated) {
+    const synced = await syncSessionUser();
+    if (synced.isAuthenticated && synced.user) {
+      applyUserAppearance(synced.user);
+      refreshShellUserWidgets(synced.user);
+    }
+  }
+  await refreshTopbarUnreadBadge();
 });
 
 /* ---------- 5. MENU ĐIỀU HƯỚNG & SHARED APP SHELL ---------- */
@@ -414,17 +453,90 @@ function buildNavItemsHtml(items, currentFile) {
   return items
     .map((item) => {
       if (item.section) {
-        return `<div class="cl-nav-section-label">${item.section}</div>`;
+        return `<div class="cl-nav-section-label">${escapeHtml(item.section)}</div>`;
       }
       const isActive = currentFile === item.key;
       return `
-        <a href="${item.href}" class="cl-nav-item ${isActive ? 'active' : ''}" ${isActive ? 'aria-current="page"' : ''}>
-          <span class="cl-nav-icon"><i class="bi ${item.icon}"></i></span>
-          <span>${item.label}</span>
+        <a href="${escapeHtml(item.href)}" class="cl-nav-item ${isActive ? 'active' : ''}" ${isActive ? 'aria-current="page"' : ''}>
+          <span class="cl-nav-icon"><i class="bi ${escapeHtml(item.icon)}"></i></span>
+          <span>${escapeHtml(item.label)}</span>
         </a>
       `;
     })
     .join('');
+}
+
+function buildBreadcrumbHtml(role, currentFile, pageTitle, root) {
+  const menuItems = getRoleMenu(role, root);
+  let currentSection = '';
+  let matchedSection = '';
+  let matchedLabel = '';
+
+  for (const item of menuItems) {
+    if (item.section) {
+      currentSection = item.section;
+    } else if (item.key === currentFile) {
+      matchedSection = currentSection;
+      matchedLabel = item.label;
+      break;
+    }
+  }
+
+  const roleHomeHref = getRoleHomePath(role);
+  const roleHomeName = `Không gian ${getRoleLabel(role)}`;
+  const isDashboardRoot = ['student-dashboard.html', 'teacher-dashboard.html', 'admin-dashboard.html'].includes(currentFile);
+  const finalLabel = matchedLabel || pageTitle || 'Bảng điều khiển';
+
+  if (isDashboardRoot) {
+    return `
+      <nav aria-label="Breadcrumb" class="cl-breadcrumb-wrap mb-3">
+        <ol class="breadcrumb cl-breadcrumb mb-0 small">
+          <li class="breadcrumb-item"><a href="${escapeHtml(root)}/index.html" class="text-decoration-none">Trang chủ</a></li>
+          <li class="breadcrumb-item text-secondary">${escapeHtml(roleHomeName)}</li>
+          <li class="breadcrumb-item active fw-medium" aria-current="page">${escapeHtml(finalLabel)}</li>
+        </ol>
+      </nav>
+    `;
+  }
+
+  return `
+    <nav aria-label="Breadcrumb" class="cl-breadcrumb-wrap mb-3">
+      <ol class="breadcrumb cl-breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a href="${escapeHtml(roleHomeHref)}" class="text-decoration-none">${escapeHtml(roleHomeName)}</a></li>
+        ${matchedSection ? `<li class="breadcrumb-item text-secondary">${escapeHtml(matchedSection)}</li>` : ''}
+        <li class="breadcrumb-item active fw-medium" aria-current="page">${escapeHtml(finalLabel)}</li>
+      </ol>
+    </nav>
+  `;
+}
+
+export async function refreshTopbarUnreadBadge() {
+  const btn = document.getElementById('clTopbarNotifBtn');
+  if (!btn) return 0;
+  const session = getCurrentSession();
+  if (!session.isAuthenticated || !session.user) return 0;
+
+  let unreadCount = 0;
+  try {
+    const notifications = await getCollection('notifications');
+    unreadCount = notifications.filter((n) => !n.isRead && isNotificationForUser(n, session.user, session.role)).length;
+  } catch {
+    unreadCount = 0;
+  }
+
+  let badge = document.getElementById('clTopbarUnreadBadge');
+  if (unreadCount > 0) {
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.id = 'clTopbarUnreadBadge';
+      badge.className = 'position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger tabular-nums';
+      btn.appendChild(badge);
+    }
+    badge.textContent = String(unreadCount);
+  } else if (badge) {
+    badge.remove();
+  }
+  return unreadCount;
 }
 
 export function renderGuestLayout() {
@@ -452,16 +564,16 @@ export function renderGuestLayout() {
       `;
 
     headerHost.innerHTML = `
-      <header class="cl-guest-navbar sticky-top">
+      <header class="cl-guest-navbar">
         <div class="container d-flex align-items-center justify-content-between py-2">
           <div class="cl-guest-header-side d-flex align-items-center">
             ${getBrandHtml(root)}
           </div>
 
           <nav class="d-none d-lg-flex align-items-center justify-content-center gap-1" aria-label="Điều hướng chính">
-            <a href="${root}/index.html" class="cl-guest-nav-link ${currentFile === 'index.html' || currentFile === '' ? 'active' : ''}">Trang chủ</a>
-            <a href="${root}/pages/courses.html" class="cl-guest-nav-link ${currentFile === 'courses.html' ? 'active' : ''}">Khóa học Giải tích</a>
-            <a href="${root}/pages/gallery.html" class="cl-guest-nav-link ${currentFile === 'gallery.html' ? 'active' : ''}">Gallery đồ thị 2D/3D</a>
+            <a href="${root}/index.html" data-nav-label="Trang chủ" class="cl-guest-nav-link ${currentFile === 'index.html' || currentFile === '' ? 'active' : ''}">Trang chủ</a>
+            <a href="${root}/pages/courses.html" data-nav-label="Khóa học Giải tích" class="cl-guest-nav-link ${currentFile === 'courses.html' ? 'active' : ''}">Khóa học Giải tích</a>
+            <a href="${root}/pages/gallery.html" data-nav-label="Gallery đồ thị 2D/3D" class="cl-guest-nav-link ${currentFile === 'gallery.html' ? 'active' : ''}">Gallery đồ thị 2D/3D</a>
           </nav>
 
           <div class="d-none d-lg-flex align-items-center justify-content-end gap-2 cl-guest-header-side">
@@ -481,7 +593,15 @@ export function renderGuestLayout() {
           </button>
         </div>
       </header>
+    `;
 
+    let offcanvasHost = document.getElementById('clGuestOffcanvasHost');
+    if (!offcanvasHost) {
+      offcanvasHost = document.createElement('div');
+      offcanvasHost.id = 'clGuestOffcanvasHost';
+      document.body.appendChild(offcanvasHost);
+    }
+    offcanvasHost.innerHTML = `
       <div class="offcanvas offcanvas-end" tabindex="-1" id="clGuestOffcanvas" aria-labelledby="clGuestOffcanvasLabel">
         <div class="offcanvas-header border-bottom">
           <div id="clGuestOffcanvasLabel">${getBrandHtml(root)}</div>
@@ -489,7 +609,7 @@ export function renderGuestLayout() {
         </div>
         <div class="offcanvas-body d-flex flex-column gap-3">
           <div class="d-flex flex-column gap-1">
-            <a href="${root}/index.html" class="cl-nav-item ${currentFile === 'index.html' ? 'active' : ''}">
+            <a href="${root}/index.html" class="cl-nav-item ${currentFile === 'index.html' || currentFile === '' ? 'active' : ''}">
               <i class="bi bi-house-door-fill"></i> Trang chủ giới thiệu
             </a>
             <a href="${root}/pages/courses.html" class="cl-nav-item ${currentFile === 'courses.html' ? 'active' : ''}">
@@ -527,7 +647,7 @@ export function renderGuestLayout() {
               <span class="cl-badge cl-badge-primary">Chuẩn thiết kế Figma v3.0 · WCAG AA</span>
             </div>
             <div class="col-6 col-lg-2">
-              <h6 class="fw-bold text-body mb-3">Khám phá</h6>
+              <h2 class="h6 fw-bold text-body mb-3">Khám phá</h2>
               <ul class="list-unstyled d-flex flex-column gap-2 small mb-0">
                 <li><a href="${root}/index.html" class="text-decoration-none text-secondary">Trang chủ</a></li>
                 <li><a href="${root}/pages/courses.html" class="text-decoration-none text-secondary">Danh mục khóa học</a></li>
@@ -535,7 +655,7 @@ export function renderGuestLayout() {
               </ul>
             </div>
             <div class="col-6 col-lg-3">
-              <h6 class="fw-bold text-body mb-3">Công cụ Giải tích</h6>
+              <h2 class="h6 fw-bold text-body mb-3">Công cụ Giải tích</h2>
               <ul class="list-unstyled d-flex flex-column gap-2 small mb-0">
                 <li><a href="${root}/pages/lesson-view.html" class="text-decoration-none text-secondary">Mô phỏng Tiếp tuyến &amp; Riemann</a></li>
                 <li><a href="${root}/pages/practice.html" class="text-decoration-none text-secondary">Lời giải tự luận từng bước</a></li>
@@ -543,7 +663,7 @@ export function renderGuestLayout() {
               </ul>
             </div>
             <div class="col-12 col-md-6 col-lg-3">
-              <h6 class="fw-bold text-body mb-3">Nhóm thực hiện (ĐH Thủy Lợi)</h6>
+              <h2 class="h6 fw-bold text-body mb-3">Nhóm thực hiện (ĐH Thủy Lợi)</h2>
               <ul class="list-unstyled d-flex flex-column gap-1 small mb-0">
                 <li><strong>SV1:</strong> Nguyễn Mạnh Cường (Nhóm trưởng)</li>
                 <li><strong>SV2:</strong> Doãn Tuấn Anh (Giảng viên &amp; API)</li>
@@ -579,12 +699,7 @@ export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khi�
   let unreadCount = 0;
   try {
     const notifications = await getCollection('notifications');
-    unreadCount = notifications.filter(
-      (n) =>
-        n.status !== 'archived' &&
-        !n.isRead &&
-        (Number(n.userId) === Number(user.id) || n.role === role)
-    ).length;
+    unreadCount = notifications.filter((n) => !n.isRead && isNotificationForUser(n, user, role)).length;
   } catch {
     unreadCount = 0;
   }
@@ -596,16 +711,18 @@ export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khi�
   const contentHtml = mainTemplate.innerHTML;
   mainTemplate.remove();
 
-  const xpFormatted = `${Number(user.xp || 0).toLocaleString('vi-VN')} XP`;
+  const breadcrumbHtml = buildBreadcrumbHtml(role, currentFile, pageTitle, root);
+
+  const xpFormatted = `${Number(user.xp ?? 0).toLocaleString('vi-VN')} XP`;
 
   const topbarRoleBadges =
     role === 'student'
       ? `
         <a href="${root}/pages/xp-shop.html" class="cl-badge cl-badge-warning text-decoration-none d-inline-flex tabular-nums" title="Mở Cửa hàng Đổi thưởng XP">
           <i class="bi bi-fire d-none d-md-inline"></i>
-          <span class="d-none d-md-inline">${user.streakDays || 12} ngày ·</span>
+          <span class="d-none d-md-inline">${escapeHtml(user.streakDays ?? 0)} ngày ·</span>
           <i class="bi bi-gem"></i>
-          <span data-cl-user-xp>${xpFormatted}</span>
+          <span data-cl-user-xp>${escapeHtml(xpFormatted)}</span>
         </a>
         <a href="${root}/pages/lesson-view.html" class="btn btn-primary btn-sm d-none d-sm-inline-flex">
           <i class="bi bi-lightning-charge-fill"></i> Học nhanh
@@ -613,10 +730,10 @@ export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khi�
       `
       : `
         <a href="${root}/pages/xp-shop.html" class="cl-badge cl-badge-warning text-decoration-none d-inline-flex tabular-nums" title="Mở Cửa hàng Đổi thưởng XP & Giao diện">
-          <i class="bi bi-gem"></i> <span data-cl-user-xp>${xpFormatted}</span>
+          <i class="bi bi-gem"></i> <span data-cl-user-xp>${escapeHtml(xpFormatted)}</span>
         </a>
         <span class="cl-badge cl-badge-primary d-none d-md-inline-flex">
-          <i class="bi bi-shield-check"></i> ${getRoleLabel(role)}
+          <i class="bi bi-shield-check"></i> ${escapeHtml(getRoleLabel(role))}
         </span>
       `;
 
@@ -631,14 +748,14 @@ export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khi�
           ${navItemsHtml}
         </nav>
         <div class="cl-sidebar-footer">
-          <a href="${root}/pages/profile.html#avatar-studio" class="d-flex align-items-center gap-2.5 gap-2 px-2 py-1 text-decoration-none rounded-3" title="Nhấn để đổi Avatar & Khung viền">
+          <a href="${root}/pages/profile.html#avatar-studio" class="d-flex align-items-center gap-2 px-2 py-1 text-decoration-none rounded-3" title="Nhấn để đổi Avatar & Khung viền">
             <span data-cl-sidebar-avatar>${renderUserAvatar(user, { size: 40 })}</span>
             <div class="overflow-hidden">
-              <div class="fw-bold text-body text-truncate small" data-cl-user-name>${user.fullName}</div>
-              <div class="cl-user-title-pill text-truncate my-0.5" data-cl-sidebar-title ${titleLabel ? '' : 'hidden'}>
-                ${titleLabel ? `<i class="bi bi-award-fill"></i> ${titleLabel}` : ''}
+              <div class="fw-bold text-body text-truncate small" data-cl-user-name>${escapeHtml(user.fullName)}</div>
+              <div class="cl-user-title-pill text-truncate my-1" data-cl-sidebar-title ${titleLabel ? '' : 'hidden'}>
+                ${titleLabel ? `<i class="bi bi-award-fill"></i> ${escapeHtml(titleLabel)}` : ''}
               </div>
-              <div class="text-secondary text-truncate cl-caption">${getRoleLabel(role)}</div>
+              <div class="text-secondary text-truncate cl-caption">${escapeHtml(getRoleLabel(role))}</div>
             </div>
           </a>
         </div>
@@ -678,6 +795,7 @@ export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khi�
 
             <a
               href="${root}/pages/notifications.html"
+              id="clTopbarNotifBtn"
               class="btn btn-outline-neutral position-relative cl-icon-btn"
               aria-label="Thông báo"
               title="Thông báo"
@@ -705,14 +823,14 @@ export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khi�
                 aria-expanded="false"
               >
                 <span data-cl-topbar-avatar>${renderUserAvatar(user, { size: 30 })}</span>
-                <span class="d-none d-xl-inline small fw-medium text-truncate" style="max-width:140px;" data-cl-user-name>${user.fullName}</span>
+                <span class="d-none d-xl-inline small fw-medium text-truncate" style="max-width:140px;" data-cl-user-name>${escapeHtml(user.fullName)}</span>
               </button>
               <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="min-width: 245px;">
                 <li class="px-3 py-2 border-bottom d-flex align-items-center gap-2">
                   <span data-cl-dropdown-avatar>${renderUserAvatar(user, { size: 42 })}</span>
                   <div class="overflow-hidden">
-                    <div class="fw-bold small text-truncate" data-cl-user-name>${user.fullName}</div>
-                    <div class="text-secondary cl-caption text-truncate">${user.email}</div>
+                    <div class="fw-bold small text-truncate" data-cl-user-name>${escapeHtml(user.fullName)}</div>
+                    <div class="text-secondary cl-caption text-truncate">${escapeHtml(user.email)}</div>
                   </div>
                 </li>
                 <li><a class="dropdown-item py-2" href="${root}/pages/profile.html#avatar-studio"><i class="bi bi-camera-fill me-2 text-primary"></i>Đổi ảnh đại diện &amp; Khung</a></li>
@@ -726,7 +844,8 @@ export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khi�
           </div>
         </header>
 
-        <main class="cl-content" id="clMainArea" aria-label="${pageTitle}">
+        <main class="cl-content" id="clMainArea" aria-label="${escapeHtml(pageTitle)}">
+          ${breadcrumbHtml}
           ${contentHtml}
         </main>
 
@@ -744,14 +863,14 @@ export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khi�
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
       </div>
       <div class="offcanvas-body d-flex flex-column gap-2">
-        <a href="${root}/pages/profile.html#avatar-studio" class="p-2.5 px-3 py-2 rounded-3 border bg-body-tertiary d-flex align-items-center gap-2 text-decoration-none mb-1">
+        <a href="${root}/pages/profile.html#avatar-studio" class="px-3 py-2 rounded-3 border bg-body-tertiary d-flex align-items-center gap-2 text-decoration-none mb-1">
           <span data-cl-sidebar-avatar>${renderUserAvatar(user, { size: 40 })}</span>
           <div class="overflow-hidden">
-            <div class="fw-bold small text-body text-truncate" data-cl-user-name>${user.fullName}</div>
-            <div class="cl-caption text-primary">Nhấn để đổi Avatar · <span data-cl-user-xp>${xpFormatted}</span></div>
+            <div class="fw-bold small text-body text-truncate" data-cl-user-name>${escapeHtml(user.fullName)}</div>
+            <div class="cl-caption text-primary">Nhấn để đổi Avatar · <span data-cl-user-xp>${escapeHtml(xpFormatted)}</span></div>
           </div>
         </a>
-        <div class="p-2.5 px-3 py-2 rounded-3 border bg-body-tertiary d-flex align-items-center justify-content-between mb-2">
+        <div class="px-3 py-2 rounded-3 border bg-body-tertiary d-flex align-items-center justify-content-between mb-2">
           <span class="small fw-medium"><i class="bi bi-moon-stars-fill me-2"></i>Giao diện Tối</span>
           <div class="form-check form-switch m-0">
             <input class="form-check-input" type="checkbox" role="switch" data-cl-theme-switch aria-label="Chuyển chế độ Sáng/Tối">
@@ -762,7 +881,7 @@ export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khi�
         </nav>
         <div class="mt-auto pt-3 border-top d-grid">
           <button type="button" class="btn btn-outline-danger" data-cl-logout>
-            <i class="bi bi-box-arrow-right"></i> Đăng xuất (${user.fullName})
+            <i class="bi bi-box-arrow-right"></i> Đăng xuất (${escapeHtml(user.fullName)})
           </button>
         </div>
       </div>
@@ -810,7 +929,7 @@ export function ensureGlobalOverlays() {
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title fw-bold" id="clConfirmModalTitle">Xác nhận thao tác</h5>
+            <h2 class="modal-title h5 fw-bold" id="clConfirmModalTitle">Xác nhận thao tác</h2>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
           </div>
           <div class="modal-body">
@@ -838,7 +957,7 @@ export function ensureGlobalOverlays() {
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
           </div>
           <div class="modal-body pt-2">
-            <h5 class="fw-bold mb-2">Đăng nhập để mở khóa không giới hạn công cụ Giải tích</h5>
+            <h2 class="h5 fw-bold mb-2">Đăng nhập để mở khóa không giới hạn công cụ Giải tích</h2>
             <p class="text-secondary small mb-0">
               Tài khoản Sinh viên miễn phí cho phép kéo thanh trượt đạo hàm &amp; tổng Riemann không giới hạn, xem lời giải từng bước, lật 120 Flashcards và lưu lịch sử điểm thi.
             </p>
@@ -886,33 +1005,81 @@ async function bindGlobalQuickSearch() {
 
   async function ensureIndex() {
     if (searchIndex) return searchIndex;
+    const session = getCurrentSession();
+    const role = session.role || 'student';
     const [courses, lessons, exams] = await Promise.all([
-      getCollection('courses'),
-      getCollection('lessons'),
-      getCollection('exams')
+      getCollection('courses').catch(() => []),
+      getCollection('lessons').catch(() => []),
+      getCollection('exams').catch(() => [])
     ]);
-    searchIndex = [
+
+    const activeCourses = courses.filter((c) => c.status === 'active');
+    const publishedLessons = lessons.filter((l) => l.status === 'completed');
+    const activeExams = exams.filter((ex) => ex.status === 'active');
+
+    const sharedItems = [
       { title: 'Cửa hàng Đổi thưởng XP (Khung viền & Giao diện)', type: 'Đổi thưởng XP', href: `${root}/pages/xp-shop.html` },
       { title: 'Đổi Ảnh đại diện (Avatar) & Danh hiệu', type: 'Hồ sơ', href: `${root}/pages/profile.html#avatar-studio` },
-      ...courses.map((c) => ({
+      { title: 'Cài đặt giao diện & thông báo', type: 'Cài đặt', href: `${root}/pages/settings.html` },
+      { title: 'Trung tâm Thông báo', type: 'Thông báo', href: `${root}/pages/notifications.html` },
+      { title: 'Gallery đồ thị hàm số 2D/3D', type: 'Đồ thị', href: `${root}/pages/gallery.html` },
+      ...activeCourses.map((c) => ({
         title: `${c.code} — ${c.title}`,
         type: 'Khóa học',
         href: `${root}/pages/courses.html?courseId=${c.id}`
-      })),
-      ...lessons.map((l) => ({
-        title: l.title,
-        type: 'Bài giảng tương tác',
-        href: `${root}/pages/lesson-view.html?lessonId=${l.id}`
-      })),
-      ...exams.map((ex) => ({
-        title: ex.title,
-        type: 'Đề kiểm tra',
-        href: `${root}/pages/exam-taking.html?examId=${ex.id}`
-      })),
-      { title: 'Flashcards công thức Giải tích 1–2', type: 'Công cụ ôn tập', href: `${root}/pages/flashcards.html` },
-      { title: 'Luyện tập lời giải từng bước', type: 'Bài tập', href: `${root}/pages/practice.html` },
-      { title: 'Gallery đồ thị hàm số 2D/3D', type: 'Đồ thị', href: `${root}/pages/gallery.html` }
+      }))
     ];
+
+    let roleSpecificItems = [];
+    if (role === 'student') {
+      roleSpecificItems = [
+        ...publishedLessons.map((l) => ({
+          title: l.title,
+          type: 'Bài giảng tương tác',
+          href: `${root}/pages/lesson-view.html?lessonId=${l.id}`
+        })),
+        ...activeExams.map((ex) => ({
+          title: ex.title,
+          type: 'Đề kiểm tra',
+          href: `${root}/pages/exam-taking.html?examId=${ex.id}`
+        })),
+        { title: 'Flashcards công thức Giải tích 1–2', type: 'Công cụ ôn tập', href: `${root}/pages/flashcards.html` },
+        { title: 'Luyện tập lời giải từng bước', type: 'Bài tập', href: `${root}/pages/practice.html` },
+        { title: 'Bảng điểm & Lịch sử học tập', type: 'Tiến độ', href: `${root}/pages/my-progress.html` }
+      ];
+    } else if (role === 'lecturer') {
+      roleSpecificItems = [
+        { title: 'Tổng quan lớp học Giảng viên', type: 'Giảng dạy', href: `${root}/pages/teacher-dashboard.html` },
+        { title: 'Soạn bài giảng & Đồ thị live', type: 'Học liệu', href: `${root}/pages/lesson-editor.html` },
+        { title: 'Quản lý Bài tập & Đề kiểm tra', type: 'Đánh giá', href: `${root}/pages/assignment-manager.html` },
+        { title: 'Ngân hàng câu hỏi Giải tích', type: 'Câu hỏi', href: `${root}/pages/question-bank.html` },
+        { title: 'Chấm bài tự luận & Cảnh báo SV', type: 'Chấm điểm', href: `${root}/pages/grading.html` },
+        { title: 'Thống kê phổ điểm lớp học', type: 'Phân tích', href: `${root}/pages/class-stats.html` },
+        ...publishedLessons.map((l) => ({
+          title: l.title,
+          type: 'Soạn bài giảng',
+          href: `${root}/pages/lesson-editor.html?lessonId=${l.id}`
+        })),
+        ...activeExams.map((ex) => ({
+          title: ex.title,
+          type: 'Quản lý đề thi',
+          href: `${root}/pages/assignment-manager.html`
+        }))
+      ];
+    } else if (role === 'admin') {
+      roleSpecificItems = [
+        { title: 'Bảng điều khiển tổng Quản trị', type: 'Quản trị', href: `${root}/pages/admin-dashboard.html` },
+        { title: 'Quản lý Tài khoản & Phân quyền RBAC', type: 'Tài khoản', href: `${root}/pages/admin-users.html` },
+        { title: 'Quản lý Khóa học & Kiểm duyệt Bài giảng', type: 'Kiểm duyệt', href: `${root}/pages/admin-courses.html` },
+        ...publishedLessons.map((l) => ({
+          title: l.title,
+          type: 'Bài giảng đã duyệt',
+          href: `${root}/pages/admin-courses.html`
+        }))
+      ];
+    }
+
+    searchIndex = [...roleSpecificItems, ...sharedItems];
     return searchIndex;
   }
 
@@ -926,14 +1093,14 @@ async function bindGlobalQuickSearch() {
     const matched = items.filter((item) => item.title.toLowerCase().includes(q) || item.type.toLowerCase().includes(q)).slice(0, 6);
 
     if (matched.length === 0) {
-      dropdown.innerHTML = `<div class="p-3 small text-secondary">Không tìm thấy kết quả cho "<strong>${q.replace(/[<>&]/g, '')}</strong>"</div>`;
+      dropdown.innerHTML = `<div class="p-3 small text-secondary">Không tìm thấy kết quả cho "<strong>${escapeHtml(input.value.trim())}</strong>"</div>`;
     } else {
       dropdown.innerHTML = matched
         .map(
           (m) => `
-          <a href="${m.href}" class="d-flex justify-content-between align-items-center px-3 py-2 text-decoration-none border-bottom">
-            <span class="small fw-medium text-body text-truncate me-2">${m.title}</span>
-            <span class="cl-badge cl-badge-primary">${m.type}</span>
+          <a href="${escapeHtml(m.href)}" class="d-flex justify-content-between align-items-center px-3 py-2 text-decoration-none border-bottom">
+            <span class="small fw-medium text-body text-truncate me-2">${escapeHtml(m.title)}</span>
+            <span class="cl-badge cl-badge-primary">${escapeHtml(m.type)}</span>
           </a>
         `
         )
@@ -972,8 +1139,12 @@ export function showToast(message, variant = 'success') {
       <small>Vừa xong</small>
       <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Đóng"></button>
     </div>
-    <div class="toast-body small">${message}</div>
+    <div class="toast-body small"></div>
   `;
+  const toastBodyEl = toastEl.querySelector('.toast-body');
+  if (toastBodyEl) {
+    toastBodyEl.textContent = String(message ?? '');
+  }
   container.appendChild(toastEl);
 
   if (window.bootstrap && window.bootstrap.Toast) {
