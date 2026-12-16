@@ -1,207 +1,29 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-bs-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CalculusLab — Hồ sơ cá nhân</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <title>Hồ sơ Cá nhân — CalculusLab</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/theme.css" />
   <link rel="stylesheet" href="../css/style.css" />
-  <link rel="stylesheet" href="../css/design-tokens.css" />
-  <link rel="stylesheet" href="../css/admin.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
-<body class="guest-home-body">
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="../index.html" class="brand" aria-label="Trang chủ CalculusLab">
-        <img
-          src="../assets/images/logo.png"
-          alt="Biểu tượng CalculusLab"
-          width="34"
-          height="34"
-          class="brand-logo"
-          onerror="this.hidden=true"
-        />
-        <span class="brand-text">Calculus<span class="brand-accent">Lab</span></span>
-      </a>
+<body data-shared-page="profile">
+  <div id="clAppShell"></div>
 
-      <nav class="primary-nav" aria-label="Điều hướng tài khoản">
-        <a href="courses.html" class="nav-link">Khóa học</a>
-        <a href="profile.html" class="nav-link" aria-current="page">Hồ sơ</a>
-        <a href="settings.html" class="nav-link">Cài đặt</a>
-        <a href="notifications.html" class="nav-link">Thông báo</a>
-      </nav>
-
-      <div class="header-actions">
-        <a id="profileBackWorkspaceBtn" href="courses.html" class="btn btn-login">Khu vực làm việc</a>
-        <button type="button" id="btnLogoutTop" class="btn btn-register">Đăng xuất</button>
-      </div>
+  <template id="clPageContent">
+    <div class="mb-4">
+      <span class="cl-badge cl-badge-primary mb-1">TÀI KHOẢN CÁ NHÂN</span>
+      <h1 class="h4 fw-bold mb-0">Hồ sơ học vụ &amp; Thông tin định danh</h1>
     </div>
-  </header>
+    <div id="profilePageHost"></div>
+  </template>
 
-  <main class="home-main" style="max-width: 1120px; width: 100%; margin: 0 auto; padding: 32px 20px 56px;">
-    <section id="profileGuestNotice" class="admin-panel" hidden style="margin-bottom: 20px;">
-      <div class="admin-panel-body" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-        <div>
-          <strong style="display: block; font-size: 15px;">Bạn chưa đăng nhập phiên làm việc</strong>
-          <span style="font-size: 13px; color: var(--color-stone-500);">
-            Hãy đăng nhập hoặc bật phiên mẫu để chỉnh sửa hồ sơ và đồng bộ với hệ thống.
-          </span>
-        </div>
-        <div class="admin-action-row">
-          <button type="button" id="btnUseDemoSession" class="btn btn-sm btn-soft-warm">Dùng phiên mẫu Admin</button>
-          <a href="login.html" class="btn btn-sm btn-terracotta">Đi tới Đăng nhập →</a>
-        </div>
-      </div>
-    </section>
-
-    <div id="profileContentWrap">
-      <!-- Phần đầu hồ sơ -->
-      <section class="admin-panel" style="margin-bottom: 20px;">
-        <div class="admin-panel-body" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
-          <div style="display: flex; align-items: center; gap: 16px;">
-            <div
-              id="profileAvatar"
-              class="admin-avatar-sm"
-              style="width: 64px; height: 64px; font-size: 22px;"
-            >
-              TM
-            </div>
-            <div>
-              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                <h1 id="profileDisplayName" style="margin: 0; font-size: 22px;">Đang tải...</h1>
-                <span id="profileRoleBadge" class="status-pill status-info">Thành viên</span>
-                <span id="profileStatusBadge" class="status-pill status-success">Hoạt động</span>
-              </div>
-              <p id="profileDisplayEmail" style="margin: 4px 0 0; font-size: 13.5px; color: var(--color-stone-500);">
-                —
-              </p>
-            </div>
-          </div>
-
-          <div class="admin-action-row">
-            <a href="settings.html" class="btn btn-sm btn-outline-stone">Cài đặt giao diện</a>
-            <a href="notifications.html" class="btn btn-sm btn-soft-warm">Xem thông báo</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Thống kê nhanh -->
-      <section class="admin-kpi-grid" style="margin-bottom: 20px;" aria-label="Thống kê cá nhân">
-        <article class="admin-kpi-card">
-          <div class="admin-kpi-head"><span>Mã tài khoản</span><span class="admin-kpi-icon">🪪</span></div>
-          <div id="statUserId" class="admin-kpi-value">#—</div>
-          <div class="admin-kpi-note">Đồng bộ trực tiếp từ db.json</div>
-        </article>
-        <article class="admin-kpi-card">
-          <div class="admin-kpi-head"><span>Học phần đang mở</span><span class="admin-kpi-icon">📚</span></div>
-          <div id="statCoursesCount" class="admin-kpi-value">0</div>
-          <div class="admin-kpi-note">Khóa học Giải tích khả dụng</div>
-        </article>
-        <article class="admin-kpi-card">
-          <div class="admin-kpi-head"><span>Lượt đăng ký</span><span class="admin-kpi-icon">📝</span></div>
-          <div id="statEnrollCount" class="admin-kpi-value">0</div>
-          <div class="admin-kpi-note">Ghi nhận theo email cá nhân</div>
-        </article>
-        <article class="admin-kpi-card">
-          <div class="admin-kpi-head"><span>Bài nộp &amp; Thi thử</span><span class="admin-kpi-icon">✅</span></div>
-          <div id="statSubCount" class="admin-kpi-value">0</div>
-          <div class="admin-kpi-note">Điểm lưu trong hệ thống</div>
-        </article>
-      </section>
-
-      <!-- 2 cột: Cập nhật thông tin & Đổi mật khẩu -->
-      <div class="admin-split-grid">
-        <section class="admin-panel">
-          <div class="admin-panel-header">
-            <h2 class="admin-panel-title">Thông tin cá nhân</h2>
-          </div>
-          <div class="admin-panel-body">
-            <div id="profileInfoAlert" class="api-status-banner" role="alert" hidden style="margin-bottom: 14px;"></div>
-            <form id="profileInfoForm" class="enroll-form" novalidate>
-              <div class="form-field">
-                <label for="profFullName" class="form-label">Họ và tên <span class="req-star">*</span></label>
-                <input type="text" id="profFullName" class="form-input" required />
-                <p id="errProfName" class="form-error" hidden></p>
-              </div>
-
-              <div class="form-field">
-                <label for="profEmail" class="form-label">Email tài khoản <span class="req-star">*</span></label>
-                <input type="email" id="profEmail" class="form-input" required />
-                <p id="errProfEmail" class="form-error" hidden></p>
-              </div>
-
-              <div class="form-grid-2">
-                <div class="form-field">
-                  <label for="profRoleReadonly" class="form-label">Vai trò hệ thống</label>
-                  <input type="text" id="profRoleReadonly" class="form-input" readonly />
-                </div>
-                <div class="form-field">
-                  <label for="profStatusReadonly" class="form-label">Trạng thái</label>
-                  <input type="text" id="profStatusReadonly" class="form-input" readonly />
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-terracotta" style="margin-top: 6px;">
-                Lưu thay đổi hồ sơ
-              </button>
-            </form>
-          </div>
-        </section>
-
-        <section class="admin-panel">
-          <div class="admin-panel-header">
-            <h2 class="admin-panel-title">Đổi mật khẩu bảo mật</h2>
-          </div>
-          <div class="admin-panel-body">
-            <div id="profilePassAlert" class="api-status-banner" role="alert" hidden style="margin-bottom: 14px;"></div>
-            <form id="profilePasswordForm" class="enroll-form" novalidate>
-              <div class="form-field">
-                <label for="profCurrentPass" class="form-label">Mật khẩu hiện tại <span class="req-star">*</span></label>
-                <input type="password" id="profCurrentPass" class="form-input" placeholder="Mặc định: 123456" required />
-                <p id="errProfCurPass" class="form-error" hidden></p>
-              </div>
-
-              <div class="form-field">
-                <label for="profNewPass" class="form-label">Mật khẩu mới <span class="req-star">*</span></label>
-                <input type="password" id="profNewPass" class="form-input" placeholder="Tối thiểu 6 ký tự" required />
-                <p id="errProfNewPass" class="form-error" hidden></p>
-              </div>
-
-              <div class="form-field">
-                <label for="profConfirmPass" class="form-label">Xác nhận mật khẩu mới <span class="req-star">*</span></label>
-                <input type="password" id="profConfirmPass" class="form-input" placeholder="Nhập lại mật khẩu mới" required />
-                <p id="errProfConfirmPass" class="form-error" hidden></p>
-              </div>
-
-              <button type="submit" class="btn btn-outline-stone" style="margin-top: 6px;">
-                Cập nhật mật khẩu
-              </button>
-            </form>
-          </div>
-        </section>
-      </div>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="../assets/images/logo.png" alt="" width="24" height="24" class="footer-logo" onerror="this.hidden=true" />
-        <span class="footer-title">CalculusLab · Giải tích 1–2 (CSE122 BTL-01)</span>
-      </div>
-      <p class="footer-credits">
-        Nhóm thực hiện: Nguyễn Mạnh Cường, Doãn Tuấn Anh, Từ Thị Trà My · © 2026
-      </p>
-    </div>
-  </footer>
-
-  <script src="../js/api.js" defer></script>
-  <script src="../js/modules/profile.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/main.js"></script>
 </body>
 </html>

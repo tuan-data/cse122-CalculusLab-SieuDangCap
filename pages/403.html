@@ -1,20 +1,42 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-bs-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CalculusLab — 403 Không có quyền truy cập</title>
+  <title>403 Không có quyền truy cập — CalculusLab</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/theme.css" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
-<body class="guest-home-body">
-  <main class="home-main" style="align-items:center;justify-content:center;text-align:center;">
-    <section class="panel-card" style="max-width:560px;padding:40px 28px;">
-      <p style="font-size:64px;font-weight:800;margin:0;color:var(--color-rose-alert);">403</p>
-      <h1 class="workspace-title" style="margin-top:8px;">Bạn không có quyền truy cập khu vực này</h1>
-      <p class="workspace-subtitle" style="margin:10px 0 24px;">Trang này chỉ dành cho vai trò Giảng viên hoặc Quản trị viên hệ thống CalculusLab.</p>
-      <a href="../index.html" class="btn btn-cta-primary">← Quay về Trang chủ</a>
-    </section>
+<body data-shared-page="403">
+  <div id="clGuestHeader"></div>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+        <div class="cl-card text-center py-5 px-4">
+          <div class="display-4 fw-bold text-danger tabular-nums mb-2">403</div>
+          <span class="cl-badge cl-badge-rejected mx-auto mb-3"><i class="bi bi-shield-lock-fill"></i> Bị chặn bởi kiểm soát phân quyền RBAC</span>
+          <h1 class="h4 fw-bold mb-2">Bạn không có quyền truy cập màn hình này</h1>
+          <p class="text-secondary small mb-4" id="errorRoleInfo">
+            Tài khoản hiện tại không thuộc nhóm vai trò được phép mở đường dẫn này.
+          </p>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a href="../index.html" class="btn btn-primary" id="errorRoleHomeBtn">Về Bảng điều khiển</a>
+            <a href="login.html?switch=1" class="btn btn-outline-neutral"><i class="bi bi-arrow-left-right"></i> Chọn tài khoản Demo khác</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
+
+  <div id="clGuestFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/main.js"></script>
 </body>
 </html>
