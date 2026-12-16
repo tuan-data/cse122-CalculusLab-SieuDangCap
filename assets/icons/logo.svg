@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CalculusLab Logo">
+  <defs>
+    <linearGradient id="cl-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#3730A3"/>
+    </linearGradient>
+    <linearGradient id="cl-curve-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="55%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="cl-area-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <!-- Nền Squircle Indigo -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cl-bg-grad)"/>
+  <!-- Hệ trục tọa độ mảnh -->
+  <line x1="12" y1="49" x2="53" y2="49" stroke="#C7D2FE" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="16" y1="12" x2="16" y2="53" stroke="#C7D2FE" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Miền tích phân -->
+  <path d="M 16 49 L 16 43 C 23 42, 27 29, 35 27 C 42 25, 46 18, 50 15 L 50 49 Z" fill="url(#cl-area-grad)"/>
+  <!-- Đường tiếp tuyến tại P0 -->
+  <line x1="21" y1="37" x2="48" y2="16" stroke="#FDE047" stroke-opacity="0.9" stroke-width="1.7" stroke-dasharray="3 2.5" stroke-linecap="round"/>
+  <!-- Đường cong hàm số y = f(x) -->
+  <path d="M 13 45 C 21 44, 26 30, 35 27 C 42 25, 46 18, 51 14" fill="none" stroke="url(#cl-curve-grad)" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Điểm tiếp xúc P0 -->
+  <circle cx="35" cy="27" r="4.2" fill="#FFFFFF" stroke="#06B6D4" stroke-width="2.2"/>
+  <text x="38" y="39" fill="#FFFFFF" font-family="Roboto, Arial, sans-serif" font-size="9.5" font-weight="700">P₀</text>
+</svg>
