@@ -33,6 +33,7 @@
         <h1 class="h4 fw-bold mb-0">Bài tập có lời giải tách từng bước (Tiến / Lùi)</h1>
       </div>
       <div class="d-flex flex-wrap gap-2">
+        <input type="search" id="practiceSearchInput" class="form-control form-control-sm" style="min-width: 195px; max-width: 240px;" placeholder="Tìm bài tập theo từ khóa..." aria-label="Tìm bài tập theo từ khóa" />
         <select id="practiceCourseFilter" class="form-select form-select-sm" style="min-width: 185px;" aria-label="Lọc theo học phần">
           <option value="ALL">Tất cả học phần</option>
         </select>
@@ -65,9 +66,13 @@
               <div class="invalid-feedback" id="submitAssignmentFeedback">Vui lòng chọn một bài tập đang mở nộp.</div>
             </div>
             <div class="mb-3">
-              <label for="studentEssayInput" class="form-label small fw-medium">Trình bày các bước giải của bạn <span class="text-danger">*</span></label>
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label for="studentEssayInput" class="form-label small fw-medium mb-0">Trình bày các bước giải của bạn <span class="text-danger">*</span></label>
+                <span id="studentEssayCharCount" class="cl-caption text-secondary tabular-nums" aria-live="polite">0 / 15+ ký tự</span>
+              </div>
               <textarea id="studentEssayInput" class="form-control" rows="4" required minlength="15" placeholder="Nhập các bước đặt biến, đạo hàm hoặc thế cận tích phân..."></textarea>
               <div class="invalid-feedback" id="studentEssayFeedback">Vui lòng trình bày lời giải tự luận tối thiểu 15 ký tự.</div>
+              <div class="cl-caption text-secondary mt-1" id="studentEssayDraftHint" aria-live="polite">Bản nháp bài tự luận được tự động lưu theo bài tập đã chọn.</div>
             </div>
             <button type="submit" class="btn btn-primary btn-sm w-100" id="submitAssignmentBtn"><i class="bi bi-send-fill"></i> Gửi bài nộp cho Giảng viên</button>
           </form>
