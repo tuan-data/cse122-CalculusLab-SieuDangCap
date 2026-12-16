@@ -361,9 +361,10 @@ async function initStudentDashboard(session) {
 
     mountDashboardSavedStudyPlan(document.getElementById('studentSavedAiPlanHost'), user);
 
-    // Vẽ biểu đồ Chart.js 100% từ bài nộp thực tế đã chấm
+    // Vẽ biểu đồ Chart.js 100% từ bài nộp thực tế đã chấm (hủy instance cũ tránh xung đột khi remote-sync)
     const chartCanvas = document.getElementById('studentTrendChart');
     if (chartCanvas && window.Chart && sortedGradedSubs.length > 0) {
+      window.Chart.getChart?.(chartCanvas)?.destroy();
       const labels = sortedGradedSubs.map((s, i) => {
         const title = String(s.targetTitle || `Bài ${i + 1}`);
         return title.length > 24 ? `${title.slice(0, 24)}…` : title;
@@ -1970,6 +1971,7 @@ async function initMyProgressPage(session) {
     if (window.Chart) {
       const histCtx = document.getElementById('progressHistoryChart');
       if (histCtx && sortedGraded.length > 0) {
+        window.Chart.getChart?.(histCtx)?.destroy();
         new window.Chart(histCtx, {
           type: 'bar',
           data: {
@@ -1992,6 +1994,7 @@ async function initMyProgressPage(session) {
 
       const topicCtx = document.getElementById('progressTopicChart');
       if (topicCtx && topicEntries.length > 0) {
+        window.Chart.getChart?.(topicCtx)?.destroy();
         const useRadar = topicEntries.length >= 3;
         new window.Chart(topicCtx, {
           type: useRadar ? 'radar' : 'bar',
