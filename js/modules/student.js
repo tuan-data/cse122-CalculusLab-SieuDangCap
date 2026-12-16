@@ -779,6 +779,7 @@ async function initLessonView(session) {
 async function initPracticePage(session) {
   const stepHost = document.getElementById('stepProblemHost');
   const mcqHost = document.getElementById('mcqPracticeHost');
+  const searchInput = document.getElementById('practiceSearchInput');
   const courseFilter = document.getElementById('practiceCourseFilter');
   const diffFilter = document.getElementById('practiceDifficultyFilter');
   const assignmentSelect = document.getElementById('submitAssignmentSelect');
@@ -821,12 +822,18 @@ async function initPracticePage(session) {
   function getFilteredActiveQuestions() {
     const cId = courseFilter?.value || 'ALL';
     const diff = diffFilter?.value || 'ALL';
+    const kw = (searchInput?.value || '').trim().toLowerCase();
 
     return questions.filter((q) => {
       if (q.status === 'archived') return false;
       const matchCourse = cId === 'ALL' || Number(q.courseId) === Number(cId);
       const matchDiff = diff === 'ALL' || q.difficulty === diff;
-      return matchCourse && matchDiff;
+      const matchKw =
+        !kw ||
+        String(q.prompt || '').toLowerCase().includes(kw) ||
+        String(q.topic || '').toLowerCase().includes(kw) ||
+        String(q.promptLatex || '').toLowerCase().includes(kw);
+      return matchCourse && matchDiff && matchKw;
     });
   }
 
@@ -840,6 +847,7 @@ async function initPracticePage(session) {
         actionId: 'resetPracticeFilterBtn'
       });
       document.getElementById('resetPracticeFilterBtn')?.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
         if (courseFilter) courseFilter.value = 'ALL';
         if (diffFilter) diffFilter.value = 'ALL';
         renderPracticeLists();
@@ -1000,15 +1008,65 @@ async function initPracticePage(session) {
 
   // Đổ danh sách bài tập đang mở để Sinh viên nộp tự luận cho Giảng viên chấm
   const essayInputEl = document.getElementById('studentEssayInput');
+  const charCountEl = document.getElementById('studentEssayCharCount');
+  const draftHintEl = document.getElementById('studentEssayDraftHint');
+
+  const getDraftKey = () => {
+    const aId = Number(assignmentSelect?.value || 0);
+    return aId > 0 ? `calculuslab_essay_draft_${session.user.id}_${aId}` : '';
+  };
+
+  const updateEssayCharCount = () => {
+    if (!charCountEl) return;
+    const len = (essayInputEl?.value || '').trim().length;
+    charCountEl.textContent = `${len} / 15+ ký tự`;
+    charCountEl.className = `cl-caption tabular-nums ${len >= 15 ? 'text-success fw-medium' : 'text-secondary'}`;
+  };
+
+  const restoreEssayDraft = () => {
+    if (!essayInputEl) return;
+    const key = getDraftKey();
+    const saved = key ? localStorage.getItem(key) || '' : '';
+    essayInputEl.value = saved;
+    updateEssayCharCount();
+    if (draftHintEl) {
+      draftHintEl.textContent = saved
+        ? 'Đã khôi phục bản nháp bài tự luận bạn đang làm dở.'
+        : 'Bản nháp bài tự luận được tự động lưu theo bài tập đã chọn.';
+    }
+  };
+
   if (assignmentSelect) {
     const openAssignments = assignments.filter((a) => a.status === 'active');
     assignmentSelect.innerHTML = openAssignments.length
       ? openAssignments.map((a) => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.title)} (Hạn: ${formatDate(a.dueDate)})</option>`).join('')
       : '<option value="">Hiện không có bài tập nào đang mở nộp</option>';
+    restoreEssayDraft();
   }
 
-  assignmentSelect?.addEventListener('change', () => assignmentSelect.classList.remove('is-invalid'));
-  essayInputEl?.addEventListener('input', () => essayInputEl.classList.remove('is-invalid'));
+  let essayDraftTimer = null;
+  assignmentSelect?.addEventListener('change', () => {
+    assignmentSelect.classList.remove('is-invalid');
+    restoreEssayDraft();
+  });
+  essayInputEl?.addEventListener('input', () => {
+    essayInputEl.classList.remove('is-invalid');
+    updateEssayCharCount();
+    clearTimeout(essayDraftTimer);
+    essayDraftTimer = setTimeout(() => {
+      const key = getDraftKey();
+      if (!key) return;
+      const val = essayInputEl.value;
+      if (val.trim()) {
+        localStorage.setItem(key, val);
+        const timeStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        if (draftHintEl) draftHintEl.textContent = `Đã tự động lưu nháp lúc ${timeStr}.`;
+      } else {
+        localStorage.removeItem(key);
+        if (draftHintEl) draftHintEl.textContent = 'Bản nháp bài tự luận được tự động lưu theo bài tập đã chọn.';
+      }
+    }, 450);
+  });
 
   essayForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1057,13 +1115,22 @@ async function initPracticePage(session) {
       });
 
       if (essayInputEl) {
+        const draftKey = getDraftKey();
+        if (draftKey) localStorage.removeItem(draftKey);
         essayInputEl.value = '';
         essayInputEl.classList.remove('is-invalid');
+        updateEssayCharCount();
+        if (draftHintEl) draftHintEl.textContent = 'Bài đã được gửi và bản nháp đã được dọn sạch.';
       }
       showToast('Đã nộp bài tự luận thành công! Giảng viên sẽ chấm điểm trong mục Chấm bài.', 'success');
     });
   });
 
+  let practiceSearchTimer = null;
+  searchInput?.addEventListener('input', () => {
+    clearTimeout(practiceSearchTimer);
+    practiceSearchTimer = setTimeout(renderPracticeLists, 250);
+  });
   courseFilter?.addEventListener('change', renderPracticeLists);
   diffFilter?.addEventListener('change', renderPracticeLists);
   renderPracticeLists();
