@@ -1,379 +1,85 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-bs-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="CalculusLab — Quản lý bài tập thực hành và đề kiểm tra bấm giờ dành cho Giảng viên."
-  />
-  <title>CalculusLab — Quản lý bài tập &amp; Đề kiểm tra</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <title>Quản lý Bài tập &amp; Đề kiểm tra — CalculusLab</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/theme.css" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
-<body class="app-shell-body">
-  <div class="app-shell">
-    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+<body data-page="assignment-manager">
+  <div id="clAppShell"></div>
 
-    <aside class="cozy-sidebar" id="appSidebar" aria-label="Menu điều hướng hệ thống">
-      <a href="../index.html" class="sidebar-brand" aria-label="Về trang chủ CalculusLab">
-        <span class="sidebar-logo-box">
-          <img src="../assets/images/logo.png" alt="CalculusLab Logo" width="34" height="34" class="sidebar-logo-img" />
-        </span>
-        <span class="sidebar-brand-text">Calculus<span class="sidebar-brand-accent">Lab</span></span>
-      </a>
-
-      <nav class="sidebar-nav" aria-label="Danh mục màn hình">
-        <a href="../index.html" class="sidebar-link">
-          <img src="../assets/icons/nav-overview.svg" alt="" width="16" height="16" class="sidebar-icon" />
-          <span>Tổng quan</span>
-        </a>
-        <a href="lesson-view.html" class="sidebar-link">
-          <img src="../assets/icons/nav-lesson.svg" alt="" width="16" height="16" class="sidebar-icon" />
-          <span>Học bài &amp; Đồ thị</span>
-        </a>
-        <a href="practice.html" class="sidebar-link">
-          <img src="../assets/icons/nav-practice.svg" alt="" width="16" height="16" class="sidebar-icon" />
-          <span>Luyện tập</span>
-        </a>
-        <a href="exam-taking.html" class="sidebar-link">
-          <img src="../assets/icons/nav-exam.svg" alt="" width="16" height="16" class="sidebar-icon" />
-          <span>Phòng thi ảo</span>
-        </a>
-        <a href="flashcards.html" class="sidebar-link">
-          <img src="../assets/icons/nav-flashcards.svg" alt="" width="16" height="16" class="sidebar-icon" />
-          <span>Flashcards</span>
-        </a>
-        <a href="courses.html" class="sidebar-link">
-          <img src="../assets/icons/nav-courses.svg" alt="" width="16" height="16" class="sidebar-icon" />
-          <span>Khóa học</span>
-        </a>
-        <a href="gallery.html" class="sidebar-link">
-          <img src="../assets/icons/nav-gallery.svg" alt="" width="16" height="16" class="sidebar-icon" />
-          <span>Gallery đồ thị</span>
-        </a>
-        <a href="my-progress.html" class="sidebar-link">
-          <img src="../assets/icons/nav-progress.svg" alt="" width="16" height="16" class="sidebar-icon" />
-          <span>Bảng điểm</span>
-        </a>
-        <a href="lesson-editor.html" class="sidebar-link active" aria-current="page">
-          <img src="../assets/icons/nav-lecturer.svg" alt="" width="16" height="16" class="sidebar-icon" />
-          <span>Giảng viên</span>
-        </a>
-        <a href="admin-dashboard.html" class="sidebar-link">
-          <img src="../assets/icons/nav-admin.svg" alt="" width="16" height="16" class="sidebar-icon" />
-          <span>Quản trị</span>
-        </a>
-      </nav>
-
-      <div class="sidebar-spacer"></div>
-
-      <div class="sidebar-streak" aria-label="Vai trò hiện tại">
-        <span class="streak-label">Vai trò</span>
-        <strong class="streak-value">Giảng viên</strong>
-      </div>
-    </aside>
-
-    <div class="app-workspace">
-      <header class="cozy-topbar">
-        <div class="topbar-left">
-          <button
-            type="button"
-            class="mobile-menu-toggle app-sidebar-toggle"
-            id="sidebarToggleBtn"
-            aria-label="Mở danh mục điều hướng"
-            aria-expanded="false"
-            aria-controls="appSidebar"
-          >
-            <span class="hamburger-bar"></span>
-            <span class="hamburger-bar"></span>
-            <span class="hamburger-bar"></span>
-          </button>
-          <div>
-            <strong style="font-size: 15px;">Không gian Giảng viên · Bài tập &amp; Đề kiểm tra</strong>
-          </div>
-        </div>
-        <div class="topbar-right">
-          <button
-            type="button"
-            class="theme-switch"
-            id="themeToggleBtn"
-            aria-label="Đổi giao diện Sáng/Tối"
-            aria-pressed="false"
-          >
-            <span class="theme-knob"><img src="../assets/icons/icon-sun.svg" alt="" width="14" height="14" /></span>
-            <span class="theme-moon"><img src="../assets/icons/icon-moon.svg" alt="" width="13" height="13" /></span>
-          </button>
-          <span class="topbar-avatar" title="Giảng viên: Doãn Tuấn Anh">TA</span>
-        </div>
-      </header>
-
-      <main class="workspace-main">
-        <!-- Điều hướng nhanh 5 màn hình Giảng viên -->
-        <nav class="lecturer-subnav" aria-label="Điều hướng chức năng Giảng viên">
-          <a href="lesson-editor.html" class="lecturer-subnav-link">Soạn bài giảng</a>
-          <a href="question-bank.html" class="lecturer-subnav-link">Ngân hàng câu hỏi</a>
-          <a href="assignment-manager.html" class="lecturer-subnav-link active" aria-current="page">Quản lý bài tập &amp; đề</a>
-          <a href="grading.html" class="lecturer-subnav-link">Chấm bài</a>
-          <a href="class-stats.html" class="lecturer-subnav-link">Thống kê lớp</a>
-        </nav>
-
-        <section class="lecturer-header-row" aria-label="Tiêu đề và chuyển tab">
-          <div>
-            <h1 class="workspace-title">Quản lý bài tập &amp; Đề kiểm tra</h1>
-            <p class="workspace-subtitle">
-              Giao bài tập theo từng bài giảng, theo dõi trạng thái đóng/mở và cấu hình đề thi bấm giờ.
-            </p>
-          </div>
-          <div class="tab-bar" role="tablist" aria-label="Chuyển loại học liệu">
-            <button type="button" class="tab-btn is-active" id="tabAssignmentsBtn" role="tab" aria-selected="true">
-              Bài tập thực hành
-            </button>
-            <button type="button" class="tab-btn" id="tabExamsBtn" role="tab" aria-selected="false">
-              Đề kiểm tra bấm giờ
-            </button>
-          </div>
-        </section>
-
-        <!-- Thanh lọc theo Chương/Bài giảng, Độ khó, Trạng thái -->
-        <section class="lecturer-toolbar" aria-label="Bộ lọc bài tập và đề kiểm tra">
-          <div class="lecturer-filter-group">
-            <label for="filterAssignChapter" class="sr-only">Lọc theo chương</label>
-            <select id="filterAssignChapter" class="form-select">
-              <option value="all">Tất cả chương</option>
-            </select>
-
-            <label for="filterAssignDifficulty" class="sr-only">Lọc theo độ khó</label>
-            <select id="filterAssignDifficulty" class="form-select">
-              <option value="all">Tất cả độ khó</option>
-              <option value="co_ban">Cơ bản</option>
-              <option value="trung_binh">Trung bình</option>
-              <option value="nang_cao">Nâng cao</option>
-            </select>
-
-            <label for="filterAssignStatus" class="sr-only">Lọc theo trạng thái</label>
-            <select id="filterAssignStatus" class="form-select">
-              <option value="all">Tất cả trạng thái</option>
-              <option value="open">Đang mở (Open)</option>
-              <option value="closed">Đã đóng (Closed)</option>
-            </select>
-
-            <label for="searchAssignInput" class="sr-only">Tìm kiếm tiêu đề</label>
-            <input
-              type="search"
-              id="searchAssignInput"
-              class="form-input search-input-inline"
-              placeholder="Tìm tên bài tập hoặc đề thi..."
-              autocomplete="off"
-            />
-          </div>
-          <button type="button" class="btn-create-primary" id="openCreateAssignOrExamBtn">+ Thêm bài tập</button>
-        </section>
-
-        <div id="assignStateContainer" class="state-feedback-card" hidden></div>
-
-        <!-- Tab 1: Bảng Bài tập thực hành -->
-        <section class="panel-card" id="assignmentsPanel" aria-label="Danh sách bài tập thực hành">
-          <div class="preview-card-header">
-            <strong style="font-size: 15px;">Danh sách bài tập thực hành</strong>
-            <span class="course-pill pill-terracotta" id="assignmentCountBadge">0 bài tập</span>
-          </div>
-          <div class="table-scroll-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Tiêu đề bài tập</th>
-                  <th>Bài giảng / Chương</th>
-                  <th>Độ khó</th>
-                  <th>Hình thức</th>
-                  <th>Trạng thái</th>
-                  <th>Bài nộp</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="assignmentsTableBody"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- Tab 2: Bảng Đề kiểm tra bấm giờ -->
-        <section class="panel-card" id="examsPanel" aria-label="Danh sách đề kiểm tra bấm giờ" hidden>
-          <div class="preview-card-header">
-            <strong style="font-size: 15px;">Danh sách đề kiểm tra bấm giờ</strong>
-            <span class="course-pill pill-emerald" id="examCountBadge">0 đề thi</span>
-          </div>
-          <div class="table-scroll-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Mã đề</th>
-                  <th>Tiêu đề đề kiểm tra</th>
-                  <th>Thời lượng</th>
-                  <th>Số câu hỏi</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="examsTableBody"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <footer class="workspace-footer">
-          <div class="footer-brand">
-            <img src="../assets/images/logo.png" alt="" width="24" height="24" class="footer-logo" />
-            <span class="footer-title">CalculusLab · Giải tích 1–2 (CSE122 BTL-01)</span>
-          </div>
-          <p class="footer-credits">Nhóm thực hiện: Nguyễn Mạnh Cường, Doãn Tuấn Anh, Từ Thị Trà My · © 2026</p>
-        </footer>
-      </main>
+  <template id="clPageContent">
+    <div class="mb-4">
+      <span class="cl-badge cl-badge-accent mb-1">ĐÁNH GIÁ &amp; KHẢO THÍ</span>
+      <h1 class="h4 fw-bold mb-0">Quản lý Bài tập tuần &amp; Đề kiểm tra bấm giờ</h1>
     </div>
-  </div>
 
-  <!-- Modal Thêm / Sửa Bài tập -->
-  <div class="modal-backdrop" id="assignmentModal" role="dialog" aria-modal="true" aria-labelledby="assignmentModalTitle" hidden>
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <span class="course-pill pill-terracotta">Bài tập thực hành</span>
-          <h2 class="modal-title" id="assignmentModalTitle">Thêm bài tập mới</h2>
-        </div>
-        <button type="button" class="modal-close-btn" id="closeAssignModalBtn" aria-label="Đóng hộp thoại">✕</button>
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-xl-5">
+        <form id="createAssessmentForm" class="cl-card">
+          <h6 class="fw-bold mb-3">Phát hành Bài tập / Đề kiểm tra mới</h6>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label for="asKind" class="form-label small fw-medium">Loại đánh giá</label>
+              <select id="asKind" class="form-select form-select-sm">
+                <option value="assignment">Bài tập tuần (Tự luận)</option>
+                <option value="exam">Đề kiểm tra bấm giờ</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label for="asCourseId" class="form-label small fw-medium">Học phần</label>
+              <select id="asCourseId" class="form-select form-select-sm">
+                <option value="1">CSE122-01 — Giải tích 1</option>
+                <option value="2">CSE123-01 — Giải tích 2</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-8">
+              <label for="asTitle" class="form-label small fw-medium">Tiêu đề <span class="text-danger">*</span></label>
+              <input type="text" id="asTitle" class="form-control form-control-sm" placeholder="VD: Đề kiểm tra Chương 2 — Đạo hàm" required />
+            </div>
+            <div class="col-4">
+              <label for="asDuration" class="form-label small fw-medium">Thời gian (phút)</label>
+              <input type="number" id="asDuration" class="form-control form-control-sm tabular-nums" value="30" min="10" max="120" />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-medium">Chọn câu hỏi từ Ngân hàng đề</label>
+            <div id="assessmentQuestionChecklist" class="p-2.5 px-3 py-2 border rounded-3 bg-body-tertiary" style="max-height: 170px; overflow-y: auto;"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-sm w-100"><i class="bi bi-broadcast"></i> Phát hành ngay cho Sinh viên</button>
+        </form>
       </div>
 
-      <form id="assignmentForm" class="enroll-form" novalidate>
-        <input type="hidden" id="assignEditId" value="" />
-
-        <div class="form-field">
-          <label for="assignTitleInput" class="form-label">Tiêu đề bài tập <span class="req-star">*</span></label>
-          <input
-            type="text"
-            id="assignTitleInput"
-            class="form-input"
-            placeholder="Ví dụ: Tính tổng Riemann trên đoạn [0, 3]"
-            required
-          />
-          <p class="form-error" id="assignTitleErr" hidden></p>
+      <div class="col-12 col-xl-7 d-flex flex-column gap-4">
+        <div class="cl-card">
+          <h6 class="fw-bold mb-3">Danh sách Bài tập tuần (CRUD mềm: Mở / Đóng nộp)</h6>
+          <div id="assignmentsTableHost"></div>
         </div>
 
-        <div class="form-field">
-          <label for="assignLessonSelect" class="form-label">Bài giảng liên kết <span class="req-star">*</span></label>
-          <select id="assignLessonSelect" class="form-select" required>
-            <option value="">-- Chọn bài giảng --</option>
-          </select>
-          <p class="form-error" id="assignLessonErr" hidden></p>
+        <div class="cl-card">
+          <h6 class="fw-bold mb-3">Danh sách Đề kiểm tra Phòng thi ảo (CRUD mềm: Kích hoạt / Hủy)</h6>
+          <div id="examsTableHost"></div>
         </div>
-
-        <div class="form-grid-2">
-          <div class="form-field">
-            <label for="assignDifficultySelect" class="form-label">Độ khó</label>
-            <select id="assignDifficultySelect" class="form-select">
-              <option value="co_ban">Cơ bản</option>
-              <option value="trung_binh">Trung bình</option>
-              <option value="nang_cao">Nâng cao</option>
-            </select>
-          </div>
-
-          <div class="form-field">
-            <label for="assignTypeSelect" class="form-label">Hình thức</label>
-            <select id="assignTypeSelect" class="form-select">
-              <option value="tu_luan">Tự luận</option>
-              <option value="trac_nghiem">Trắc nghiệm</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-field">
-          <label for="assignStatusSelect" class="form-label">Trạng thái</label>
-          <select id="assignStatusSelect" class="form-select">
-            <option value="open">Đang mở (Open)</option>
-            <option value="closed">Đã đóng (Closed)</option>
-          </select>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="btn-secondary-outline" id="cancelAssignModalBtn">Hủy</button>
-          <button type="submit" class="btn-create-primary">Lưu bài tập</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal Tạo / Sửa Đề kiểm tra -->
-  <div class="modal-backdrop" id="examModal" role="dialog" aria-modal="true" aria-labelledby="examModalTitle" hidden>
-    <div class="modal-card modal-card--wide">
-      <div class="modal-header">
-        <div>
-          <span class="course-pill pill-emerald">Đề kiểm tra bấm giờ</span>
-          <h2 class="modal-title" id="examModalTitle">Tạo đề kiểm tra mới</h2>
-        </div>
-        <button type="button" class="modal-close-btn" id="closeExamModalBtn" aria-label="Đóng hộp thoại">✕</button>
-      </div>
-
-      <form id="examForm" class="enroll-form" novalidate>
-        <input type="hidden" id="examEditId" value="" />
-
-        <div class="form-grid-2">
-          <div class="form-field">
-            <label for="examTitleInput" class="form-label">Tiêu đề đề kiểm tra <span class="req-star">*</span></label>
-            <input
-              type="text"
-              id="examTitleInput"
-              class="form-input"
-              placeholder="Ví dụ: Đề thi giữa kỳ Giải tích 1"
-              required
-            />
-            <p class="form-error" id="examTitleErr" hidden></p>
-          </div>
-
-          <div class="form-field">
-            <label for="examDurationMinInput" class="form-label">Thời lượng (phút) <span class="req-star">*</span></label>
-            <input type="number" id="examDurationMinInput" class="form-input" min="5" max="180" value="15" required />
-            <p class="form-error" id="examDurationErr" hidden></p>
-          </div>
-        </div>
-
-        <div class="form-field">
-          <span class="form-label">Chọn câu hỏi từ Ngân hàng câu hỏi <span class="req-star">*</span></span>
-          <div class="question-picker-list" id="examQuestionPickerList"></div>
-          <p class="form-error" id="examQuestionsErr" hidden></p>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="btn-secondary-outline" id="cancelExamModalBtn">Hủy</button>
-          <button type="submit" class="btn-create-primary">Lưu đề kiểm tra</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal xác nhận xóa -->
-  <div class="modal-backdrop" id="deleteAssignModal" role="dialog" aria-modal="true" aria-labelledby="deleteAssignModalTitle" hidden>
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <span class="course-pill pill-rose">Xác nhận xóa</span>
-          <h2 class="modal-title" id="deleteAssignModalTitle">Xác nhận xóa mục này?</h2>
-        </div>
-        <button type="button" class="modal-close-btn" id="closeDeleteAssignModalBtn" aria-label="Đóng hộp thoại">✕</button>
-      </div>
-      <p class="modal-subtitle" id="deleteAssignModalText">Dữ liệu sẽ bị xóa khỏi hệ thống.</p>
-      <div class="modal-footer">
-        <button type="button" class="btn-secondary-outline" id="cancelDeleteAssignBtn">Hủy</button>
-        <button type="button" class="btn-create-primary" id="confirmDeleteAssignBtn" style="background-color: var(--color-rose-alert); border-color: var(--color-rose-alert);">Xác nhận xóa</button>
       </div>
     </div>
-  </div>
+  </template>
 
-  <div class="toast-notification" id="appToast" role="status" aria-live="polite" hidden></div>
-
-  <script src="../js/api.js" defer></script>
-  <script src="../js/modules/shell.js" defer></script>
-  <script src="../js/modules/assignment-manager.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="../js/modules/lecturer.js"></script>
 </body>
 </html>
