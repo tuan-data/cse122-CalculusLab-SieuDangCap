@@ -526,20 +526,37 @@ function initForgotPasswordPage() {
 
   step1.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const email = document.getElementById('fpEmail').value.trim().toLowerCase();
-    const users = await getCollection('users');
-    const exists = users.find((u) => u.email.toLowerCase() === email);
-    if (!exists) {
-      showToast('Không tìm thấy tài khoản nào đăng ký với email này!', 'danger');
+    const emailEl = document.getElementById('fpEmail');
+    const email = (emailEl?.value || '').trim().toLowerCase();
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    emailEl?.classList.toggle('is-invalid', !emailValid);
+    if (!emailValid) {
+      showToast('Vui lòng nhập địa chỉ email tài khoản hợp lệ.', 'danger');
       return;
     }
-    targetEmail = email;
-    generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
-    step1.hidden = true;
-    step2.hidden = false;
-    badge.textContent = 'Bước 2/3 · Xác thực OTP';
-    document.getElementById('fpDemoOtpHint').textContent = generatedOtp;
-    showToast(`Đã gửi mã OTP xác thực (${generatedOtp}) tới ${targetEmail}!`, 'info');
+
+    const submitBtn = step1.querySelector('button[type="submit"]');
+    await withSubmitLock(submitBtn, async () => {
+      try {
+        const users = await getCollection('users');
+        const exists = users.find((u) => String(u.email || '').toLowerCase() === email);
+        if (!exists) {
+          emailEl?.classList.add('is-invalid');
+          showToast('Không tìm thấy tài khoản nào đăng ký với email này!', 'danger');
+          return;
+        }
+        emailEl?.classList.remove('is-invalid');
+        targetEmail = email;
+        generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+        step1.hidden = true;
+        step2.hidden = false;
+        badge.textContent = 'Bước 2/3 · Xác thực OTP';
+        document.getElementById('fpDemoOtpHint').textContent = generatedOtp;
+        showToast(`Đã gửi mã OTP xác thực (${generatedOtp}) tới ${targetEmail}!`, 'info');
+      } catch (err) {
+        showToast(err.message || 'Không thể kiểm tra email lúc này.', 'danger');
+      }
+    });
   });
 
   step2.addEventListener('submit', (e) => {
