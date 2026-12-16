@@ -1,0 +1,362 @@
+/* ==========================================================================
+   CALCULUSLAB v3.0 — DESIGN TOKENS & THEME SYSTEM (CSE122 BTL-01)
+   - Font: Google Fonts Roboto (400, 500, 700, hỗ trợ tiếng Việt), min >= 12px
+   - Light Mode mặc định (#FFFFFF) & Soft Charcoal-Indigo Dark Mode (#121620)
+   - Đạt chuẩn tương phản WCAG AA (>= 4.5:1) và tabular-nums cho số liệu
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+
+:root,
+[data-bs-theme="light"] {
+  --cl-font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Bảng màu Light Mode (Mặc định) */
+  --cl-bg: #FFFFFF;
+  --cl-card-bg: #FFFFFF;
+  --cl-surface-sub: #F8FAFC;
+  --cl-sidebar-bg: #F8FAFC;
+  --cl-input-bg: #FFFFFF;
+  --cl-border: #E2E8F0;
+  --cl-border-strong: #CBD5E1;
+
+  --cl-text: #0F172A;
+  --cl-text-muted: #475569;
+  --cl-text-subtle: #64748B;
+
+  --cl-primary: #4F46E5;
+  --cl-primary-rgb: 79, 70, 229;
+  --cl-primary-hover: #4338CA;
+  --cl-primary-text: #FFFFFF;
+  --cl-primary-soft: #EEF2FF;
+  --cl-primary-soft-text: #3730A3;
+  --cl-link: #4F46E5;
+
+  --cl-accent: #0E7490;
+  --cl-accent-bright: #06B6D4;
+  --cl-accent-soft: #ECFEFF;
+
+  --cl-brand-lab: #2563EB;
+  --cl-switch-off: #CBD5E1;
+
+  /* Trạng thái ngữ nghĩa (9 UI States) */
+  --cl-success: #15803D;
+  --cl-success-soft: #DCFCE7;
+  --cl-warning: #B45309;
+  --cl-warning-soft: #FEF3C7;
+  --cl-danger: #B91C1C;
+  --cl-danger-soft: #FEE2E2;
+  --cl-info: #0E7490;
+  --cl-info-soft: #E0F2FE;
+  --cl-neutral: #475569;
+  --cl-neutral-soft: #F1F5F9;
+
+  /* Canvas Đồ thị */
+  --cl-canvas-bg: #FFFFFF;
+  --cl-canvas-grid: #F1F5F9;
+  --cl-canvas-axis: #64748B;
+  --cl-canvas-curve: #4F46E5;
+  --cl-canvas-tangent: #D97706;
+  --cl-canvas-secant: #0E7490;
+  --cl-canvas-riemann: rgba(6, 182, 212, 0.24);
+  --cl-canvas-riemann-stroke: #0891B2;
+
+  /* Hiệu ứng đổ bóng & Bo góc */
+  --cl-radius-sm: 8px;
+  --cl-radius-md: 12px;
+  --cl-radius-lg: 16px;
+  --cl-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --cl-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --cl-shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.12);
+
+  /* Đồng bộ biến Bootstrap 5.3 */
+  --bs-font-sans-serif: var(--cl-font-sans);
+  --bs-body-font-family: var(--cl-font-sans);
+  --bs-body-bg: var(--cl-bg);
+  --bs-body-color: var(--cl-text);
+  --bs-secondary-color: var(--cl-text-muted);
+  --bs-tertiary-bg: var(--cl-surface-sub);
+  --bs-border-color: var(--cl-border);
+  --bs-primary: var(--cl-primary);
+  --bs-primary-rgb: 79, 70, 229;
+  --bs-link-color: var(--cl-link);
+  --bs-link-hover-color: var(--cl-primary-hover);
+  --bs-card-bg: var(--cl-card-bg);
+  --bs-card-border-color: var(--cl-border);
+}
+
+[data-bs-theme="dark"] {
+  /* Bảng màu Soft Charcoal-Indigo Dark Mode */
+  --cl-bg: #121620;
+  --cl-card-bg: #191F2C;
+  --cl-surface-sub: #222938;
+  --cl-sidebar-bg: #191F2C;
+  --cl-input-bg: #222938;
+  --cl-border: #2B3447;
+  --cl-border-strong: #38465D;
+
+  --cl-text: #D8DEE9;
+  --cl-text-muted: #9AA6BA;
+  --cl-text-subtle: #8895AA;
+
+  --cl-primary: #5258B8;
+  --cl-primary-rgb: 82, 88, 184;
+  --cl-primary-hover: #6268C7;
+  --cl-primary-text: #F1F5F9;
+  --cl-primary-soft: #212642;
+  --cl-primary-soft-text: #C5CAE9;
+  --cl-link: #A3ACE0;
+
+  --cl-accent: #76C4D8;
+  --cl-accent-bright: #76C4D8;
+  --cl-accent-soft: rgba(118, 196, 216, 0.14);
+
+  --cl-brand-lab: #60A5FA;
+  --cl-switch-off: #38465D;
+
+  /* Trạng thái ngữ nghĩa Dark Mode */
+  --cl-success: #4ADE80;
+  --cl-success-soft: rgba(74, 222, 128, 0.14);
+  --cl-warning: #FBBF24;
+  --cl-warning-soft: rgba(251, 191, 36, 0.15);
+  --cl-danger: #F87171;
+  --cl-danger-soft: rgba(248, 113, 113, 0.15);
+  --cl-info: #76C4D8;
+  --cl-info-soft: rgba(118, 196, 216, 0.15);
+  --cl-neutral: #9AA6BA;
+  --cl-neutral-soft: #222938;
+
+  /* Canvas Đồ thị Dark Mode */
+  --cl-canvas-bg: #151B26;
+  --cl-canvas-grid: #222938;
+  --cl-canvas-axis: #8895AA;
+  --cl-canvas-curve: #818CF8;
+  --cl-canvas-tangent: #FBBF24;
+  --cl-canvas-secant: #76C4D8;
+  --cl-canvas-riemann: rgba(118, 196, 216, 0.22);
+  --cl-canvas-riemann-stroke: #76C4D8;
+
+  --cl-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --cl-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+  --cl-shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.48);
+
+  --bs-body-bg: var(--cl-bg);
+  --bs-body-color: var(--cl-text);
+  --bs-secondary-color: var(--cl-text-muted);
+  --bs-tertiary-bg: var(--cl-surface-sub);
+  --bs-border-color: var(--cl-border);
+  --bs-primary: var(--cl-primary);
+  --bs-primary-rgb: 82, 88, 184;
+  --bs-link-color: var(--cl-link);
+  --bs-link-hover-color: #C5CAE9;
+  --bs-card-bg: var(--cl-card-bg);
+  --bs-card-border-color: var(--cl-border);
+}
+
+/* Quy tắc Typography chuẩn Roboto >= 12px */
+html {
+  font-family: var(--cl-font-sans);
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--cl-font-sans);
+  background-color: var(--cl-bg);
+  color: var(--cl-text);
+  line-height: 1.55;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+small,
+.small,
+.badge,
+.cl-badge,
+.form-text,
+.cl-caption {
+  font-size: 0.75rem !important; /* Tối thiểu 12px */
+}
+
+/* Bật tabular-nums cho mọi KPI, điểm số, đồng hồ đếm ngược, cột số liệu */
+.tabular-nums,
+.cl-kpi-value,
+.cl-score,
+.cl-timer,
+.cl-stat-num,
+td.num,
+th.num,
+input[type="number"],
+output {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Logo CalculusLab */
+.cl-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none !important;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  color: var(--cl-text) !important;
+}
+
+.cl-brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.cl-brand-lab {
+  color: var(--cl-brand-lab);
+}
+
+/* ==========================================================================
+   5 GÓI BẢNG MÀU CHỦ ĐẠO (CUSTOM ACCENT THEMES — XP SHOP)
+   Đảm bảo độ tương phản chữ/nền WCAG AA >= 4.5:1 ở cả Light & Dark Mode
+   ========================================================================== */
+
+/* 1. Deep Teal Phòng Lab */
+html[data-accent="teal"],
+html[data-bs-theme="light"][data-accent="teal"] {
+  --cl-primary: #0F766E;
+  --cl-primary-rgb: 15, 118, 110;
+  --cl-primary-hover: #115E59;
+  --cl-primary-text: #FFFFFF;
+  --cl-primary-soft: #CCFBF1;
+  --cl-primary-soft-text: #134E4A;
+  --cl-link: #0F766E;
+  --cl-brand-lab: #0F766E;
+  --cl-canvas-curve: #0F766E;
+  --bs-primary: #0F766E;
+  --bs-primary-rgb: 15, 118, 110;
+  --bs-link-color: #0F766E;
+}
+
+html[data-bs-theme="dark"][data-accent="teal"] {
+  --cl-primary: #0D9488;
+  --cl-primary-rgb: 45, 212, 191;
+  --cl-primary-hover: #14B8A6;
+  --cl-primary-text: #FFFFFF;
+  --cl-primary-soft: rgba(45, 212, 191, 0.16);
+  --cl-primary-soft-text: #99F6E4;
+  --cl-link: #2DD4BF;
+  --cl-brand-lab: #2DD4BF;
+  --cl-canvas-curve: #2DD4BF;
+  --bs-primary: #0D9488;
+  --bs-primary-rgb: 45, 212, 191;
+  --bs-link-color: #2DD4BF;
+}
+
+/* 2. Emerald Ma Trận */
+html[data-accent="emerald"],
+html[data-bs-theme="light"][data-accent="emerald"] {
+  --cl-primary: #047857;
+  --cl-primary-rgb: 4, 120, 87;
+  --cl-primary-hover: #065F46;
+  --cl-primary-text: #FFFFFF;
+  --cl-primary-soft: #D1FAE5;
+  --cl-primary-soft-text: #064E3B;
+  --cl-link: #047857;
+  --cl-brand-lab: #047857;
+  --cl-canvas-curve: #047857;
+  --bs-primary: #047857;
+  --bs-primary-rgb: 4, 120, 87;
+  --bs-link-color: #047857;
+}
+
+html[data-bs-theme="dark"][data-accent="emerald"] {
+  --cl-primary: #059669;
+  --cl-primary-rgb: 52, 211, 153;
+  --cl-primary-hover: #10B981;
+  --cl-primary-text: #FFFFFF;
+  --cl-primary-soft: rgba(52, 211, 153, 0.16);
+  --cl-primary-soft-text: #A7F3D0;
+  --cl-link: #34D399;
+  --cl-brand-lab: #34D399;
+  --cl-canvas-curve: #34D399;
+  --bs-primary: #059669;
+  --bs-primary-rgb: 52, 211, 153;
+  --bs-link-color: #34D399;
+}
+
+/* 3. Academic Rose Đại Học */
+html[data-accent="rose"],
+html[data-bs-theme="light"][data-accent="rose"] {
+  --cl-primary: #9F1239;
+  --cl-primary-rgb: 159, 18, 57;
+  --cl-primary-hover: #881337;
+  --cl-primary-text: #FFFFFF;
+  --cl-primary-soft: #FFE4E6;
+  --cl-primary-soft-text: #881337;
+  --cl-link: #9F1239;
+  --cl-brand-lab: #BE123C;
+  --cl-canvas-curve: #BE123C;
+  --bs-primary: #9F1239;
+  --bs-primary-rgb: 159, 18, 57;
+  --bs-link-color: #9F1239;
+}
+
+html[data-bs-theme="dark"][data-accent="rose"] {
+  --cl-primary: #BE123C;
+  --cl-primary-rgb: 251, 113, 133;
+  --cl-primary-hover: #E11D48;
+  --cl-primary-text: #FFFFFF;
+  --cl-primary-soft: rgba(251, 113, 133, 0.16);
+  --cl-primary-soft-text: #FECDD3;
+  --cl-link: #FB7185;
+  --cl-brand-lab: #FB7185;
+  --cl-canvas-curve: #FB7185;
+  --bs-primary: #BE123C;
+  --bs-primary-rgb: 251, 113, 133;
+  --bs-link-color: #FB7185;
+}
+
+/* 4. Midnight Royal Violet */
+html[data-accent="violet"],
+html[data-bs-theme="light"][data-accent="violet"] {
+  --cl-primary: #7C3AED;
+  --cl-primary-rgb: 124, 58, 237;
+  --cl-primary-hover: #6D28D9;
+  --cl-primary-text: #FFFFFF;
+  --cl-primary-soft: #EDE9FE;
+  --cl-primary-soft-text: #5B21B6;
+  --cl-link: #6D28D9;
+  --cl-brand-lab: #7C3AED;
+  --cl-canvas-curve: #7C3AED;
+  --bs-primary: #7C3AED;
+  --bs-primary-rgb: 124, 58, 237;
+  --bs-link-color: #6D28D9;
+}
+
+html[data-bs-theme="dark"][data-accent="violet"] {
+  --cl-primary: #6D28D9;
+  --cl-primary-rgb: 167, 139, 250;
+  --cl-primary-hover: #7C3AED;
+  --cl-primary-text: #FFFFFF;
+  --cl-primary-soft: rgba(167, 139, 250, 0.16);
+  --cl-primary-soft-text: #DDD6FE;
+  --cl-link: #A78BFA;
+  --cl-brand-lab: #A78BFA;
+  --cl-canvas-curve: #A78BFA;
+  --bs-primary: #6D28D9;
+  --bs-primary-rgb: 167, 139, 250;
+  --bs-link-color: #A78BFA;
+}
+
+/* Đồng bộ màu thanh tiến độ, chữ nhấn và viền nhấn theo Accent đang chọn */
+.progress-bar {
+  background-color: var(--cl-primary) !important;
+}
+
+.text-primary {
+  color: var(--cl-link) !important;
+}
+
+.border-primary {
+  border-color: var(--cl-primary) !important;
+}
