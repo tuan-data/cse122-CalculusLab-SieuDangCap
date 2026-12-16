@@ -2028,7 +2028,12 @@ async function initFlashcardsPage(session) {
   let cards = [];
   let questions = [];
   try {
-    [cards, questions] = await Promise.all([getCollection('flashcards'), getCollection('questions')]);
+    const [loadedCards, loadedQuestions] = await Promise.all([
+      getCollection('flashcards'),
+      getCollection('questions')
+    ]);
+    cards = loadedCards.filter((c) => c.status !== 'archived');
+    questions = loadedQuestions;
   } catch (err) {
     scene.innerHTML = renderErrorState({ message: err.message });
     return;
@@ -2151,6 +2156,16 @@ async function initFlashcardsPage(session) {
     currentIndex += 1;
     renderCurrentCard();
   });
+  document.getElementById('shuffleFlashcardsBtn')?.addEventListener('click', () => {
+    if (cards.length < 2) return;
+    for (let i = cards.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    currentIndex = 0;
+    renderCurrentCard();
+    showToast('Đã xáo trộn ngẫu nhiên thứ tự bộ thẻ Flashcards!', 'info');
+  });
 
   async function saveMastery(mastered) {
     const list = getFilteredCards();
@@ -2216,14 +2231,25 @@ async function initFlashcardsPage(session) {
             )
             .join('')}
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <div id="miniQuizScoreBanner" class="fw-bold tabular-nums"></div>
-            <button type="submit" class="btn btn-primary btn-sm" id="miniQuizSubmitBtn"><i class="bi bi-check2-all"></i> Chấm điểm Mini Quiz</button>
+            <div id="miniQuizScoreBanner" class="fw-bold tabular-nums" aria-live="polite"></div>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-neutral btn-sm" id="miniQuizResetBtn"><i class="bi bi-arrow-counterclockwise"></i> Làm lại</button>
+              <button type="submit" class="btn btn-primary btn-sm" id="miniQuizSubmitBtn"><i class="bi bi-check2-all"></i> Chấm điểm Mini Quiz</button>
+            </div>
           </div>
         </form>
       `;
       renderMath(quizHost);
 
       const miniQuizForm = document.getElementById('miniQuizForm');
+      document.getElementById('miniQuizResetBtn')?.addEventListener('click', () => {
+        miniQuizForm?.reset();
+        const banner = document.getElementById('miniQuizScoreBanner');
+        if (banner) {
+          banner.textContent = '';
+          banner.className = 'fw-bold tabular-nums';
+        }
+      });
       miniQuizForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (quizPool.length === 0) return;
