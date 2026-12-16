@@ -595,6 +595,7 @@ async function initProfilePage() {
 
   const host = document.getElementById('profilePageHost');
   if (!host) return;
+  host.innerHTML = renderLoadingSkeleton(2);
 
   let rewards = DEFAULT_REWARDS;
   try {
