@@ -84,11 +84,16 @@
             <div class="cl-card p-3">
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                 <span class="fw-bold small"><i class="bi bi-cpu-fill text-primary me-1"></i>Mô phỏng Đạo hàm &amp; Tổng Riemann</span>
-                <select id="heroPresetSelect" class="form-select form-select-sm" style="max-width: 235px;" aria-label="Chọn hàm số mẫu">
-                  <option value="0.25*x^3 - x + 1.5">f(x) = 0.25x³ - x + 1.5</option>
-                  <option value="sin(x)/x">f(x) = sin(x) / x (Hàm Sinc)</option>
-                  <option value="2*exp(-0.5*x^2)">f(x) = 2·e^(-0.5x²) (Gauss)</option>
-                </select>
+                <div class="d-flex align-items-center gap-1">
+                  <select id="heroPresetSelect" class="form-select form-select-sm" style="max-width: 220px;" aria-label="Chọn hàm số mẫu">
+                    <option value="0.25*x^3 - x + 1.5">f(x) = 0.25x³ - x + 1.5</option>
+                    <option value="sin(x)/x">f(x) = sin(x) / x (Hàm Sinc)</option>
+                    <option value="2*exp(-0.5*x^2)">f(x) = 2·e^(-0.5x²) (Gauss)</option>
+                  </select>
+                  <button type="button" id="heroResetViewBtn" class="btn btn-outline-neutral btn-sm" title="Đặt lại góc nhìn gốc" aria-label="Đặt lại góc nhìn đồ thị Hero">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                  </button>
+                </div>
               </div>
 
               <div class="cl-canvas-stage mb-3">
@@ -113,7 +118,7 @@
                 </div>
               </div>
 
-              <div class="row g-2 text-center small tabular-nums">
+              <div class="row g-2 text-center small tabular-nums" aria-live="polite">
                 <div class="col-4">
                   <div class="p-2 rounded bg-body-tertiary border">
                     <div class="text-secondary cl-caption">Hệ số góc f'(x₀)</div>
