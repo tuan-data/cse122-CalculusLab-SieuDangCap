@@ -32,10 +32,13 @@
         <span class="cl-badge cl-badge-primary mb-1">HỒ SƠ KẾT QUẢ HỌC TẬP</span>
         <h1 class="h4 fw-bold mb-0">Bảng điểm, Lịch sử bài nộp &amp; Phân tích tiến độ</h1>
       </div>
-      <a href="exam-taking.html" class="btn btn-primary btn-sm"><i class="bi bi-stopwatch"></i> Thi thử đề mới</a>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="practice.html" class="btn btn-outline-neutral btn-sm"><i class="bi bi-journal-check"></i> Ôn bài tập</a>
+        <a href="exam-taking.html" class="btn btn-primary btn-sm"><i class="bi bi-stopwatch"></i> Thi thử đề mới</a>
+      </div>
     </div>
 
-    <div id="myProgressHost"></div>
+    <div id="myProgressHost" aria-live="polite"></div>
   </template>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
