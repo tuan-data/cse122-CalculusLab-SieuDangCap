@@ -36,7 +36,7 @@
         <h1 class="h3 fw-bold mb-1">Khóa học Giải tích 1 &amp; Giải tích 2</h1>
         <p class="text-secondary small mb-0">Tra cứu đề cương chi tiết (Syllabus), lọc theo học kỳ và đăng ký mục tiêu điểm số.</p>
       </div>
-      <span class="cl-badge cl-badge-accent tabular-nums" id="coursesCountBadge">3 học phần</span>
+      <span class="cl-badge cl-badge-accent tabular-nums" id="coursesCountBadge" role="status" aria-live="polite">3 học phần</span>
     </div>
 
     <!-- Thanh tìm kiếm & Bộ lọc học kỳ / trạng thái -->
@@ -48,7 +48,7 @@
             <input type="search" id="courseSearchInput" class="form-control" placeholder="Tìm theo mã CSE122, tên học phần, nội dung..." aria-label="Tìm kiếm học phần Giải tích" />
           </div>
         </div>
-        <div class="col-6 col-md-4">
+        <div class="col-6 col-md-3">
           <select id="courseSemesterFilter" class="form-select" aria-label="Lọc theo học kỳ">
             <option value="ALL">Tất cả học kỳ</option>
             <option value="HK1 2026-2027">HK1 2026-2027</option>
@@ -56,12 +56,17 @@
             <option value="HK Hè 2026">HK Hè 2026</option>
           </select>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-2">
           <select id="courseStatusFilter" class="form-select" aria-label="Lọc theo trạng thái">
             <option value="ALL">Tất cả trạng thái</option>
             <option value="active">Đang mở học</option>
             <option value="archived">Đã lưu trữ</option>
           </select>
+        </div>
+        <div class="col-12 col-md-2 d-grid">
+          <button type="button" id="courseClearFiltersBtn" class="btn btn-outline-neutral" title="Đặt lại tìm kiếm và bộ lọc">
+            <i class="bi bi-arrow-counterclockwise"></i> Đặt lại
+          </button>
         </div>
       </div>
     </div>
