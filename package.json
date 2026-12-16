@@ -1,0 +1,24 @@
+{
+  "name": "cse122-calculuslab",
+  "version": "3.0.0",
+  "description": "CalculusLab - He thong ho tro giang day va hoc tap mon Toan cao cap (Giai tich 1-2) - CSE122 BTL-01",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "api": "json-server --watch db.json --port 3000"
+  },
+  "keywords": [
+    "calculus",
+    "cse122",
+    "bootstrap5",
+    "katex",
+    "chartjs",
+    "canvas-graph",
+    "json-server"
+  ],
+  "author": "Nhom CalculusLab (Nguyen Manh Cuong, Doan Tuan Anh, Tu Thi Tra My)",
+  "license": "MIT",
+  "devDependencies": {
+    "json-server": "^0.17.4"
+  }
+}
