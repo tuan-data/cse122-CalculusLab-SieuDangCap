@@ -1,0 +1,31 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="724" height="432" viewBox="0 0 724 432" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame" clip-path="url(#clip0_0_24)">
+<path id="Vector" d="M706 0H18C8.05887 0 0 8.05887 0 18V414C0 423.941 8.05887 432 18 432H706C715.941 432 724 423.941 724 414V18C724 8.05887 715.941 0 706 0Z" fill="#FAF7F2" stroke="#EDE4D8"/>
+<g id="Group">
+<path id="Vector_2" d="M120 24V408" stroke="#E7DDD0"/>
+<path id="Vector_3" d="M240 24V408" stroke="#E7DDD0"/>
+<path id="Vector_4" d="M360 24V408" stroke="#E7DDD0"/>
+<path id="Vector_5" d="M480 24V408" stroke="#E7DDD0"/>
+<path id="Vector_6" d="M600 24V408" stroke="#E7DDD0"/>
+<path id="Vector_7" d="M24 90H700" stroke="#E7DDD0"/>
+<path id="Vector_8" d="M24 180H700" stroke="#E7DDD0"/>
+<path id="Vector_9" d="M24 270H700" stroke="#E7DDD0"/>
+</g>
+<path id="Vector_10" d="M200 24V408" stroke-width="1.5" stroke="#A89F96"/>
+<path id="Vector_11" d="M24 340H700" stroke-width="1.5" stroke="#A89F96"/>
+<g id="Group_2">
+<path id="Vector_12" d="M309 232H255V340H309V232Z" fill="#10B981" fill-opacity="0.18" stroke-width="1.5" stroke="#059669"/>
+<path id="Vector_13" d="M363 182H309V340H363V182Z" fill="#10B981" fill-opacity="0.18" stroke-width="1.5" stroke="#059669"/>
+<path id="Vector_14" d="M417 152H363V340H417V152Z" fill="#10B981" fill-opacity="0.18" stroke-width="1.5" stroke="#059669"/>
+<path id="Vector_15" d="M471 184H417V340H471V184Z" fill="#10B981" fill-opacity="0.18" stroke-width="1.5" stroke="#059669"/>
+</g>
+<path id="Vector_16" d="M55 385C170 355 240 215 360 148C475 86 550 320 620 265C660 232 685 170 700 135" stroke-width="3.2" stroke-linecap="round" stroke="#2563EB"/>
+<path id="Vector_17" d="M158 340L160.774 337.879M498 80L495.226 82.1213M165.529 334.242L171.077 330M175.832 326.364L181.38 322.121M186.135 318.485L191.683 314.242M196.438 310.606L201.986 306.364M206.741 302.727L212.289 298.485M217.044 294.848L222.592 290.606M227.347 286.97L232.895 282.727M237.65 279.091L243.198 274.848M247.953 271.212L253.501 266.97M258.256 263.333L263.804 259.091M268.559 255.455L274.107 251.212M278.862 247.576L284.41 243.333M289.166 239.697L294.713 235.455M299.469 231.818L305.016 227.576M309.772 223.939L315.319 219.697M320.075 216.061L325.622 211.818M330.378 208.182L335.925 203.939M340.681 200.303L346.229 196.061M350.984 192.424L356.532 188.182M361.287 184.545L366.835 180.303M371.59 176.667L377.138 172.424M381.893 168.788L387.441 164.545M392.196 160.909L397.744 156.667M402.499 153.03L408.047 148.788M412.802 145.151L418.35 140.909M423.105 137.273L428.653 133.03M433.408 129.394L438.956 125.152M443.711 121.515L449.259 117.273M454.014 113.636L459.562 109.394M464.317 105.758L469.865 101.515M474.62 97.8788L480.168 93.6364M484.923 90.0001L490.471 85.7576" stroke-width="2.6" stroke="#D97736"/>
+<path id="Vector_18" d="M334 212.5C338.142 212.5 341.5 209.142 341.5 205C341.5 200.858 338.142 197.5 334 197.5C329.858 197.5 326.5 200.858 326.5 205C326.5 209.142 329.858 212.5 334 212.5Z" fill="#EA580C" stroke-width="2.5" stroke="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_24">
+<rect width="724" height="432" fill="white"/>
+</clipPath>
+</defs>
+</svg>
