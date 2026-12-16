@@ -13,8 +13,8 @@ import {
   getRootPrefix,
   getSimulatedUiState
 } from '../api.js';
-import { getCurrentSession, getGuestTrialInfo, consumeGuestTrial, GUEST_TRIAL_LIMIT } from '../auth.js';
-import { renderGuestLayout, showToast, showGuestLimitModal } from '../layout.js';
+import { getCurrentSession, syncSessionUser, getGuestTrialInfo, consumeGuestTrial, GUEST_TRIAL_LIMIT } from '../auth.js';
+import { renderGuestLayout, renderAuthenticatedShell, showToast, showGuestLimitModal } from '../layout.js';
 import {
   escapeHtml,
   renderMath,
@@ -809,10 +809,44 @@ async function initGalleryPage() {
   }
 }
 
-/* ---------- KHỞI ĐỘNG MODULE KHÁCH ---------- */
-function bootGuestModule() {
-  renderGuestLayout();
+/* ---------- KHỞI ĐỘNG MODULE KHÁCH / DUAL-SHELL ---------- */
+async function bootGuestModule() {
   const page = document.body.dataset.page;
+  const session = getCurrentSession();
+  const shouldUseAuthShell = (page === 'courses' || page === 'gallery') && session.isAuthenticated;
+
+  if (shouldUseAuthShell) {
+    const synced = await syncSessionUser();
+    if (synced.isAuthenticated) {
+      const mainEl = document.querySelector('main');
+      document.getElementById('clGuestHeader')?.remove();
+      document.getElementById('clGuestFooter')?.remove();
+
+      let shellHost = document.getElementById('clAppShell');
+      if (!shellHost) {
+        shellHost = document.createElement('div');
+        shellHost.id = 'clAppShell';
+        document.body.prepend(shellHost);
+      }
+      shellHost.hidden = false;
+
+      if (mainEl) {
+        const pageContent = document.createElement('div');
+        pageContent.id = 'clPageContent';
+        pageContent.hidden = true;
+        pageContent.innerHTML = mainEl.innerHTML;
+        mainEl.replaceWith(pageContent);
+      }
+
+      const pageTitle = page === 'courses' ? 'Danh mục khóa học' : 'Gallery đồ thị 2D/3D';
+      await renderAuthenticatedShell(pageTitle);
+    } else {
+      renderGuestLayout();
+    }
+  } else {
+    renderGuestLayout();
+  }
+
   if (page === 'home') initHomePage();
   if (page === 'courses') initCoursesPage();
   if (page === 'gallery') initGalleryPage();
