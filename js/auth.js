@@ -218,6 +218,13 @@ export async function syncSessionUser() {
   const session = getCurrentSession();
   if (!session.isAuthenticated || !session.user) return session;
 
+  // Giữ nguyên phiên khi đang giả lập trạng thái UI (?state=empty/loading/error)
+  // để tránh bị đăng xuất nhầm khi ?state=empty trả về mảng users rỗng
+  const simState = (new URLSearchParams(window.location.search).get('state') || '').toLowerCase();
+  if (simState === 'empty' || simState === 'error' || simState === 'loading') {
+    return session;
+  }
+
   try {
     const users = await getCollection('users');
     const fresh = users.find((u) => Number(u.id) === Number(session.user.id) || u.email === session.user.email);
