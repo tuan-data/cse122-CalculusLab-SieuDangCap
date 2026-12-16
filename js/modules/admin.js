@@ -748,6 +748,8 @@ async function initAdminCoursesPage(session) {
 
   async function reloadAll() {
     coursesHost.innerHTML = renderLoadingSkeleton(2);
+    if (chaptersHost) chaptersHost.innerHTML = renderLoadingSkeleton(2);
+    if (moderationHost) moderationHost.innerHTML = renderLoadingSkeleton(2);
     try {
       [courses, chapters, lessons] = await Promise.all([
         getCollection('courses'),
