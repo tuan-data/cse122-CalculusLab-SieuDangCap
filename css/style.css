@@ -2,7 +2,12 @@
    CALCULUSLAB v3.0 — SHARED APP SHELL & COMPONENT STYLES
    ========================================================================== */
 
-/* ---------- 1. NÚT BẤM & FORM INPUT CHUẨN FIGMA v3.0 ---------- */
+/* ---------- 1. NÚT BẤM, FOCUS RING A11Y & FORM INPUT CHUẨN FIGMA v3.0 ---------- */
+:is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--cl-primary);
+  outline-offset: 2px;
+}
+
 .btn {
   font-weight: 500;
   border-radius: var(--cl-radius-sm);
@@ -97,20 +102,68 @@
 }
 
 /* ---------- 2. VAI TRÒ KHÁCH: GUEST TOPNAV & FOOTER 4 CỘT ---------- */
-.cl-guest-navbar {
+body[data-page="home"],
+body[data-page="courses"],
+body[data-page="gallery"],
+body[data-shared-page="login"],
+body[data-shared-page="register"],
+body[data-shared-page="forgot-password"],
+body[data-shared-page="403"],
+body[data-shared-page="404"] {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body[data-page="home"] > main,
+body[data-page="courses"] > main,
+body[data-page="gallery"] > main,
+body[data-shared-page="login"] > main,
+body[data-shared-page="register"] > main,
+body[data-shared-page="forgot-password"] > main,
+body[data-shared-page="403"] > main,
+body[data-shared-page="404"] > main {
+  flex: 1 0 auto;
+}
+
+#clGuestHeader {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  min-height: 68px;
   background-color: var(--cl-card-bg);
   border-bottom: 1px solid var(--cl-border);
-  min-height: 68px;
-  z-index: 1030;
+}
+
+.cl-guest-navbar {
+  background-color: var(--cl-card-bg);
+  min-height: 67px;
+  width: 100%;
+  display: flex;
+  align-items: center;
 }
 
 .cl-guest-nav-link {
   position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   color: var(--cl-text-muted);
   font-weight: 500;
   padding: 0.55rem 0.9rem !important;
   text-decoration: none;
   transition: color 0.15s ease;
+}
+
+.cl-guest-nav-link::before {
+  content: attr(data-nav-label);
+  font-weight: 700;
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
 }
 
 .cl-guest-nav-link:hover {
@@ -127,7 +180,7 @@
   position: absolute;
   left: 0.9rem;
   right: 0.9rem;
-  bottom: -13px;
+  bottom: -12.5px;
   height: 3px;
   border-radius: 3px 3px 0 0;
   background-color: var(--cl-primary);
@@ -287,6 +340,17 @@
   margin: 0 auto;
 }
 
+.cl-breadcrumb-wrap {
+  padding: 0.4rem 0.75rem;
+  background-color: var(--cl-surface-sub);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-sm);
+}
+
+.cl-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+  color: var(--cl-text-subtle);
+}
+
 .cl-footer {
   background-color: var(--cl-surface-sub);
   border-top: 1px solid var(--cl-border);
@@ -309,9 +373,13 @@
   border-radius: var(--cl-radius-md);
   box-shadow: var(--cl-shadow-sm);
   padding: 1.25rem;
-  height: 100%;
+  height: auto;
   display: flex;
   flex-direction: column;
+}
+
+.row > [class*="col-"] > .cl-card {
+  height: 100%;
 }
 
 .cl-card-header {
@@ -401,21 +469,6 @@
   color: var(--cl-accent);
 }
 
-/* Avatar chữ cái */
-.cl-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--cl-primary), #06B6D4);
-  color: #FFFFFF;
-  font-weight: 700;
-  font-size: 0.88rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
 /* Bảng dữ liệu chuẩn */
 .cl-table {
   margin-bottom: 0;
@@ -493,8 +546,8 @@
 }
 
 .cl-step-item.locked {
-  opacity: 0.48;
-  filter: blur(2px);
+  opacity: 0.72;
+  border-style: dashed;
   user-select: none;
 }
 
@@ -956,9 +1009,10 @@ html[data-bs-theme="dark"][data-card-skin="glass"] .cl-topbar {
   }
 }
 
-/* Ẩn hoàn toàn Sidebar, Topbar, Footer chính khi đang trong phiên thi tập trung */
+/* Ẩn hoàn toàn Sidebar, Topbar, Breadcrumb, Footer chính khi đang trong phiên thi tập trung */
 body.cl-exam-focus-mode .cl-sidebar,
 body.cl-exam-focus-mode .cl-topbar,
+body.cl-exam-focus-mode .cl-breadcrumb-wrap,
 body.cl-exam-focus-mode .cl-app-footer,
 body.cl-exam-focus-mode #examPageHeader,
 body.cl-exam-focus-mode #clBackToTopBtn {
@@ -1087,194 +1141,149 @@ body.cl-exam-focus-mode .cl-content {
   text-align: center;
 }
 
-/* ---------- THẺ CÂU TRÍCH DẪN ĐỘNG LỰC (TRANG CHỦ) ---------- */
-.cl-quote-card {
+/* ==========================================================================
+   11. CALCULUS AI COPILOT & 6-STEP AI UX COMPONENTS
+   ========================================================================== */
+.cl-ai-card {
   position: relative;
-  overflow: hidden;
-  overflow: clip; /* chặn mọi cuộn ngang nội bộ (kể cả focus-scroll) do glow trang trí tràn phải */
+  border: 1.5px solid rgba(var(--cl-primary-rgb), 0.35);
   background:
-    linear-gradient(135deg, var(--cl-primary-soft) 0%, var(--cl-card-bg) 55%, var(--cl-accent-soft) 100%);
-  border: 1px solid var(--cl-border);
-  border-radius: var(--cl-radius-lg);
-  box-shadow: var(--cl-shadow-md);
-  padding: 1.75rem 1.75rem 1.5rem;
-  height: 100%;
-  /* Giữ chiều cao thẻ ổn định khi xoay câu; khoảng trống thừa dồn xuống footer
-     (margin-top: auto) thay vì hở giữa thân thẻ như khi đặt min-height từng phần tử */
-  min-height: 27.5rem;
-  display: flex;
-  flex-direction: column;
+    linear-gradient(180deg, rgba(var(--cl-primary-rgb), 0.04) 0%, transparent 110px),
+    var(--cl-card-bg);
 }
 
-.cl-quote-glow {
-  position: absolute;
-  top: -90px;
-  right: -70px;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(var(--cl-primary-rgb), 0.22) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.cl-quote-counter {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--cl-primary-soft-text);
+.cl-ai-output-card {
+  border: 1.5px solid rgba(var(--cl-primary-rgb), 0.42);
+  border-radius: var(--cl-radius-md);
   background-color: var(--cl-card-bg);
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--cl-shadow-sm);
+}
+
+.cl-ai-explain-box {
+  border-radius: var(--cl-radius-sm);
   border: 1px solid var(--cl-border);
-  border-radius: 999px;
-  padding: 0.2rem 0.7rem;
+  background-color: var(--cl-surface-sub);
+  padding: 0.85rem 1rem;
 }
 
-.cl-quote-mark {
-  font-size: 2.6rem;
-  line-height: 1;
-  color: var(--cl-primary);
-  opacity: 0.85;
-  margin-bottom: 0.25rem;
-}
-
-.cl-quote-text {
-  font-size: 1.3rem;
-  font-weight: 500;
-  line-height: 1.5;
+.cl-ai-uncertainty-box {
+  border-radius: var(--cl-radius-md);
+  border: 1.5px solid var(--cl-warning);
+  background-color: var(--cl-warning-soft);
   color: var(--cl-text);
-  border: 0;
-  padding: 0;
-  transition: opacity 0.28s ease, transform 0.28s ease;
+  padding: 1rem 1.15rem;
 }
 
-.cl-quote-note {
-  color: var(--cl-text-muted);
-  font-style: italic;
-  transition: opacity 0.28s ease, transform 0.28s ease;
-}
-
-.cl-quote-card.is-switching .cl-quote-text,
-.cl-quote-card.is-switching .cl-quote-note,
-.cl-quote-card.is-switching figcaption {
-  opacity: 0;
-  transform: translateY(8px);
-}
-
-.cl-quote-card figcaption {
-  transition: opacity 0.28s ease, transform 0.28s ease;
-}
-
-.cl-quote-avatar {
-  width: 46px;
-  height: 46px;
-  flex-shrink: 0;
+.cl-ai-chip {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.03em;
-  color: var(--cl-primary-text);
-  background: linear-gradient(135deg, var(--cl-primary) 0%, var(--cl-accent) 100%);
-  box-shadow: 0 4px 12px rgba(var(--cl-primary-rgb), 0.35);
-}
-
-.cl-quote-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: auto;
-  padding-top: 1.25rem;
-}
-
-.cl-quote-dots {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.cl-quote-dot {
-  width: 9px;
-  height: 9px;
-  padding: 0;
-  border: 0;
+  gap: 5px;
+  padding: 0.3rem 0.7rem;
   border-radius: 999px;
-  background-color: var(--cl-border-strong);
-  transition: width 0.25s ease, background-color 0.25s ease;
-}
-
-.cl-quote-dot:hover {
-  background-color: var(--cl-accent-bright);
-}
-
-.cl-quote-dot.is-active {
-  width: 26px;
-  background-color: var(--cl-primary);
-}
-
-.cl-quote-btn {
-  width: 38px;
-  height: 38px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 1px solid var(--cl-border);
+  border: 1px solid var(--cl-border-strong);
   background-color: var(--cl-card-bg);
-  color: var(--cl-text-muted);
-  font-size: 1rem;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  color: var(--cl-text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
 }
 
-.cl-quote-btn:hover {
-  background-color: var(--cl-primary);
+.cl-ai-chip:hover {
   border-color: var(--cl-primary);
-  color: var(--cl-primary-text);
+  background-color: var(--cl-primary-soft);
+  color: var(--cl-primary-soft-text);
 }
 
-.cl-quote-btn:active {
-  transform: scale(0.92);
+.cl-ai-processing-box {
+  border-radius: var(--cl-radius-md);
+  border: 1px dashed rgba(var(--cl-primary-rgb), 0.45);
+  background-color: var(--cl-surface-sub);
+  padding: 1.25rem;
 }
 
-.cl-quote-btn:focus-visible,
-.cl-quote-dot:focus-visible {
-  outline: 2px solid var(--cl-accent-bright);
-  outline-offset: 2px;
+.cl-ai-day-item {
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-sm);
+  background-color: var(--cl-surface-sub);
+  padding: 0.65rem 0.85rem;
 }
 
-.cl-quote-progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 4px;
-  background-color: rgba(var(--cl-primary-rgb), 0.12);
-}
-
-.cl-quote-progress span {
-  display: block;
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--cl-primary) 0%, var(--cl-accent-bright) 100%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cl-quote-text,
-  .cl-quote-note,
-  .cl-quote-card figcaption,
-  .cl-quote-dot,
-  .cl-quote-btn {
-    transition: none;
-  }
-}
-
-@media (max-width: 575.98px) {
-  .cl-quote-card {
-    padding: 1.25rem 1.15rem 1.25rem;
+/* ==========================================================================
+   12. PRINT STYLESHEET (@media print) — IN BÁO CÁO HỌC VỤ & BẢNG ĐIỂM SẠCH ĐẸP
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 12mm;
   }
 
-  .cl-quote-text {
-    font-size: 1.1rem;
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    font-size: 11.5pt;
+    overflow: visible !important;
+  }
+
+  .cl-sidebar,
+  .cl-topbar,
+  #clGuestHeader,
+  #clGuestFooter,
+  .cl-app-footer,
+  .cl-breadcrumb-wrap,
+  .offcanvas,
+  .modal,
+  .toast-container,
+  #clBackToTopBtn,
+  #clGlobalOverlays,
+  .cl-no-print,
+  [data-cl-no-print],
+  .btn,
+  input[type="search"],
+  .form-select,
+  .cl-ai-card form {
+    display: none !important;
+  }
+
+  .cl-app-shell,
+  .cl-main-wrap,
+  .cl-content {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .cl-card,
+  .cl-kpi-card {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 12px !important;
+    height: auto !important;
+  }
+
+  .table-responsive {
+    overflow: visible !important;
+  }
+
+  .cl-table th,
+  .cl-table td {
+    border-color: #CBD5E1 !important;
+    color: #0F172A !important;
+    background: transparent !important;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: inherit !important;
   }
 }
