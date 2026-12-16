@@ -49,18 +49,20 @@
             <button type="button" id="saveLessonNoteBtn" class="btn btn-soft-primary btn-sm">Lưu ghi chú</button>
           </div>
           <textarea id="studentLessonNote" class="form-control" rows="3" aria-label="Sổ tay ghi chú bài học" placeholder="Ghi lại ý nghĩa hình học hoặc mẹo giải nhanh của bài học này..."></textarea>
+          <div class="cl-caption text-secondary mt-1" id="lessonNoteStatus" aria-live="polite">Ghi chú lưu cục bộ theo tài khoản của bạn.</div>
         </div>
       </div>
 
       <!-- Cột phải: Đồ thị Canvas động + 5 thanh trượt x₀, Δx, a, b, n -->
       <div class="col-12 col-xl-7">
         <div class="cl-card">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-            <form id="lessonFormulaForm" class="d-flex gap-2 flex-grow-1">
-              <div class="input-group input-group-sm">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+            <form id="lessonFormulaForm" class="d-flex gap-2 flex-grow-1" novalidate>
+              <div class="input-group input-group-sm has-validation">
                 <span class="input-group-text fw-bold">f(x) =</span>
-                <input type="text" id="lessonFormulaInput" class="form-control" value="0.25*x^3 - x + 1.5" aria-label="Nhập biểu thức hàm số f(x)" />
+                <input type="text" id="lessonFormulaInput" class="form-control" value="0.25*x^3 - x + 1.5" required aria-label="Nhập biểu thức hàm số f(x)" />
                 <button type="submit" class="btn btn-primary">Cập nhật hàm</button>
+                <div class="invalid-feedback" id="lessonFormulaFeedback">Vui lòng nhập biểu thức hàm số hợp lệ (VD: sin(x)/x).</div>
               </div>
             </form>
             <div class="d-flex gap-1">
@@ -68,6 +70,14 @@
               <button type="button" class="btn btn-outline-neutral btn-sm" id="lessonZoomOutBtn" title="Thu nhỏ" aria-label="Thu nhỏ đồ thị"><i class="bi bi-zoom-out"></i></button>
               <button type="button" class="btn btn-outline-neutral btn-sm" id="lessonResetGraphBtn" title="Đặt lại góc nhìn" aria-label="Đặt lại góc nhìn đồ thị"><i class="bi bi-arrow-counterclockwise"></i></button>
             </div>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-1 mb-2 small" aria-label="Hàm số mẫu nhanh cho bài giảng">
+            <span class="cl-caption text-secondary me-1">Hàm mẫu:</span>
+            <button type="button" class="btn btn-outline-neutral btn-sm py-0 px-2" data-lesson-formula="0.25*x^3 - x + 1.5">0.25x³ − x + 1.5</button>
+            <button type="button" class="btn btn-outline-neutral btn-sm py-0 px-2" data-lesson-formula="sin(x)/x">sin(x)/x</button>
+            <button type="button" class="btn btn-outline-neutral btn-sm py-0 px-2" data-lesson-formula="2*exp(-0.5*x^2)">2e^(-0.5x²)</button>
+            <button type="button" class="btn btn-outline-neutral btn-sm py-0 px-2" data-lesson-formula="x^2 - 2*x + 2">x² − 2x + 2</button>
           </div>
 
           <!-- Bật/Tắt các lớp hình học + Đồ thị đạo hàm f'(x) nét đứt -->
@@ -146,7 +156,7 @@
           </div>
 
           <!-- Bảng đối chiếu giá trị tính toán thật (tabular-nums) -->
-          <div class="row g-2 text-center small tabular-nums">
+          <div class="row g-2 text-center small tabular-nums" aria-live="polite">
             <div class="col-4 col-md-2"><div class="p-2 rounded border bg-body-tertiary"><div class="cl-caption text-secondary">f(x₀)</div><strong id="metricFx0">—</strong></div></div>
             <div class="col-4 col-md-2"><div class="p-2 rounded border bg-body-tertiary"><div class="cl-caption text-secondary">k cát tuyến</div><strong id="metricSecant">—</strong></div></div>
             <div class="col-4 col-md-2"><div class="p-2 rounded border bg-body-tertiary"><div class="cl-caption text-secondary">f'(x₀)</div><strong id="metricTangent">—</strong></div></div>
