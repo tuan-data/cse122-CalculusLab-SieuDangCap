@@ -652,7 +652,10 @@ export class CalculusGraphEngine {
   }
 
   bindEvents() {
+    this.canvas.style.touchAction = 'none';
     window.addEventListener('resize', () => this.resize());
+
+    let pinchStartDist = 0;
 
     this.canvas.addEventListener('pointerdown', (e) => {
       if (this.onInteract && this.onInteract('pan') === false) return;
@@ -665,7 +668,52 @@ export class CalculusGraphEngine {
         yaw: this.state.yaw,
         pitch: this.state.pitch
       };
-      this.canvas.setPointerCapture(e.pointerId);
+      try {
+        this.canvas.setPointerCapture(e.pointerId);
+      } catch {
+        // Bỏ qua nếu trình duyệt cảm ứng không hỗ trợ pointer capture
+      }
+    });
+
+    this.canvas.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length === 2) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          pinchStartDist = Math.hypot(dx, dy);
+          this.isDragging = false;
+        }
+      },
+      { passive: true }
+    );
+
+    this.canvas.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.touches.length === 2 && pinchStartDist > 10) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const nextDist = Math.hypot(dx, dy);
+          const ratio = nextDist / pinchStartDist;
+          if (Math.abs(ratio - 1) > 0.04) {
+            if (!this.onInteract || this.onInteract('zoom') !== false) {
+              this.zoom(ratio > 1 ? 1.07 : 0.93);
+            }
+            pinchStartDist = nextDist;
+          }
+        }
+      },
+      { passive: false }
+    );
+
+    this.canvas.addEventListener('touchend', () => {
+      pinchStartDist = 0;
+    });
+
+    this.canvas.addEventListener('dblclick', () => {
+      this.resetView();
     });
 
     this.canvas.addEventListener('pointermove', (e) => {
@@ -755,6 +803,10 @@ export class CalculusGraphEngine {
     const clampedTop = Math.min(this.height - 36, Math.max(8, py - 34));
     this.tooltipEl.style.left = `${clampedLeft}px`;
     this.tooltipEl.style.top = `${clampedTop}px`;
+  }
+
+  draw() {
+    return this.render();
   }
 
   render() {
