@@ -38,6 +38,17 @@ function debounceInput(fn, delay = 250) {
   };
 }
 
+function observeThemeRedraw(engine) {
+  if (!engine || typeof MutationObserver === 'undefined') return;
+  const observer = new MutationObserver(() => {
+    requestAnimationFrame(() => engine.draw());
+  });
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-bs-theme', 'data-accent', 'data-card-skin']
+  });
+}
+
 /**
  * Chỉ hiển thị khung Skeleton nếu tải dữ liệu mất > 90ms hoặc đang test ?state=loading,
  * giúp chuyển trang từ cache localStorage mượt tức thì không bị chớp giật bố cục.
@@ -143,6 +154,10 @@ async function initHomePage() {
         engine.setExpression(presetSelect.value);
       });
     }
+    document.getElementById('heroResetViewBtn')?.addEventListener('click', () => {
+      engine.resetView();
+    });
+    observeThemeRedraw(engine);
   }
 
   // Render danh sách khóa học nổi bật và đồ thị tiêu biểu từ db.json
@@ -734,6 +749,23 @@ async function initGalleryPage() {
       document.getElementById('galleryActiveTitle').textContent = `Hàm tùy chỉnh: y = ${expr}`;
       showToast(`Đã vẽ đồ thị hàm số y = ${expr}`, 'success');
     });
+
+    document.querySelectorAll('[data-gallery-formula]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const expr = String(chip.dataset.galleryFormula || '').trim();
+        if (!expr) return;
+        if (!checkTrialBeforeAction('formula-chip')) return;
+        if (formulaInput) {
+          formulaInput.value = expr;
+          formulaInput.classList.remove('is-invalid');
+        }
+        stageEngine.setExpression(expr);
+        sync3dToolbarButtons(null);
+        document.getElementById('galleryActiveTitle').textContent = `Hàm mẫu nhanh: y = ${expr}`;
+      });
+    });
+
+    observeThemeRedraw(stageEngine);
   }
 
   function loadGraphToStage(g, countTrial = true) {
