@@ -342,11 +342,21 @@ async function initAdminUsersPage(session) {
     );
 
     if (filtered.length === 0) {
+      const hasActiveFilter = Boolean(q || r !== 'ALL' || st !== 'ALL');
       host.innerHTML = renderEmptyState({
-        title: 'Không có tài khoản nào khớp điều kiện lọc',
+        icon: 'bi-people',
+        title: hasActiveFilter ? 'Không có tài khoản nào khớp điều kiện lọc' : 'Chưa có dữ liệu tài khoản nào',
+        message: hasActiveFilter
+          ? 'Hãy thử thay đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc vai trò và trạng thái.'
+          : 'Danh sách tài khoản hiện đang trống. Hãy cấp tài khoản mới hoặc tải lại dữ liệu chuẩn.',
+        actionText: hasActiveFilter ? 'Đặt lại bộ lọc' : 'Tải lại dữ liệu chuẩn',
         actionId: 'resetAdminUserFilterBtn'
       });
       document.getElementById('resetAdminUserFilterBtn')?.addEventListener('click', () => {
+        if (!hasActiveFilter && window.location.search) {
+          window.location.href = window.location.pathname;
+          return;
+        }
         if (searchInput) searchInput.value = '';
         if (roleFilter) roleFilter.value = 'ALL';
         if (statusFilter) statusFilter.value = 'ALL';
