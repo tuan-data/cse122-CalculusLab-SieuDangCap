@@ -1099,6 +1099,9 @@ body.cl-exam-focus-mode .cl-content {
   box-shadow: var(--cl-shadow-md);
   padding: 1.75rem 1.75rem 1.5rem;
   height: 100%;
+  /* Giữ chiều cao thẻ ổn định khi xoay câu; khoảng trống thừa dồn xuống footer
+     (margin-top: auto) thay vì hở giữa thân thẻ như khi đặt min-height từng phần tử */
+  min-height: 27.5rem;
   display: flex;
   flex-direction: column;
 }
@@ -1139,14 +1142,12 @@ body.cl-exam-focus-mode .cl-content {
   color: var(--cl-text);
   border: 0;
   padding: 0;
-  min-height: 5.2em;
   transition: opacity 0.28s ease, transform 0.28s ease;
 }
 
 .cl-quote-note {
   color: var(--cl-text-muted);
   font-style: italic;
-  min-height: 2.4em;
   transition: opacity 0.28s ease, transform 0.28s ease;
 }
 
@@ -1275,6 +1276,5 @@ body.cl-exam-focus-mode .cl-content {
 
   .cl-quote-text {
     font-size: 1.1rem;
-    min-height: 6.5em;
   }
 }
