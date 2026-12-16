@@ -30,6 +30,14 @@ let guestTrialAllowedByAdmin = true;
 let guestTrialLimitByAdmin = GUEST_TRIAL_LIMIT;
 let lastWheelTrialApprovedAt = 0;
 
+function debounceInput(fn, delay = 250) {
+  let timerId = null;
+  return (...args) => {
+    clearTimeout(timerId);
+    timerId = setTimeout(() => fn(...args), delay);
+  };
+}
+
 /**
  * Chỉ hiển thị khung Skeleton nếu tải dữ liệu mất > 90ms hoặc đang test ?state=loading,
  * giúp chuyển trang từ cache localStorage mượt tức thì không bị chớp giật bố cục.
@@ -533,9 +541,18 @@ async function initCoursesPage() {
     });
   }
 
-  searchInput?.addEventListener('input', renderFilteredCourses);
+  const debouncedCourseSearch = debounceInput(renderFilteredCourses, 250);
+  searchInput?.addEventListener('input', debouncedCourseSearch);
   semesterSelect?.addEventListener('change', renderFilteredCourses);
   statusSelect?.addEventListener('change', renderFilteredCourses);
+
+  document.getElementById('courseClearFiltersBtn')?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    if (semesterSelect) semesterSelect.value = 'ALL';
+    if (statusSelect) statusSelect.value = 'ALL';
+    renderFilteredCourses();
+    searchInput?.focus();
+  });
 
   window.addEventListener('calculuslab:remote-sync', async () => {
     if (document.querySelector('.modal.show')) return;
@@ -798,7 +815,8 @@ async function initGalleryPage() {
     });
   }
 
-  searchInput?.addEventListener('input', renderCards);
+  const debouncedGallerySearch = debounceInput(renderCards, 250);
+  searchInput?.addEventListener('input', debouncedGallerySearch);
   categorySelect?.addEventListener('change', renderCards);
   renderCards();
 
