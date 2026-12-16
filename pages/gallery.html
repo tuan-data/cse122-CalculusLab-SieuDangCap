@@ -36,7 +36,7 @@
         <h1 class="h3 fw-bold mb-1">Gallery Đồ thị Hàm số 2D &amp; Lát cắt 3D</h1>
         <p class="text-secondary small mb-0">Di chuột lên đường cong để xem tooltip tọa độ $(x, f(x))$, cuộn chuột để thu phóng hoặc nhập hàm số mới.</p>
       </div>
-      <span data-guest-trial-badge class="cl-badge cl-badge-primary">Khách dùng thử: còn 3/3 lượt</span>
+      <span data-guest-trial-badge class="cl-badge cl-badge-primary" role="status" aria-live="polite">Khách dùng thử: còn 3/3 lượt</span>
     </div>
 
     <!-- Sân khấu Canvas tương tác chính -->
@@ -62,7 +62,7 @@
         </div>
       </div>
 
-      <form id="galleryCustomFormulaForm" class="row g-2 mb-3" novalidate>
+      <form id="galleryCustomFormulaForm" class="row g-2 mb-2" novalidate>
         <div class="col-12 col-md-9">
           <div class="input-group has-validation">
             <span class="input-group-text fw-bold">y = f(x) =</span>
@@ -75,12 +75,21 @@
         </div>
       </form>
 
+      <div class="d-flex flex-wrap align-items-center gap-1 mb-3 small" aria-label="Hàm số Giải tích mẫu">
+        <span class="cl-caption text-secondary me-1">Mẫu nhanh:</span>
+        <button type="button" class="btn btn-outline-neutral btn-sm py-0 px-2" data-gallery-formula="sin(x)/x">sin(x)/x</button>
+        <button type="button" class="btn btn-outline-neutral btn-sm py-0 px-2" data-gallery-formula="0.25*x^3 - x + 1.5">0.25x³ − x + 1.5</button>
+        <button type="button" class="btn btn-outline-neutral btn-sm py-0 px-2" data-gallery-formula="2*exp(-0.5*x^2)">2e^(-0.5x²)</button>
+        <button type="button" class="btn btn-outline-neutral btn-sm py-0 px-2" data-gallery-formula="cos(2*x) + 0.4*x">cos(2x) + 0.4x</button>
+        <button type="button" class="btn btn-outline-neutral btn-sm py-0 px-2" data-gallery-formula="ln(x^2 + 1)">ln(x² + 1)</button>
+      </div>
+
       <div class="cl-canvas-stage mb-3">
         <canvas id="galleryInteractiveCanvas" class="cl-graph-canvas" aria-label="Sân khấu đồ thị Gallery"></canvas>
         <div id="galleryInteractiveTooltip" class="cl-graph-tooltip" hidden></div>
       </div>
 
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small tabular-nums text-secondary">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small tabular-nums text-secondary" aria-live="polite">
         <span id="galleryMetricLeftWrap">Hệ số góc tiếp tuyến tại $x_0$: <strong class="text-body" id="galleryMetricSlope">—</strong></span>
         <span id="galleryMetricRightWrap">Tổng diện tích Riemann trên $[a, b]$: <strong class="text-body" id="galleryMetricIntegral">—</strong></span>
       </div>
