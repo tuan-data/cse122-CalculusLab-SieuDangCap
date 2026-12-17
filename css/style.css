@@ -58,6 +58,12 @@
   padding: 0.55rem 0.85rem;
 }
 
+.form-select {
+  padding-right: 2.5rem;
+  background-position: right 0.85rem center;
+  text-overflow: ellipsis;
+}
+
 .form-control:focus,
 .form-select:focus {
   background-color: var(--cl-input-bg);
@@ -68,6 +74,88 @@
 
 .form-control::placeholder {
   color: var(--cl-text-subtle);
+}
+
+/* Ô hiển thị & biên soạn công thức KaTeX trực quan */
+.cl-latex-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 46px;
+  padding: 0.5rem 0.85rem;
+  background-color: var(--cl-input-bg);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-sm);
+  color: var(--cl-text);
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cl-latex-display:hover,
+.cl-latex-display:focus-visible {
+  border-color: var(--cl-primary);
+  box-shadow: 0 0 0 3px rgba(var(--cl-primary-rgb), 0.14);
+  outline: none;
+}
+
+.cl-latex-render {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15rem 0;
+}
+
+.cl-latex-render .katex-display {
+  margin: 0.15rem 0;
+  text-align: left;
+}
+
+.cl-latex-render .katex {
+  font-size: 1.05em;
+}
+
+.cl-latex-edit-hint {
+  color: var(--cl-text-subtle);
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  transition: color 0.15s ease;
+}
+
+.cl-latex-display:hover .cl-latex-edit-hint {
+  color: var(--cl-primary);
+}
+
+.cl-latex-toggle-btn {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--cl-link);
+}
+
+.cl-latex-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cl-latex-chip {
+  border: 1px solid var(--cl-border);
+  background-color: var(--cl-surface-sub);
+  color: var(--cl-text);
+  border-radius: 6px;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cl-latex-chip:hover {
+  border-color: var(--cl-primary);
+  background-color: var(--cl-primary-soft);
+  color: var(--cl-primary-soft-text);
 }
 
 /* Công tắc gạt Toggle Switch chuẩn v3.0 */
