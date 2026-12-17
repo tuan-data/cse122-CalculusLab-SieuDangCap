@@ -107,7 +107,7 @@ export function buildEquipPatch(user, reward, unequip = false) {
   }
   if (reward.category === 'canvas') {
     if (reward.id === 'pattern-clean') {
-      return { equippedPattern: 'pattern-clean', equippedSkin: 'skin-default' };
+      return { equippedPattern: 'pattern-clean' };
     }
     if (reward.subtype === 'skin') {
       return { equippedSkin: unequip ? 'skin-default' : reward.id };
@@ -241,7 +241,7 @@ async function initXpShopPage(session) {
             ${renderUserAvatar(currentUser, { size: 74 })}
             <div>
               <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                <h5 class="fw-bold mb-0">${escapeHtml(currentUser.fullName)}</h5>
+                <h2 class="h5 fw-bold mb-0">${escapeHtml(currentUser.fullName)}</h2>
                 ${
                   titleLabel
                     ? `<span class="cl-user-title-pill"><i class="bi bi-award-fill"></i> ${escapeHtml(titleLabel)}</span>`
@@ -287,6 +287,8 @@ async function initXpShopPage(session) {
             (t) => `
             <button
               type="button"
+              role="tab"
+              aria-selected="${activeTab === t.key ? 'true' : 'false'}"
               class="btn ${activeTab === t.key ? 'btn-primary' : 'btn-outline-neutral'} btn-sm"
               data-shop-tab="${t.key}"
             >
@@ -364,7 +366,7 @@ async function initXpShopPage(session) {
 
                         ${renderRewardVisualPreview(currentUser, item)}
 
-                        <h6 class="fw-bold mb-1">${escapeHtml(item.name)}</h6>
+                        <h3 class="h6 fw-bold mb-1">${escapeHtml(item.name)}</h3>
                         <p class="text-secondary small flex-grow-1 mb-3">${escapeHtml(item.description)}</p>
 
                         <div class="d-flex flex-wrap gap-2 pt-2 border-top mt-auto">
@@ -385,7 +387,7 @@ async function initXpShopPage(session) {
       <div class="cl-card">
         <div class="cl-card-header flex-wrap">
           <div>
-            <h6 class="fw-bold mb-0"><i class="bi bi-clock-history text-primary me-1"></i>Lịch sử tích lũy &amp; Đổi thưởng XP</h6>
+            <h2 class="h6 fw-bold mb-0"><i class="bi bi-clock-history text-primary me-1"></i>Lịch sử tích lũy &amp; Đổi thưởng XP</h2>
             <span class="text-secondary cl-caption">Ghi nhận mọi giao dịch cộng XP khi học tập và trừ XP khi mở khóa vật phẩm</span>
           </div>
           <span class="cl-badge cl-badge-accent tabular-nums">${historyList.length} giao dịch</span>
