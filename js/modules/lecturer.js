@@ -37,7 +37,7 @@ import {
   renderEmptyState,
   renderErrorState
 } from '../main.js';
-import { CalculusGraphEngine } from './graph-engine.js';
+import { CalculusGraphEngine, expressionToLatex } from './graph-engine.js';
 
 /* ---------- 1. TỔNG QUAN LỚP HỌC & QUẢN LÝ ĐA LỚP HỌC PHẦN (teacher-dashboard.html) ---------- */
 function getStudentAcademicStatus(st) {
@@ -516,7 +516,110 @@ async function initLessonEditor(session) {
   const form = document.getElementById('lessonEditorForm');
   const canvas = document.getElementById('editorPreviewCanvas');
   const latexPreview = document.getElementById('editorLatexPreview');
+  const formulaInlineRender = document.getElementById('edFormulaInlineRender');
+  const latexInlineRender = document.getElementById('edLatexInlineRender');
   if (!tableHost || !form) return;
+
+  function bindVisualMathField({
+    inputId,
+    fieldId,
+    displayId,
+    editorId,
+    toggleBtnId,
+    toolbarId,
+    editLabel,
+    viewLabel
+  }) {
+    const input = document.getElementById(inputId);
+    const field = document.getElementById(fieldId);
+    const display = document.getElementById(displayId);
+    const editor = document.getElementById(editorId);
+    const toggleBtn = document.getElementById(toggleBtnId);
+    const toolbar = document.getElementById(toolbarId);
+    let isEditing = false;
+
+    function setEditMode(editing) {
+      isEditing = Boolean(editing);
+      display?.classList.toggle('d-none', isEditing);
+      editor?.classList.toggle('d-none', !isEditing);
+      if (toggleBtn) {
+        toggleBtn.innerHTML = isEditing
+          ? `<i class="bi bi-check2-circle"></i> ${viewLabel}`
+          : `<i class="bi bi-pencil-square"></i> ${editLabel}`;
+      }
+      if (isEditing && input) {
+        input.focus();
+        const len = input.value.length;
+        input.setSelectionRange(len, len);
+      } else {
+        updateLivePreview();
+      }
+    }
+
+    display?.addEventListener('click', () => setEditMode(true));
+    display?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setEditMode(true);
+      }
+    });
+    toggleBtn?.addEventListener('click', () => setEditMode(!isEditing));
+    input?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === 'Escape') {
+        e.preventDefault();
+        setEditMode(false);
+      }
+    });
+    input?.addEventListener('invalid', () => setEditMode(true));
+    form.querySelector(`label[for="${inputId}"]`)?.addEventListener('click', (e) => {
+      if (!isEditing) {
+        e.preventDefault();
+        setEditMode(true);
+      }
+    });
+    field?.addEventListener('focusout', (e) => {
+      if (!isEditing) return;
+      const nextTarget = e.relatedTarget;
+      if (nextTarget && (field.contains(nextTarget) || toggleBtn?.contains(nextTarget))) return;
+      setEditMode(false);
+    });
+    toolbar?.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-insert]');
+      if (!chip || !input) return;
+      const snippet = chip.getAttribute('data-insert') || '';
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      input.value = input.value.slice(0, start) + snippet + input.value.slice(end);
+      input.focus();
+      const nextPos = start + snippet.length;
+      input.setSelectionRange(nextPos, nextPos);
+      updateLivePreview();
+    });
+
+    return { setEditMode };
+  }
+
+  const formulaFieldCtrl = bindVisualMathField({
+    inputId: 'edFormula',
+    fieldId: 'edFormulaField',
+    displayId: 'edFormulaDisplay',
+    editorId: 'edFormulaEditor',
+    toggleBtnId: 'edFormulaToggleBtn',
+    toolbarId: 'edFormulaToolbar',
+    editLabel: 'Sửa biểu thức',
+    viewLabel: 'Xem công thức'
+  });
+
+  const latexFieldCtrl = bindVisualMathField({
+    inputId: 'edLatex',
+    fieldId: 'edLatexField',
+    displayId: 'edLatexDisplay',
+    editorId: 'edLatexEditor',
+    toggleBtnId: 'edLatexToggleBtn',
+    toolbarId: 'edLatexToolbar',
+    editLabel: 'Sửa mã LaTeX',
+    viewLabel: 'Xem công thức'
+  });
 
   let lessons = [];
   let courses = [];
@@ -592,7 +695,7 @@ async function initLessonEditor(session) {
                         : ''
                     }
                   </td>
-                  <td><code>${escapeHtml(l.formula)}</code></td>
+                  <td class="text-nowrap"><span data-latex="${escapeHtml(expressionToLatex(l.formula))}">${escapeHtml(l.formula)}</span></td>
                   <td class="num tabular-nums small">${l.durationMin} phút</td>
                   <td>${renderStatusBadge(l.status)}</td>
                   <td>
@@ -613,6 +716,7 @@ async function initLessonEditor(session) {
         </table>
       </div>
     `;
+    renderMath(tableHost);
 
     tableHost.querySelectorAll('[data-edit-lesson]').forEach((btn) => {
       btn.onclick = () => {
@@ -628,7 +732,8 @@ async function initLessonEditor(session) {
         document.getElementById('edLatex').value = l.keyFormulaLatex || '';
         document.getElementById('edTheory').value = l.theoryHtml || '';
         document.getElementById('edSubmitMode').value = l.status === 'completed' ? 'completed' : 'pending';
-        updateLivePreview();
+        formulaFieldCtrl.setEditMode(false);
+        latexFieldCtrl.setEditMode(false);
         form.scrollIntoView({ behavior: 'smooth' });
       };
     });
@@ -674,6 +779,26 @@ async function initLessonEditor(session) {
         // Đợi người dùng gõ xong công thức
       }
     }
+    if (formulaInlineRender) {
+      if (expr) {
+        formulaInlineRender.setAttribute('data-latex', `y = ${expressionToLatex(expr)}`);
+        formulaInlineRender.setAttribute('data-display', 'false');
+        renderMath(formulaInlineRender.parentElement);
+      } else {
+        formulaInlineRender.removeAttribute('data-latex');
+        formulaInlineRender.innerHTML = '<span class="text-secondary small">Nhấn để nhập hàm số đồ thị y = f(x)...</span>';
+      }
+    }
+    if (latexInlineRender) {
+      if (tex) {
+        latexInlineRender.setAttribute('data-latex', tex);
+        latexInlineRender.setAttribute('data-display', 'true');
+        renderMath(latexInlineRender.parentElement);
+      } else {
+        latexInlineRender.removeAttribute('data-latex');
+        latexInlineRender.innerHTML = '<span class="text-secondary small">Nhấn để nhập công thức toán học (LaTeX / KaTeX)...</span>';
+      }
+    }
     if (latexPreview) {
       latexPreview.setAttribute('data-latex', tex || 'f(x) = 0.25x^3 - x + 1.5');
       latexPreview.setAttribute('data-display', 'true');
@@ -686,7 +811,8 @@ async function initLessonEditor(session) {
   document.getElementById('resetLessonEditorBtn')?.addEventListener('click', () => {
     form.reset();
     document.getElementById('edLessonId').value = '';
-    updateLivePreview();
+    formulaFieldCtrl.setEditMode(false);
+    latexFieldCtrl.setEditMode(false);
   });
 
   form.addEventListener('submit', async (e) => {
@@ -751,9 +877,12 @@ async function initLessonEditor(session) {
 
     form.reset();
     document.getElementById('edLessonId').value = '';
+    formulaFieldCtrl.setEditMode(false);
+    latexFieldCtrl.setEditMode(false);
     reloadData();
   });
 
+  renderMath(form);
   await reloadData();
   updateLivePreview();
 }

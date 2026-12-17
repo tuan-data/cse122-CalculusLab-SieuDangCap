@@ -57,13 +57,62 @@
           </div>
 
           <div class="mb-3">
-            <label for="edFormula" class="form-label small fw-medium">Hàm số đồ thị nhúng <code>y = f(x)</code> <span class="text-danger">*</span></label>
-            <input type="text" id="edFormula" class="form-control form-control-sm" value="0.25*x^3 - x + 1.5" placeholder="VD: sin(x)/x, 0.25*x^3 - x + 1.5" required />
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="edFormula" class="form-label small fw-medium mb-0">Hàm số đồ thị nhúng <span class="text-secondary fw-normal" data-latex="y = f(x)">y = f(x)</span> <span class="text-danger">*</span></label>
+              <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none cl-latex-toggle-btn" id="edFormulaToggleBtn">
+                <i class="bi bi-pencil-square"></i> Sửa biểu thức
+              </button>
+            </div>
+            <div class="cl-latex-field" id="edFormulaField">
+              <div class="cl-latex-display" id="edFormulaDisplay" role="button" tabindex="0" title="Nhấn để chỉnh sửa hàm số đồ thị">
+                <div class="cl-latex-render" id="edFormulaInlineRender"></div>
+                <span class="cl-latex-edit-hint" aria-hidden="true"><i class="bi bi-pencil"></i></span>
+              </div>
+              <div class="cl-latex-editor d-none" id="edFormulaEditor">
+                <input type="text" id="edFormula" class="form-control form-control-sm font-monospace" value="0.25*x^3 - x + 1.5" placeholder="VD: sin(x)/x, 0.25*x^3 - x + 1.5" required />
+                <div class="cl-latex-toolbar mt-2" id="edFormulaToolbar" aria-label="Chèn nhanh hàm số">
+                  <button type="button" class="cl-latex-chip" data-insert="x^2" title="Bình phương">x²</button>
+                  <button type="button" class="cl-latex-chip" data-insert="x^3" title="Lập phương">x³</button>
+                  <button type="button" class="cl-latex-chip" data-insert="sin(x)" title="Hàm sin">sin(x)</button>
+                  <button type="button" class="cl-latex-chip" data-insert="cos(x)" title="Hàm cos">cos(x)</button>
+                  <button type="button" class="cl-latex-chip" data-insert="exp(x)" title="Hàm mũ e^x">eˣ</button>
+                  <button type="button" class="cl-latex-chip" data-insert="ln(x)" title="Logarit tự nhiên">ln(x)</button>
+                  <button type="button" class="cl-latex-chip" data-insert="sqrt(x)" title="Căn bậc hai">√x</button>
+                  <button type="button" class="cl-latex-chip" data-insert="abs(x)" title="Giá trị tuyệt đối">|x|</button>
+                  <button type="button" class="cl-latex-chip" data-insert="pi" title="Số Pi">π</button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="mb-3">
-            <label for="edLatex" class="form-label small fw-medium">Công thức trọng tâm (Cú pháp LaTeX / KaTeX)</label>
-            <input type="text" id="edLatex" class="form-control form-control-sm" value="f'(x_0) = \lim_{\Delta x \to 0} \frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}" />
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="edLatex" class="form-label small fw-medium mb-0">Công thức trọng tâm <span class="text-secondary fw-normal">(LaTeX / KaTeX)</span></label>
+              <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none cl-latex-toggle-btn" id="edLatexToggleBtn">
+                <i class="bi bi-pencil-square"></i> Sửa mã LaTeX
+              </button>
+            </div>
+            <div class="cl-latex-field" id="edLatexField">
+              <div class="cl-latex-display" id="edLatexDisplay" role="button" tabindex="0" title="Nhấn để chỉnh sửa công thức">
+                <div class="cl-latex-render" id="edLatexInlineRender"></div>
+                <span class="cl-latex-edit-hint" aria-hidden="true"><i class="bi bi-pencil"></i></span>
+              </div>
+              <div class="cl-latex-editor d-none" id="edLatexEditor">
+                <input type="text" id="edLatex" class="form-control form-control-sm font-monospace" value="f'(x_0) = \lim_{\Delta x \to 0} \frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}" placeholder="VD: f'(x_0) = \lim_{\Delta x \to 0} \frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}" />
+                <div class="cl-latex-toolbar mt-2" id="edLatexToolbar" aria-label="Chèn nhanh ký hiệu toán học">
+                  <button type="button" class="cl-latex-chip" data-insert="\frac{a}{b}" title="Phân số">a/b</button>
+                  <button type="button" class="cl-latex-chip" data-insert="\lim_{x \to 0}" title="Giới hạn">lim</button>
+                  <button type="button" class="cl-latex-chip" data-insert="\int_{a}^{b} f(x)\,dx" title="Tích phân">∫</button>
+                  <button type="button" class="cl-latex-chip" data-insert="\sum_{i=1}^{n}" title="Tổng Sigma">∑</button>
+                  <button type="button" class="cl-latex-chip" data-insert="\sqrt{x}" title="Căn bậc hai">√</button>
+                  <button type="button" class="cl-latex-chip" data-insert="^{2}" title="Số mũ">xⁿ</button>
+                  <button type="button" class="cl-latex-chip" data-insert="_{0}" title="Chỉ số dưới">x₀</button>
+                  <button type="button" class="cl-latex-chip" data-insert="\Delta x" title="Delta x">Δx</button>
+                  <button type="button" class="cl-latex-chip" data-insert="\to" title="Mũi tên">→</button>
+                  <button type="button" class="cl-latex-chip" data-insert="\infty" title="Vô cùng">∞</button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="mb-3">
@@ -97,7 +146,7 @@
             <canvas id="editorPreviewCanvas" class="cl-graph-canvas" style="height: 255px;" aria-label="Xem trước đồ thị bài giảng"></canvas>
           </div>
           <div class="small fw-medium text-secondary mb-1">Bản xem trước công thức KaTeX:</div>
-          <div class="p-3 rounded-3 border bg-body-tertiary text-center">
+          <div class="p-3 rounded-3 border bg-body-tertiary text-center overflow-x-auto">
             <div id="editorLatexPreview"></div>
           </div>
         </div>

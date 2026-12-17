@@ -7,6 +7,225 @@
    ========================================================================== */
 
 /**
+ * Chuyển chuỗi công thức hàm số (VD: "0.25*x^3 - x + 1.5", "sin(x)/x")
+ * sang cú pháp LaTeX chuẩn để hiển thị đẹp bằng KaTeX
+ */
+export function expressionToLatex(rawExpr) {
+  const src = String(rawExpr || '').trim();
+  if (!src) return '';
+
+  // Tokenize
+  const tokens = [];
+  let i = 0;
+  while (i < src.length) {
+    const ch = src[i];
+    if (/\s/.test(ch)) {
+      i += 1;
+      continue;
+    }
+    if (/[0-9.]/.test(ch)) {
+      let num = '';
+      while (i < src.length && /[0-9.]/.test(src[i])) {
+        num += src[i++];
+      }
+      tokens.push({ type: 'num', value: num });
+      continue;
+    }
+    if (/[A-Za-z]/.test(ch)) {
+      let id = '';
+      while (i < src.length && /[A-Za-z]/.test(src[i])) {
+        id += src[i++];
+      }
+      tokens.push({ type: 'id', value: id });
+      continue;
+    }
+    if ('+-*/^()'.includes(ch)) {
+      tokens.push({ type: 'op', value: ch });
+      i += 1;
+      continue;
+    }
+    // Ký tự lạ: trả về chuỗi gốc thay thế * thành \cdot
+    return src.replace(/\*/g, ' \\cdot ');
+  }
+
+  let pos = 0;
+  const peek = () => tokens[pos];
+  const consume = () => tokens[pos++];
+
+  const KNOWN_FUNCS = new Set(['sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'sqrt', 'abs', 'exp', 'ln', 'log']);
+
+  function parseAddSub() {
+    let left = parseMulDiv();
+    while (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+      const op = consume().value;
+      const right = parseMulDiv();
+      left = { type: 'bin', op, left, right };
+    }
+    return left;
+  }
+
+  function canStartImplicitMul(tok) {
+    if (!tok) return false;
+    return tok.type === 'id' || tok.type === 'num' || (tok.type === 'op' && tok.value === '(');
+  }
+
+  function parseMulDiv() {
+    let left = parseUnary();
+    while (peek()) {
+      const tok = peek();
+      if (tok.type === 'op' && (tok.value === '*' || tok.value === '/')) {
+        const op = consume().value;
+        const right = parseUnary();
+        left = { type: 'bin', op, left, right };
+      } else if (canStartImplicitMul(tok)) {
+        const right = parseUnary();
+        left = { type: 'bin', op: '*', left, right };
+      } else {
+        break;
+      }
+    }
+    return left;
+  }
+
+  function parseUnary() {
+    if (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+      const op = consume().value;
+      const arg = parseUnary();
+      return { type: 'unary', op, arg };
+    }
+    return parsePower();
+  }
+
+  function parsePower() {
+    let base = parsePrimary();
+    if (peek() && peek().type === 'op' && peek().value === '^') {
+      consume();
+      const exp = parseUnary();
+      return { type: 'pow', base, exp };
+    }
+    return base;
+  }
+
+  function parsePrimary() {
+    const tok = peek();
+    if (!tok) throw new Error('Unexpected end');
+
+    if (tok.type === 'num') {
+      consume();
+      return { type: 'num', value: tok.value };
+    }
+    if (tok.type === 'id') {
+      consume();
+      const lower = tok.value.toLowerCase();
+      if (KNOWN_FUNCS.has(lower) && peek() && peek().type === 'op' && peek().value === '(') {
+        consume(); // '('
+        const arg = parseAddSub();
+        if (!peek() || peek().value !== ')') throw new Error('Missing )');
+        consume(); // ')'
+        return { type: 'call', name: lower, arg };
+      }
+      return { type: 'id', value: tok.value };
+    }
+    if (tok.type === 'op' && tok.value === '(') {
+      consume();
+      const inner = parseAddSub();
+      if (!peek() || peek().value !== ')') throw new Error('Missing )');
+      consume();
+      return { type: 'paren', inner };
+    }
+    throw new Error('Unexpected token');
+  }
+
+  function unwrap(node) {
+    return node.type === 'paren' ? unwrap(node.inner) : node;
+  }
+
+  function startsWithNumber(node) {
+    if (node.type === 'num') return true;
+    if (node.type === 'pow') return startsWithNumber(node.base);
+    if (node.type === 'bin' && node.op === '*') return startsWithNumber(node.left);
+    return false;
+  }
+
+  function toLatex(node) {
+    if (node.type === 'num') return node.value;
+    if (node.type === 'id') {
+      const lower = node.value.toLowerCase();
+      if (lower === 'pi') return '\\pi';
+      if (lower === 'x') return 'x';
+      return node.value;
+    }
+    if (node.type === 'paren') {
+      return `\\left(${toLatex(node.inner)}\\right)`;
+    }
+    if (node.type === 'unary') {
+      const inner = toLatex(node.arg);
+      return node.op === '-' ? `-${inner}` : inner;
+    }
+    if (node.type === 'call') {
+      const argTex = toLatex(unwrap(node.arg));
+      if (node.name === 'exp') return `e^{${argTex}}`;
+      if (node.name === 'sqrt') return `\\sqrt{${argTex}}`;
+      if (node.name === 'abs') return `\\left|${argTex}\\right|`;
+      const fnMap = {
+        sin: '\\sin',
+        cos: '\\cos',
+        tan: '\\tan',
+        asin: '\\arcsin',
+        acos: '\\arccos',
+        atan: '\\arctan',
+        ln: '\\ln',
+        log: '\\log'
+      };
+      return `${fnMap[node.name] || node.name}\\left(${argTex}\\right)`;
+    }
+    if (node.type === 'pow') {
+      const expTex = toLatex(unwrap(node.exp));
+      const needsParens =
+        node.base.type === 'bin' ||
+        node.base.type === 'unary' ||
+        node.base.type === 'call' ||
+        node.base.type === 'pow';
+      const baseTex = needsParens ? `\\left(${toLatex(node.base)}\\right)` : toLatex(node.base);
+      return `${baseTex}^{${expTex}}`;
+    }
+    if (node.type === 'bin') {
+      if (node.op === '/') {
+        return `\\frac{${toLatex(unwrap(node.left))}}{${toLatex(unwrap(node.right))}}`;
+      }
+      if (node.op === '+' || node.op === '-') {
+        return `${toLatex(node.left)} ${node.op} ${toLatex(node.right)}`;
+      }
+      if (node.op === '*') {
+        const leftNode = node.left;
+        const rightNode = node.right;
+        const leftTex =
+          leftNode.type === 'bin' && (leftNode.op === '+' || leftNode.op === '-')
+            ? `\\left(${toLatex(leftNode)}\\right)`
+            : toLatex(leftNode);
+        const rightTex =
+          rightNode.type === 'bin' && (rightNode.op === '+' || rightNode.op === '-')
+            ? `\\left(${toLatex(rightNode)}\\right)`
+            : toLatex(rightNode);
+        if (startsWithNumber(rightNode) || rightNode.type === 'unary') {
+          return `${leftTex} \\cdot ${rightTex}`;
+        }
+        return `${leftTex} ${rightTex}`;
+      }
+    }
+    return '';
+  }
+
+  try {
+    const ast = parseAddSub();
+    if (pos !== tokens.length) throw new Error('Trailing tokens');
+    return toLatex(ast);
+  } catch {
+    return src.replace(/\*/g, ' \\cdot ');
+  }
+}
+
+/**
  * Chuyển chuỗi công thức Toán học thân thiện (VD: "0.25*x^3 - x + 1.5", "sin(x)/x")
  * thành hàm tính giá trị số f(x) an toàn trong JavaScript
  */
