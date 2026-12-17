@@ -66,6 +66,11 @@
   .cl-exam-workspace {
     padding: 1rem 0.9rem 2rem;
   }
+
+  #lessonSelector {
+    width: 100%;
+    min-width: 0;
+  }
 }
 
 @media (max-width: 575.98px) {
@@ -103,5 +108,117 @@
   .cl-color-swatch-btn {
     width: 44px;
     height: 44px;
+  }
+
+  /* Breadcrumb mobile gọn 1 dòng duy nhất, không chiếm diện tích dọc */
+  .cl-breadcrumb-wrap {
+    background-color: transparent;
+    border: none;
+    padding: 0 0 0.25rem;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .cl-breadcrumb {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 0.78rem;
+    scrollbar-width: none;
+  }
+
+  .cl-breadcrumb::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Badge số thông báo chưa đọc không bị chạm sát mép trên màn hình mobile */
+  #clTopbarUnreadBadge {
+    top: 2px !important;
+    right: 2px !important;
+    left: auto !important;
+    transform: none !important;
+  }
+
+  /* Thanh công cụ lọc + hành động trên mobile luôn thẳng hàng 1 dòng */
+  .cl-notif-toolbar {
+    width: 100%;
+  }
+
+  .cl-notif-toolbar .form-select {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none !important;
+  }
+
+  .cl-notif-toolbar .btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Hàng nút trong thẻ thông báo trên mobile đều đẹp & dễ bấm */
+  .cl-notif-actions {
+    width: 100%;
+    padding-top: 0.65rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--cl-border);
+  }
+
+  .cl-notif-actions .cl-notif-primary-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 400px) {
+  .cl-topbar {
+    padding: 0.4rem 0.55rem;
+    gap: 0.35rem;
+    position: sticky;
+  }
+
+  /* Thu gọn ô Quick Search thành nút kính lúp 44x44px ở màn 320px-400px, tự bung rộng khi chạm vào */
+  .cl-topbar .cl-search-box {
+    width: 44px;
+    max-width: 44px;
+    flex-shrink: 0;
+  }
+
+  .cl-topbar .cl-search-box input {
+    width: 44px;
+    padding-left: 2.2rem;
+    padding-right: 0;
+    color: transparent;
+    cursor: pointer;
+  }
+
+  .cl-topbar .cl-search-box input::placeholder {
+    color: transparent;
+  }
+
+  .cl-topbar .cl-search-box:focus-within {
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    max-width: none;
+    z-index: 1060;
+  }
+
+  .cl-topbar .cl-search-box:focus-within input {
+    width: 100%;
+    padding-left: 2.25rem;
+    padding-right: 0.75rem;
+    color: var(--cl-text);
+    background-color: var(--cl-card-bg);
+    cursor: text;
+  }
+
+  .cl-topbar .cl-search-box:focus-within input::placeholder {
+    color: var(--cl-text-subtle);
+  }
+
+  #lessonSelector {
+    width: 100%;
+    min-width: 0;
   }
 }

@@ -1,4 +1,6 @@
-# Danh mục Kiểm kê 26 Màn hình Hệ thống CalculusLab (`screen-list.md`)
+# Danh mục Kiểm kê 27 Màn hình Hệ thống CalculusLab (`screen-list.md`)
+
+> Đồng bộ 100% với [screen-inventory.md](screen-inventory.md) (18 màn hình chức năng theo 4 vai trò + 9 màn hình dùng chung).
 
 | STT | Mã màn | Tệp HTML | Vai trò | Chức năng & Thao tác CRUD mềm | Trạng thái UI bao phủ | Phụ trách |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
