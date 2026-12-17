@@ -31,3 +31,11 @@
 - **Phần sinh viên tự thực hiện & chỉnh sửa:** Đối chiếu 12 biểu tượng SVG và màu sắc thanh tiến độ (`#C2591F`, `#059669`, `#B45309`) với Figma, kiểm thử lọc theo `HKI` / `HKII`, thử nhập sai/bỏ trống form Đăng ký khóa học để kiểm chứng báo lỗi đỏ `#E11D48` và lưu dữ liệu mới vào `localStorage`.
 - **Cách kiểm chứng:** Chạy trực tiếp trên VS Code Live Server, kiểm tra DevTools Console không có lỗi, thử nghiệm `?state=loading`, `?state=empty`, `?state=error` và kiểm tra ngăn kéo Sidebar ở màn hình Mobile `390px`.
 - **Điều học được:** Cách tái sử dụng hệ thống khung Sidebar/TopBar đồng nhất cho các trang tiếp theo, kỹ thuật lọc mảng kết hợp nhiều điều kiện (từ khóa + học kỳ) và cách kiểm tra dữ liệu biểu mẫu phía client trước khi lưu vào Mock API.
+
+### 4. Hiện thực cụm màn hình Học bài, Đồ thị, Luyện tập, Flashcards, Thi & Tiến độ (SV1)
+- **Công cụ:** Gemini / Antigravity AI Assistant + Figma MCP
+- **Prompt chính:** Xây dựng 6 màn hình còn lại của SV1 (`gallery.html`, `lesson-view.html`, `practice.html`, `flashcards.html`, `exam-taking.html`, `my-progress.html`) kèm `403.html`, `404.html` sử dụng chung `shell.js`, `api.js` và bộ vẽ đồ thị Canvas đa hàm số `graph-canvas.js`.
+- **Phần AI sinh:** Khung HTML ngữ nghĩa, CSS tương tác (lật thẻ 3D, highlight từng bước, bảng câu hỏi thi) và các module JS kết nối `db.json` / `localStorage`.
+- **Phần sinh viên tự thực hiện & chỉnh sửa:** Kiểm thử kéo 4 thanh trượt `a, b, Δx, x₀` trên `lesson-view.html`, kiểm thử nút `Prev/Next` trên `practice.html`, nộp bài thi tính điểm tự động trên `exam-taking.html` và kiểm tra cập nhật trên `my-progress.html`.
+- **Cách kiểm chứng:** Chạy `node --check` toàn bộ file JS và mở từng trang trên VS Code Live Server ở cả Desktop và Mobile `390px`.
+- **Điều học được:** Cách tổ chức module JS tách biệt theo từng màn hình và tái sử dụng hàm dùng chung để không lặp code.

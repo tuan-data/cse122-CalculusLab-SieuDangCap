@@ -3,10 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CalculusLab — Giảng viên · Soạn bài giảng &amp; Đồ thị</title>
+  <meta
+    name="description"
+    content="CalculusLab — Trình soạn bài giảng Giải tích có nhúng đồ thị tương tác và xem trước công thức LaTeX dành cho Giảng viên."
+  />
+  <title>CalculusLab — Soạn bài giảng &amp; Nhúng đồ thị</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
@@ -14,178 +21,295 @@
 <body class="app-shell-body">
   <div class="app-shell">
     <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
     <aside class="cozy-sidebar" id="appSidebar" aria-label="Menu điều hướng hệ thống">
-      <a href="../index.html" class="sidebar-brand">
-        <span class="sidebar-logo-box"><img src="../assets/images/logo.png" alt="CalculusLab" width="34" height="34" class="sidebar-logo-img" /></span>
+      <a href="../index.html" class="sidebar-brand" aria-label="Về trang chủ CalculusLab">
+        <span class="sidebar-logo-box">
+          <img src="../assets/images/logo.png" alt="CalculusLab Logo" width="34" height="34" class="sidebar-logo-img" />
+        </span>
         <span class="sidebar-brand-text">Calculus<span class="sidebar-brand-accent">Lab</span></span>
       </a>
-      <nav class="sidebar-nav">
-        <a href="../index.html" class="sidebar-link"><img src="../assets/icons/nav-overview.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Tổng quan</span></a>
-        <a href="lesson-view.html" class="sidebar-link"><img src="../assets/icons/nav-lesson.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Học bài &amp; Đồ thị</span></a>
-        <a href="practice.html" class="sidebar-link"><img src="../assets/icons/nav-practice.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Luyện tập</span></a>
-        <a href="exam-taking.html" class="sidebar-link"><img src="../assets/icons/nav-exam.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Phòng thi ảo</span></a>
-        <a href="flashcards.html" class="sidebar-link"><img src="../assets/icons/nav-flashcards.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Flashcards</span></a>
-        <a href="courses.html" class="sidebar-link"><img src="../assets/icons/nav-courses.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Khóa học</span></a>
-        <a href="gallery.html" class="sidebar-link"><img src="../assets/icons/nav-gallery.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Gallery đồ thị</span></a>
-        <a href="my-progress.html" class="sidebar-link"><img src="../assets/icons/nav-progress.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Bảng điểm</span></a>
-        <a href="lesson-editor.html" class="sidebar-link active" aria-current="page"><img src="../assets/icons/nav-lecturer.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Giảng viên</span></a>
-        <a href="admin-dashboard.html" class="sidebar-link"><img src="../assets/icons/nav-admin.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Quản trị</span></a>
+
+      <nav class="sidebar-nav" aria-label="Danh mục màn hình">
+        <a href="../index.html" class="sidebar-link">
+          <img src="../assets/icons/nav-overview.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Tổng quan</span>
+        </a>
+        <a href="lesson-view.html" class="sidebar-link">
+          <img src="../assets/icons/nav-lesson.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Học bài &amp; Đồ thị</span>
+        </a>
+        <a href="practice.html" class="sidebar-link">
+          <img src="../assets/icons/nav-practice.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Luyện tập</span>
+        </a>
+        <a href="exam-taking.html" class="sidebar-link">
+          <img src="../assets/icons/nav-exam.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Phòng thi ảo</span>
+        </a>
+        <a href="flashcards.html" class="sidebar-link">
+          <img src="../assets/icons/nav-flashcards.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Flashcards</span>
+        </a>
+        <a href="courses.html" class="sidebar-link">
+          <img src="../assets/icons/nav-courses.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Khóa học</span>
+        </a>
+        <a href="gallery.html" class="sidebar-link">
+          <img src="../assets/icons/nav-gallery.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Gallery đồ thị</span>
+        </a>
+        <a href="my-progress.html" class="sidebar-link">
+          <img src="../assets/icons/nav-progress.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Bảng điểm</span>
+        </a>
+        <a href="lesson-editor.html" class="sidebar-link active" aria-current="page">
+          <img src="../assets/icons/nav-lecturer.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Giảng viên</span>
+        </a>
+        <a href="admin-dashboard.html" class="sidebar-link">
+          <img src="../assets/icons/nav-admin.svg" alt="" width="16" height="16" class="sidebar-icon" />
+          <span>Quản trị</span>
+        </a>
       </nav>
+
       <div class="sidebar-spacer"></div>
-      <div class="sidebar-streak"><span class="streak-label">Vai trò</span><strong class="streak-value">Giảng viên</strong></div>
+
+      <div class="sidebar-streak" aria-label="Vai trò hiện tại">
+        <span class="streak-label">Vai trò</span>
+        <strong class="streak-value">Giảng viên</strong>
+      </div>
     </aside>
 
     <div class="app-workspace">
       <header class="cozy-topbar">
         <div class="topbar-left">
-          <button type="button" class="mobile-menu-toggle app-sidebar-toggle" id="sidebarToggleBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="appSidebar">
-            <span class="hamburger-bar"></span><span class="hamburger-bar"></span><span class="hamburger-bar"></span>
+          <button
+            type="button"
+            class="mobile-menu-toggle app-sidebar-toggle"
+            id="sidebarToggleBtn"
+            aria-label="Mở danh mục điều hướng"
+            aria-expanded="false"
+            aria-controls="appSidebar"
+          >
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
           </button>
           <div>
-            <strong style="font-size:15px;">Cổng Giảng viên · Soạn bài giảng Giải tích</strong>
+            <strong style="font-size: 15px;">Không gian Giảng viên · Soạn bài giảng</strong>
           </div>
         </div>
         <div class="topbar-right">
-          <button type="button" class="btn-sm" id="resetMockDbBtn" title="Nạp lại dữ liệu gốc từ db.json">↻ Khôi phục dữ liệu mẫu</button>
-          <button type="button" class="theme-switch" id="themeToggleBtn" aria-label="Đổi giao diện Sáng/Tối" aria-pressed="false">
+          <button
+            type="button"
+            class="theme-switch"
+            id="themeToggleBtn"
+            aria-label="Đổi giao diện Sáng/Tối"
+            aria-pressed="false"
+          >
             <span class="theme-knob"><img src="../assets/icons/icon-sun.svg" alt="" width="14" height="14" /></span>
             <span class="theme-moon"><img src="../assets/icons/icon-moon.svg" alt="" width="13" height="13" /></span>
           </button>
+          <span class="topbar-avatar" title="Giảng viên: Doãn Tuấn Anh">TA</span>
         </div>
       </header>
 
       <main class="workspace-main">
+        <!-- Điều hướng nhanh 5 màn hình Giảng viên -->
         <nav class="lecturer-subnav" aria-label="Điều hướng chức năng Giảng viên">
-          <div class="lecturer-tabs">
-            <a href="lesson-editor.html" class="lecturer-tab active" aria-current="page">Soạn bài giảng</a>
-            <a href="question-bank.html" class="lecturer-tab">Ngân hàng câu hỏi</a>
-            <a href="assignment-manager.html" class="lecturer-tab">Bài tập &amp; Đề thi</a>
-            <a href="grading.html" class="lecturer-tab">Chấm bài</a>
-            <a href="class-stats.html" class="lecturer-tab">Thống kê lớp</a>
-          </div>
-          <button type="button" class="btn btn-course-primary" id="newLessonBtn" style="height:36px;flex:none;">+ Tạo bài giảng mới</button>
+          <a href="lesson-editor.html" class="lecturer-subnav-link active" aria-current="page">Soạn bài giảng</a>
+          <a href="question-bank.html" class="lecturer-subnav-link">Ngân hàng câu hỏi</a>
+          <a href="assignment-manager.html" class="lecturer-subnav-link">Quản lý bài tập &amp; đề</a>
+          <a href="grading.html" class="lecturer-subnav-link">Chấm bài</a>
+          <a href="class-stats.html" class="lecturer-subnav-link">Thống kê lớp</a>
         </nav>
 
-        <div class="api-status-banner" id="lecturerApiStatus" hidden></div>
+        <section class="lecturer-header-row" aria-label="Tiêu đề trang">
+          <div>
+            <h1 class="workspace-title">Soạn bài giảng Giải tích &amp; Nhúng đồ thị</h1>
+            <p class="workspace-subtitle">
+              Quản lý nội dung bài giảng, biên tập công thức LaTeX và kiểm tra đồ thị tương tác trước khi xuất bản.
+            </p>
+          </div>
+          <button type="button" class="btn-create-primary" id="newLessonBtn">+ Tạo bài giảng mới</button>
+        </section>
 
-        <section class="lesson-layout" aria-label="Soạn thảo bài giảng và mô phỏng đồ thị">
-          <!-- Cột trái: Danh sách bài giảng & Form CRUD -->
-          <div style="display:flex;flex-direction:column;gap:18px;">
-            <div class="panel-card">
-              <div class="lecturer-toolbar" style="margin-bottom:12px;">
-                <h2 style="margin:0;font-size:16px;">Danh sách bài giảng (<span id="lessonTotalCount">0</span>)</h2>
-                <div class="lecturer-filters">
-                  <select id="filterCourseSelect" class="form-input" style="height:36px;width:auto;" aria-label="Lọc theo khóa học">
-                    <option value="all">Tất cả khóa học</option>
-                  </select>
-                  <input type="search" id="lessonSearchInput" class="form-input" style="height:36px;width:190px;" placeholder="Tìm bài giảng..." aria-label="Tìm bài giảng" />
-                </div>
+        <!-- Thanh lọc theo Khóa học / Chương & tìm kiếm -->
+        <section class="lecturer-toolbar" aria-label="Bộ lọc bài giảng">
+          <div class="lecturer-filter-group">
+            <label for="filterLessonCourse" class="sr-only">Lọc theo khóa học</label>
+            <select id="filterLessonCourse" class="form-select">
+              <option value="all">Tất cả khóa học</option>
+            </select>
+
+            <label for="filterLessonChapter" class="sr-only">Lọc theo chương</label>
+            <select id="filterLessonChapter" class="form-select">
+              <option value="all">Tất cả chương</option>
+            </select>
+
+            <label for="searchLessonInput" class="sr-only">Tìm kiếm tiêu đề bài giảng</label>
+            <input
+              type="search"
+              id="searchLessonInput"
+              class="form-input search-input-inline"
+              placeholder="Tìm tiêu đề bài giảng..."
+              autocomplete="off"
+            />
+          </div>
+          <span class="course-pill pill-terracotta" id="lessonCountBadge">0 bài giảng</span>
+        </section>
+
+        <!-- Trạng thái Loading / Empty / Error -->
+        <div id="lessonStateContainer" class="state-feedback-card" hidden></div>
+
+        <!-- Split Layout: Cột trái (Danh sách + Form) | Cột phải (Xem trước đồ thị) -->
+        <section class="lesson-layout" id="lessonEditorWorkspace" aria-label="Không gian soạn thảo bài giảng">
+          <!-- Cột trái -->
+          <div class="lesson-editor-stack">
+            <article class="panel-card" aria-label="Danh sách bài giảng hiện có">
+              <div class="preview-card-header">
+                <strong style="font-size: 15px;">Danh sách bài giảng</strong>
+                <span class="course-meta">Chọn để chỉnh sửa</span>
               </div>
               <div class="lesson-list-stack" id="lessonListContainer"></div>
-            </div>
+            </article>
 
-            <div class="panel-card">
-              <div class="lecturer-toolbar" style="margin-bottom:12px;">
-                <h1 class="workspace-title" id="lessonFormHeading" style="font-size:18px;margin:0;">Soạn bài giảng mới</h1>
-                <span class="course-pill pill-terracotta" id="lessonEditBadge">Chế độ Thêm mới</span>
+            <article class="panel-card" aria-label="Biểu mẫu tạo và sửa bài giảng">
+              <div class="preview-card-header">
+                <strong id="lessonFormTitle" style="font-size: 15px;">Tạo bài giảng mới</strong>
+                <span class="course-pill pill-emerald" id="lessonFormModeBadge">Tạo mới</span>
               </div>
 
-              <form id="lessonEditorForm" novalidate>
-                <input type="hidden" id="lessonIdInput" />
+              <form id="lessonEditorForm" class="enroll-form" novalidate>
+                <input type="hidden" id="lessonEditId" value="" />
+
                 <div class="form-field">
-                  <label for="lessonTitleInput" class="form-label">Tiêu đề bài giảng *</label>
-                  <input type="text" id="lessonTitleInput" class="form-input" placeholder="VD: Đạo hàm và hệ số góc tiếp tuyến" required />
-                  <p class="form-error" id="lessonTitleError" hidden>Vui lòng nhập tiêu đề bài giảng (tối thiểu 3 ký tự).</p>
+                  <label for="lessonTitleInput" class="form-label">Tiêu đề bài giảng <span class="req-star">*</span></label>
+                  <input
+                    type="text"
+                    id="lessonTitleInput"
+                    class="form-input"
+                    placeholder="Ví dụ: Đạo hàm và hệ số góc đường tiếp tuyến"
+                    required
+                  />
+                  <p class="form-error" id="lessonTitleErr" hidden></p>
                 </div>
 
-                <div class="form-row-2">
+                <div class="form-grid-2">
                   <div class="form-field">
-                    <label for="lessonCourseSelect" class="form-label">Khóa học *</label>
-                    <select id="lessonCourseSelect" class="form-input" required></select>
+                    <label for="lessonCourseSelect" class="form-label">Khóa học <span class="req-star">*</span></label>
+                    <select id="lessonCourseSelect" class="form-select" required>
+                      <option value="">-- Chọn khóa học --</option>
+                    </select>
+                    <p class="form-error" id="lessonCourseErr" hidden></p>
                   </div>
+
                   <div class="form-field">
-                    <label for="lessonChapterSelect" class="form-label">Chương học *</label>
-                    <select id="lessonChapterSelect" class="form-input" required></select>
+                    <label for="lessonChapterSelect" class="form-label">Chương học</label>
+                    <select id="lessonChapterSelect" class="form-select">
+                      <option value="">-- Chọn chương --</option>
+                    </select>
                   </div>
                 </div>
 
-                <div class="form-row-2">
+                <div class="form-grid-2">
                   <div class="form-field">
-                    <label for="lessonDurationInput" class="form-label">Thời lượng (phút)</label>
-                    <input type="number" id="lessonDurationInput" class="form-input" min="5" max="180" value="25" />
+                    <label for="lessonDurationInput" class="form-label">Thời lượng (phút) <span class="req-star">*</span></label>
+                    <input type="number" id="lessonDurationInput" class="form-input" min="5" max="180" value="25" required />
+                    <p class="form-error" id="lessonDurationErr" hidden></p>
                   </div>
+
                   <div class="form-field">
                     <label for="lessonStatusSelect" class="form-label">Trạng thái xuất bản</label>
-                    <select id="lessonStatusSelect" class="form-input">
-                      <option value="published">Đã xuất bản (published)</option>
-                      <option value="draft">Bản nháp (draft)</option>
+                    <select id="lessonStatusSelect" class="form-select">
+                      <option value="published">Đã xuất bản (Published)</option>
+                      <option value="draft">Bản nháp (Draft)</option>
                     </select>
                   </div>
                 </div>
 
                 <div class="form-field">
-                  <label for="lessonFormulaInput" class="form-label">Biểu thức hàm số nhúng đồ thị f(x) *</label>
-                  <input type="text" id="lessonFormulaInput" class="form-input" value="0.25*x^3 - x + 1.5" placeholder="VD: 0.25*x^3 - x + 1.5 hoặc sin(x)/x" />
-                  <p class="form-error" id="formulaSyntaxError" hidden></p>
+                  <label for="lessonFormulaInput" class="form-label">Biểu thức hàm số f(x) <span class="req-star">*</span></label>
+                  <input
+                    type="text"
+                    id="lessonFormulaInput"
+                    class="form-input"
+                    placeholder="Ví dụ: 0.25*x^3 - x + 1.5"
+                    value="0.25*x^3 - x + 1.5"
+                    required
+                  />
+                  <p class="form-error" id="lessonFormulaErr" hidden></p>
                 </div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="lessonHasGraphCheck" checked />
+                  <span>Nhúng khung đồ thị tương tác vào bài giảng</span>
+                </label>
 
                 <div class="form-field">
-                  <label for="lessonLatexInput" class="form-label">Ghi chú công thức (hỗ trợ LaTeX $...$)</label>
-                  <textarea id="lessonLatexInput" class="form-textarea" placeholder="VD: Hệ số góc tiếp tuyến tại $x_0$ là $f'(x_0) = \lim_{\Delta x \to 0} \frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$"></textarea>
-                  <div class="katex-preview-box" id="lessonLatexPreview" aria-live="polite">Xem trước công thức sẽ hiển thị tại đây...</div>
+                  <label for="lessonLatexInput" class="form-label">Nội dung &amp; Công thức LaTeX</label>
+                  <textarea
+                    id="lessonLatexInput"
+                    class="form-textarea"
+                    placeholder="Nhập ghi chú và công thức LaTeX, ví dụ: Hệ số góc tại $x_0$: $k = f'(x_0)$"
+                  ></textarea>
                 </div>
 
-                <div class="form-field" style="display:flex;align-items:center;gap:8px;margin-top:8px;">
-                  <input type="checkbox" id="lessonHasGraphInput" checked />
-                  <label for="lessonHasGraphInput" style="font-size:13.5px;font-weight:600;cursor:pointer;">Nhúng đồ thị Canvas tương tác vào bài giảng</label>
+                <div class="latex-preview-box" aria-live="polite">
+                  <span class="latex-preview-label">Xem trước LaTeX (KaTeX)</span>
+                  <div id="lessonLatexPreview">Nhập công thức với $...$ hoặc $$...$$ để xem trước.</div>
                 </div>
 
-                <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
-                  <button type="submit" class="btn btn-course-primary" id="saveLessonBtn" style="flex:1;">Lưu bài giảng</button>
-                  <button type="button" class="btn btn-course-syllabus" id="cancelLessonEditBtn">Làm mới form</button>
+                <div class="modal-footer" style="margin-top: 4px;">
+                  <button type="button" class="btn-secondary-outline" id="resetLessonFormBtn">Làm mới biểu mẫu</button>
+                  <button type="submit" class="btn-create-primary" id="saveLessonBtn">Lưu bài giảng</button>
                 </div>
               </form>
-            </div>
+            </article>
           </div>
 
-          <!-- Cột phải: Xem trước đồ thị tương tác -->
-          <div class="panel-card">
+          <!-- Cột phải: Khung xem trước đồ thị tương tác -->
+          <aside class="panel-card" aria-label="Xem trước đồ thị tương tác">
             <div class="preview-card-header">
-              <p class="preview-formula" id="editorFormulaLabel">f(x) = 0.25x³ − x + 1.5</p>
-              <select id="editorPresetSelect" class="form-input" style="height:34px;width:auto;" aria-label="Chọn hàm mẫu">
-                <option value="custom">Hàm từ form bài giảng</option>
-                <option value="cubic">Mẫu: 0.25x³ − x + 1.5</option>
-                <option value="parabola">Mẫu: −0.3x² + x + 1</option>
-                <option value="sinc">Mẫu: sin(x) / x</option>
-                <option value="taylor">Mẫu: Đa thức Taylor P₃(x)</option>
-                <option value="log">Mẫu: ln(x + 1)</option>
-                <option value="quartic">Mẫu: 0.15x⁴ − 0.8x² + 1.5</option>
+              <p class="preview-formula" id="editorGraphFormulaLabel">f(x) = 0.25x³ − x + 1.5</p>
+              <label for="previewFuncSelect" class="sr-only">Chọn hàm mẫu xem trước</label>
+              <select id="previewFuncSelect" class="form-select" style="height: 34px;">
+                <option value="cubic">f(x) = 0.25x³ − x + 1.5</option>
+                <option value="sinc">f(x) = sin(x) / x</option>
+                <option value="parabola">f(x) = −0.3x² + x + 1</option>
+                <option value="taylor">P₃(x) = 1 + x + x²/2 + x³/6</option>
+                <option value="log">f(x) = ln(x + 1)</option>
+                <option value="quartic">f(x) = 0.15x⁴ − 0.8x² + 1.5</option>
               </select>
             </div>
+
             <div class="gallery-plot-box">
-              <canvas id="editorGraphCanvas" width="612" height="310"></canvas>
+              <canvas id="editorGraphCanvas" width="612" height="320"></canvas>
             </div>
+
             <div class="metric-row">
               <div class="metric-box">
-                <span>Hệ số góc f′(x₀)</span>
-                <strong id="editorSlopeMetric">0.000</strong>
+                <span>Hệ số góc tiếp tuyến f′(x₀)</span>
+                <strong id="editorMetricSlope">0.000</strong>
               </div>
               <div class="metric-box">
-                <span>Tổng Riemann Sₙ</span>
-                <strong id="editorRiemannMetric" style="color:#059669;">0.000</strong>
+                <span>Tổng Riemann Sₙ trên [a, b]</span>
+                <strong id="editorMetricRiemann" style="color: #059669;">0.000</strong>
               </div>
             </div>
+
             <div class="slider-control-list">
               <div class="slider-item">
                 <div class="slider-item-head"><label for="editorSliderX0">Điểm tiếp tuyến x₀</label><span id="editorValX0">1.05</span></div>
-                <input type="range" id="editorSliderX0" min="-1.2" max="2.8" step="0.05" value="1.05" />
+                <input type="range" id="editorSliderX0" min="-1.5" max="2.8" step="0.05" value="1.05" />
               </div>
               <div class="slider-item">
-                <div class="slider-item-head"><label for="editorSliderA">Cận dưới a</label><span id="editorValA">0.45</span></div>
-                <input type="range" id="editorSliderA" min="-1.0" max="1.5" step="0.05" value="0.45" />
+                <div class="slider-item-head"><label for="editorSliderA">Cận dưới tích phân a</label><span id="editorValA">0.45</span></div>
+                <input type="range" id="editorSliderA" min="-1.5" max="1.5" step="0.05" value="0.45" />
               </div>
               <div class="slider-item">
-                <div class="slider-item-head"><label for="editorSliderB">Cận trên b</label><span id="editorValB">2.15</span></div>
+                <div class="slider-item-head"><label for="editorSliderB">Cận trên tích phân b</label><span id="editorValB">2.15</span></div>
                 <input type="range" id="editorSliderB" min="0.5" max="3.0" step="0.05" value="2.15" />
               </div>
               <div class="slider-item">
@@ -193,13 +317,13 @@
                 <input type="range" id="editorSliderDx" min="0.05" max="0.8" step="0.05" value="0.40" />
               </div>
             </div>
-          </div>
+          </aside>
         </section>
 
         <footer class="workspace-footer">
           <div class="footer-brand">
             <img src="../assets/images/logo.png" alt="" width="24" height="24" class="footer-logo" />
-            <span class="footer-title">CalculusLab · Phân hệ Giảng viên (CSE122 BTL-01)</span>
+            <span class="footer-title">CalculusLab · Giải tích 1–2 (CSE122 BTL-01)</span>
           </div>
           <p class="footer-credits">Nhóm thực hiện: Nguyễn Mạnh Cường, Doãn Tuấn Anh, Từ Thị Trà My · © 2026</p>
         </footer>
@@ -207,29 +331,32 @@
     </div>
   </div>
 
-  <!-- Modal xác nhận xóa -->
-  <div class="modal-backdrop" id="deleteLessonModal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="deleteLessonTitle" style="max-width:440px;">
+  <!-- Modal xác nhận xóa bài giảng -->
+  <div class="modal-backdrop" id="deleteLessonModal" role="dialog" aria-modal="true" aria-labelledby="deleteLessonModalTitle" hidden>
+    <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h2 class="modal-title" id="deleteLessonTitle">Xác nhận xóa bài giảng</h2>
-          <p class="modal-subtitle" id="deleteLessonDesc">Thao tác này sẽ xóa bài giảng khỏi Mock DB.</p>
+          <span class="course-pill pill-rose">Xác nhận xóa</span>
+          <h2 class="modal-title" id="deleteLessonModalTitle">Xóa bài giảng này?</h2>
         </div>
-        <button type="button" class="modal-close-btn" id="closeDeleteLessonModal" aria-label="Đóng">✕</button>
+        <button type="button" class="modal-close-btn" id="closeDeleteLessonModalBtn" aria-label="Đóng hộp thoại">✕</button>
       </div>
+      <p class="modal-subtitle" id="deleteLessonModalText">
+        Bài giảng sẽ bị xóa khỏi danh sách học liệu. Thao tác này không thể hoàn tác.
+      </p>
       <div class="modal-footer">
-        <button type="button" class="btn btn-course-syllabus" id="cancelDeleteLessonBtn">Hủy</button>
-        <button type="button" class="btn btn-course-primary" id="confirmDeleteLessonBtn" style="background-color:var(--color-rose-alert);border-color:var(--color-rose-alert);">Xóa bài giảng</button>
+        <button type="button" class="btn-secondary-outline" id="cancelDeleteLessonBtn">Hủy</button>
+        <button type="button" class="btn-create-primary" id="confirmDeleteLessonBtn" style="background-color: var(--color-rose-alert); border-color: var(--color-rose-alert);">Xác nhận xóa</button>
       </div>
     </div>
   </div>
 
   <div class="toast-notification" id="appToast" role="status" aria-live="polite" hidden></div>
+
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer crossorigin="anonymous"></script>
   <script src="../js/api.js" defer></script>
   <script src="../js/modules/shell.js" defer></script>
-  <script src="../js/modules/lecturer-common.js" defer></script>
   <script src="../js/modules/graph-canvas.js" defer></script>
   <script src="../js/modules/lesson-editor.js" defer></script>
 </body>

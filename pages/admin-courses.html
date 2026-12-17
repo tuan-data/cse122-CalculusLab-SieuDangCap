@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý Khóa học &amp; Chương — CalculusLab Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/design-tokens.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="app-shell-body">
+  <div class="app-shell">
+    <div id="adminSidebarMount"></div>
+
+    <div class="app-workspace">
+      <div id="adminTopbarMount"></div>
+
+      <main class="workspace-main">
+        <div class="courses-heading-row">
+          <div>
+            <h1 class="workspace-title">Quản lý Khóa học &amp; Chương mục</h1>
+            <p class="workspace-subtitle">Khóa học tạo tại đây được lưu thẳng vào CalculusApi và hiển thị đồng bộ sang trang Danh mục khóa học của Sinh viên.</p>
+          </div>
+          <div class="admin-action-row">
+            <a href="courses.html" class="btn btn-sm btn-outline-stone">🎓 Xem giao diện SV</a>
+            <button type="button" class="btn btn-sm btn-terracotta" id="btnOpenCourseModal">➕ Tạo khóa học mới</button>
+          </div>
+        </div>
+
+        <div class="state-demo-strip">
+          <div class="state-demo-group">
+            <span>Kiểm thử trạng thái:</span>
+            <button type="button" class="btn btn-sm btn-soft-warm" data-course-state="ready">Dữ liệu thật</button>
+            <button type="button" class="btn btn-sm btn-outline-stone" data-course-state="loading">Đang tải</button>
+            <button type="button" class="btn btn-sm btn-outline-stone" data-course-state="empty">Rỗng</button>
+            <button type="button" class="btn btn-sm btn-outline-stone" data-course-state="error">Lỗi</button>
+          </div>
+          <span id="courseCountSummary" style="font-weight:600;">Đang tải...</span>
+        </div>
+
+        <section class="admin-panel">
+          <div class="admin-toolbar">
+            <div class="admin-filters">
+              <input type="search" id="courseSearchInput" class="admin-search-input" placeholder="Tìm theo mã học phần, tên khóa học..." aria-label="Tìm kiếm khóa học" />
+              <select id="courseSemFilter" class="admin-select" aria-label="Lọc theo học kỳ">
+                <option value="all">Tất cả học kỳ</option>
+                <option value="HKI">HKI · Giải tích 1</option>
+                <option value="HKII">HKII · Giải tích 2</option>
+              </select>
+              <select id="courseStatusFilter" class="admin-select" aria-label="Lọc theo trạng thái">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="active">Đang mở</option>
+                <option value="archived">Đã lưu trữ</option>
+              </select>
+            </div>
+            <div class="view-mode-toggle" role="group" aria-label="Kiểu hiển thị">
+              <button type="button" class="view-mode-btn active" data-course-view="table">Bảng</button>
+              <button type="button" class="view-mode-btn" data-course-view="card">Thẻ</button>
+            </div>
+          </div>
+
+          <div id="coursesContent"></div>
+        </section>
+
+        <div id="adminFooterMount"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Tao / Sua Khoa hoc -->
+  <div class="modal-backdrop" id="courseModal" hidden role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="status-pill status-warning">Cấu trúc học phần</span>
+          <h2 class="modal-title" id="courseModalTitle">Tạo khóa học mới</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseCourseModal" aria-label="Đóng">✕</button>
+      </div>
+
+      <form id="courseForm" class="enroll-form" novalidate>
+        <input type="hidden" id="cFieldId" />
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="cFieldCode" class="form-label">Mã học phần <span class="req-star">*</span></label>
+            <input type="text" id="cFieldCode" class="form-input mono-code" placeholder="VD: CALC103" required />
+            <p class="form-error" id="cErrCode" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="cFieldSemester" class="form-label">Học kỳ</label>
+            <select id="cFieldSemester" class="form-input">
+              <option value="HKI">HKI · Giải tích 1</option>
+              <option value="HKII">HKII · Giải tích 2</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="cFieldTitle" class="form-label">Tên khóa học <span class="req-star">*</span></label>
+          <input type="text" id="cFieldTitle" class="form-input" placeholder="VD: Phương trình vi phân &amp; Ứng dụng" required />
+          <p class="form-error" id="cErrTitle" hidden></p>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="cFieldLessons" class="form-label">Số bài giảng <span class="req-star">*</span></label>
+            <input type="number" id="cFieldLessons" class="form-input" min="1" max="50" value="10" required />
+            <p class="form-error" id="cErrLessons" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="cFieldAccent" class="form-label">Màu thẻ hiển thị</label>
+            <select id="cFieldAccent" class="form-input">
+              <option value="terracotta">Terracotta (Cam đất)</option>
+              <option value="emerald">Emerald (Xanh ngọc)</option>
+              <option value="amber">Amber (Hổ phách)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="cFieldSummary" class="form-label">Mô tả khóa học <span class="req-star">*</span></label>
+          <textarea id="cFieldSummary" class="form-input" rows="3" placeholder="Tóm tắt nội dung chính và tính năng trực quan..." required></textarea>
+          <p class="form-error" id="cErrSummary" hidden></p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-outline-stone" id="btnCancelCourseModal">Hủy</button>
+          <button type="submit" class="btn btn-sm btn-terracotta">Lưu khóa học</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Quan ly Chuong (dong bo db.chapters[]) -->
+  <div class="modal-backdrop" id="chapterModal" hidden role="dialog" aria-modal="true" aria-labelledby="chapterModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="status-pill status-info">Danh mục chương</span>
+          <h2 class="modal-title" id="chapterModalTitle">Quản lý chương</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseChapterModal" aria-label="Đóng">✕</button>
+      </div>
+
+      <div id="chapterListBox" style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;"></div>
+
+      <form id="chapterForm" class="enroll-form" novalidate style="padding-top:14px; border-top:1px solid var(--color-border);">
+        <input type="hidden" id="chCourseId" />
+        <div class="form-field">
+          <label for="chFieldTitle" class="form-label">Thêm chương mới <span class="req-star">*</span></label>
+          <input type="text" id="chFieldTitle" class="form-input" placeholder="VD: Chương 5 · Tích phân bội và ứng dụng" required />
+          <p class="form-error" id="chErrTitle" hidden></p>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-sm btn-terracotta">➕ Thêm chương</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/admin-layout.js" defer></script>
+  <script src="../js/modules/admin-courses.js" defer></script>
+</body>
+</html>

@@ -1,6 +1,5 @@
 /* ==========================================================================
-   CalculusLab — Lecturer Question Bank Controller (pages/question-bank.html)
-   Full CRUD for db.questions (synced with practice.html & exams)
+   CalculusLab — Lecturer Question Bank (CRUD + KaTeX Preview + Filters)
    ========================================================================== */
 (function () {
   "use strict";
@@ -8,304 +7,363 @@
   let db = null;
   let pendingDeleteId = null;
 
-  function getEl(id) {
-    return document.getElementById(id);
+  const DIFF_LABELS = {
+    co_ban: { text: "Cơ bản", cls: "pill-emerald" },
+    trung_binh: { text: "Trung bình", cls: "pill-amber" },
+    nang_cao: { text: "Nâng cao", cls: "pill-rose" }
+  };
+
+  function renderLatex(element, text) {
+    if (!element) return;
+    element.textContent = text || "Nhập nội dung câu hỏi để xem trước công thức...";
+    if (typeof window.renderMathInElement === "function" && text) {
+      try {
+        window.renderMathInElement(element, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (_err) {
+        /* Fallback to plain Unicode text */
+      }
+    }
   }
 
-  function diffLabel(diff) {
-    if (diff === "trung_binh") return '<span class="status-badge is-warning">Trung bình</span>';
-    if (diff === "nang_cao") return '<span class="status-badge is-danger">Nâng cao</span>';
-    return '<span class="status-badge is-success">Cơ bản</span>';
+  function showState(type, title, desc) {
+    const stateBox = document.getElementById("questionStateContainer");
+    const panel = document.getElementById("questionBankPanel");
+    if (!type) {
+      stateBox.hidden = true;
+      panel.hidden = false;
+      return;
+    }
+    panel.hidden = true;
+    stateBox.hidden = false;
+    stateBox.innerHTML =
+      "<h3>" + window.CalculusShell.escapeHtml(title) + "</h3>" +
+      "<p>" + window.CalculusShell.escapeHtml(desc) + "</p>" +
+      (type === "error"
+        ? '<button type="button" class="btn-create-primary" onclick="window.location.search=\'\'">Tải lại dữ liệu</button>'
+        : "");
   }
 
-  function populateLessonSelect() {
-    const lessons = Array.isArray(db && db.lessons) ? db.lessons : [];
-    const esc = window.CalculusShell.escapeHtml;
-    getEl("qLessonSelect").innerHTML = lessons.length
-      ? lessons.map(function (l) {
-          return '<option value="' + l.id + '">' + esc(l.title) + "</option>";
-        }).join("")
-      : '<option value="1">Bài giảng mặc định</option>';
-  }
+  function populateSelects() {
+    const chapterSelect = document.getElementById("filterQChapter");
+    const lessonFilter = document.getElementById("filterQLesson");
+    const modalLesson = document.getElementById("qLessonSelect");
 
-  function renderTable() {
-    const tbody = getEl("questionTableBody");
-    const questions = Array.isArray(db && db.questions) ? db.questions : [];
-    const lessons = Array.isArray(db && db.lessons) ? db.lessons : [];
-
-    const typeFilter = getEl("filterQType").value;
-    const diffFilter = getEl("filterQDiff").value;
-    const keyword = (getEl("filterQSearch").value || "").trim().toLowerCase();
-
-    const filtered = questions.filter(function (q) {
-      const mType = typeFilter === "all" || q.type === typeFilter;
-      const mDiff = diffFilter === "all" || q.difficulty === diffFilter;
-      const mText = !keyword ||
-        String(q.content || "").toLowerCase().includes(keyword) ||
-        String(q.answer || "").toLowerCase().includes(keyword);
-      return mType && mDiff && mText;
+    chapterSelect.innerHTML = '<option value="all">Tất cả chương</option>';
+    (db.chapters || []).forEach(function (ch) {
+      chapterSelect.add(new Option(ch.title, String(ch.id)));
     });
 
-    getEl("questionCountLabel").textContent = String(filtered.length);
+    lessonFilter.innerHTML = '<option value="all">Tất cả bài giảng</option>';
+    modalLesson.innerHTML = '<option value="">-- Chọn bài giảng --</option>';
+    (db.lessons || []).forEach(function (l) {
+      lessonFilter.add(new Option(l.title, String(l.id)));
+      modalLesson.add(new Option(l.title, String(l.id)));
+    });
+  }
+
+  function renderQuestionsTable() {
+    const tbody = document.getElementById("questionsTableBody");
+    const typeVal = document.getElementById("filterQType").value;
+    const diffVal = document.getElementById("filterQDiff").value;
+    const chapterVal = document.getElementById("filterQChapter").value;
+    const lessonVal = document.getElementById("filterQLesson").value;
+    const keyword = document.getElementById("searchQuestionInput").value.trim().toLowerCase();
+
+    const filtered = (db.questions || []).filter(function (q) {
+      const lesson = (db.lessons || []).find(function (l) { return l.id === q.lessonId; });
+      const matchType = typeVal === "all" || q.type === typeVal;
+      const matchDiff = diffVal === "all" || q.difficulty === diffVal;
+      const matchChapter = chapterVal === "all" || (lesson && String(lesson.chapterId) === chapterVal);
+      const matchLesson = lessonVal === "all" || String(q.lessonId) === lessonVal;
+      const matchSearch = !keyword || (q.content || "").toLowerCase().includes(keyword);
+      return matchType && matchDiff && matchChapter && matchLesson && matchSearch;
+    });
+
+    document.getElementById("questionCountBadge").textContent = filtered.length + " câu hỏi";
 
     if (filtered.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--color-stone-500);padding:24px;">Không có câu hỏi nào phù hợp.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--color-stone-500);">Không có câu hỏi nào khớp bộ lọc.</td></tr>';
       return;
     }
 
-    const esc = window.CalculusShell.escapeHtml;
-    tbody.innerHTML = filtered.map(function (q) {
-      const lesson = lessons.find(function (l) { return Number(l.id) === Number(q.lessonId); });
-      const typeBadge = q.type === "trac_nghiem"
-        ? '<span class="status-badge is-neutral">Trắc nghiệm</span>'
-        : '<span class="status-badge is-neutral">Tự luận</span>';
+    tbody.innerHTML = filtered
+      .map(function (q) {
+        const lesson = (db.lessons || []).find(function (l) { return l.id === q.lessonId; });
+        const diff = DIFF_LABELS[q.difficulty] || { text: q.difficulty, cls: "pill-stone" };
+        const typeLabel = q.type === "trac_nghiem" ? "Trắc nghiệm" : "Tự luận";
+        const statusPill =
+          q.status === "archived"
+            ? '<span class="course-pill pill-stone">Lưu trữ</span>'
+            : '<span class="course-pill pill-emerald">Đang dùng</span>';
 
-      return (
-        "<tr>" +
-          "<td><strong>#" + q.id + "</strong></td>" +
-          '<td style="max-width:300px;" data-math-cell="true">' + esc(q.content) + "</td>" +
-          "<td>" + esc(lesson ? lesson.title : "Bài #" + q.lessonId) + "</td>" +
-          "<td>" + typeBadge + "</td>" +
-          "<td>" + diffLabel(q.difficulty) + "</td>" +
-          "<td><code>" + esc(q.answer) + "</code></td>" +
-          "<td>" +
-            '<div class="action-group">' +
-              '<button type="button" class="btn-sm" data-edit-q="' + q.id + '">Sửa</button>' +
-              '<button type="button" class="btn-sm" data-clone-q="' + q.id + '" title="Nhân bản">Nhân bản</button>' +
-              '<button type="button" class="btn-sm is-danger" data-del-q="' + q.id + '">Xóa</button>' +
-            "</div>" +
-          "</td>" +
-        "</tr>"
-      );
-    }).join("");
+        return (
+          "<tr>" +
+            '<td><span class="course-pill pill-blue">Q' + q.id + "</span></td>" +
+            '<td class="q-content-cell">' + window.CalculusShell.escapeHtml(q.content) + "</td>" +
+            "<td>" + typeLabel + "</td>" +
+            '<td><span class="course-pill ' + diff.cls + '">' + diff.text + "</span></td>" +
+            "<td>" + window.CalculusShell.escapeHtml(lesson ? lesson.title : "—") + "</td>" +
+            "<td>" + statusPill + "</td>" +
+            '<td><div class="table-actions-cell">' +
+              '<button type="button" class="btn-table-action" data-action="edit" data-id="' + q.id + '">Sửa</button>' +
+              '<button type="button" class="btn-table-action" data-action="duplicate" data-id="' + q.id + '">Nhân bản</button>' +
+              '<button type="button" class="btn-danger-outline" data-action="delete" data-id="' + q.id + '">Xóa</button>' +
+            "</div></td>" +
+          "</tr>"
+        );
+      })
+      .join("");
 
-    tbody.querySelectorAll("[data-math-cell]").forEach(function (cell) {
-      window.CalculusLecturer.renderMathSafe(cell, cell.textContent);
+    if (typeof window.renderMathInElement === "function") {
+      try {
+        window.renderMathInElement(tbody, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (_err) {
+        /* Ignore */
+      }
+    }
+  }
+
+  function syncOptionsVisibility() {
+    const isMcq = document.getElementById("qTypeSelect").value === "trac_nghiem";
+    document.getElementById("qOptionsGroup").hidden = !isMcq;
+  }
+
+  function syncAnswerFromSelectedRadio() {
+    if (document.getElementById("qTypeSelect").value !== "trac_nghiem") return;
+    const checked = document.querySelector('input[name="qCorrectOpt"]:checked');
+    if (!checked) return;
+    const inputs = document.querySelectorAll(".q-opt-input");
+    const val = inputs[Number(checked.value)] ? inputs[Number(checked.value)].value.trim() : "";
+    if (val) {
+      document.getElementById("qAnswerInput").value = val;
+    }
+  }
+
+  function openQuestionModal(qId) {
+    const modal = document.getElementById("questionModal");
+    ["qLessonSelect", "qContentInput", "qAnswerInput"].forEach(function (id) {
+      document.getElementById(id).classList.remove("is-invalid");
     });
-  }
+    ["qLessonErr", "qContentErr", "qAnswerErr"].forEach(function (id) {
+      document.getElementById(id).hidden = true;
+    });
 
-  function toggleOptionsVisibility() {
-    const isMcq = getEl("qTypeSelect").value === "trac_nghiem";
-    getEl("qOptionsGroup").style.display = isMcq ? "block" : "none";
-  }
+    const optInputs = document.querySelectorAll(".q-opt-input");
+    const radios = document.querySelectorAll('input[name="qCorrectOpt"]');
 
-  function updateContentPreview() {
-    const val = getEl("qContentInput").value || "";
-    const box = getEl("qContentPreview");
-    if (!val.trim()) {
-      box.textContent = "Xem trước công thức câu hỏi...";
-      return;
-    }
-    window.CalculusLecturer.renderMathSafe(box, val);
-  }
+    if (qId) {
+      const q = (db.questions || []).find(function (item) { return item.id === qId; });
+      if (!q) return;
+      document.getElementById("questionModalTitle").textContent = "Chỉnh sửa câu hỏi Q" + q.id;
+      document.getElementById("qEditId").value = String(q.id);
+      document.getElementById("qLessonSelect").value = String(q.lessonId || "");
+      document.getElementById("qTypeSelect").value = q.type || "trac_nghiem";
+      document.getElementById("qDiffSelect").value = q.difficulty || "co_ban";
+      document.getElementById("qStatusSelect").value = q.status || "active";
+      document.getElementById("qContentInput").value = q.content || "";
+      document.getElementById("qAnswerInput").value = q.answer || "";
+      document.getElementById("qStepsInput").value = Array.isArray(q.steps) ? q.steps.join("\n") : "";
 
-  function openQuestionModal(question) {
-    const modal = getEl("questionModal");
-    getEl("qContentInput").classList.remove("is-invalid");
-    getEl("qContentErr").hidden = true;
-    getEl("qAnswerInput").classList.remove("is-invalid");
-    getEl("qAnswerErr").hidden = true;
-
-    if (question) {
-      getEl("questionModalTitle").textContent = "Chỉnh sửa câu hỏi #" + question.id;
-      getEl("qIdInput").value = String(question.id);
-      getEl("qLessonSelect").value = String(question.lessonId || 1);
-      getEl("qTypeSelect").value = question.type || "trac_nghiem";
-      getEl("qDiffSelect").value = question.difficulty || "co_ban";
-      getEl("qStatusSelect").value = question.status || "active";
-      getEl("qContentInput").value = question.content || "";
-      getEl("qAnswerInput").value = question.answer || "";
-      getEl("qStepsInput").value = Array.isArray(question.steps) ? question.steps.join("\n") : "";
-      const opts = Array.isArray(question.options) ? question.options : [];
-      for (let i = 0; i < 4; i++) {
-        getEl("qOpt" + i).value = opts[i] || "";
-      }
+      const opts = Array.isArray(q.options) ? q.options : [];
+      optInputs.forEach(function (inp, idx) {
+        inp.value = opts[idx] || "";
+        if (radios[idx]) {
+          radios[idx].checked = opts[idx] === q.answer || (idx === 0 && !opts.includes(q.answer));
+        }
+      });
     } else {
-      getEl("questionModalTitle").textContent = "Thêm câu hỏi mới";
-      getEl("qIdInput").value = "";
-      getEl("qTypeSelect").value = "trac_nghiem";
-      getEl("qDiffSelect").value = "co_ban";
-      getEl("qStatusSelect").value = "active";
-      getEl("qContentInput").value = "";
-      getEl("qAnswerInput").value = "";
-      getEl("qStepsInput").value = "";
-      for (let i = 0; i < 4; i++) {
-        getEl("qOpt" + i).value = "";
-      }
+      document.getElementById("questionModalTitle").textContent = "Thêm câu hỏi mới";
+      document.getElementById("qEditId").value = "";
+      document.getElementById("qLessonSelect").value = "";
+      document.getElementById("qTypeSelect").value = "trac_nghiem";
+      document.getElementById("qDiffSelect").value = "co_ban";
+      document.getElementById("qStatusSelect").value = "active";
+      document.getElementById("qContentInput").value = "";
+      document.getElementById("qAnswerInput").value = "";
+      document.getElementById("qStepsInput").value = "";
+      optInputs.forEach(function (inp, idx) {
+        inp.value = "";
+        if (radios[idx]) radios[idx].checked = idx === 0;
+      });
     }
 
-    toggleOptionsVisibility();
-    updateContentPreview();
+    syncOptionsVisibility();
+    renderLatex(document.getElementById("qContentPreview"), document.getElementById("qContentInput").value);
     modal.hidden = false;
   }
 
-  function closeQuestionModal() {
-    getEl("questionModal").hidden = true;
-  }
+  document.addEventListener("DOMContentLoaded", async function () {
+    window.CalculusShell.initShell();
 
-  function bindEvents() {
-    getEl("filterQType").addEventListener("change", renderTable);
-    getEl("filterQDiff").addEventListener("change", renderTable);
-    getEl("filterQSearch").addEventListener("input", renderTable);
-    getEl("qTypeSelect").addEventListener("change", toggleOptionsVisibility);
-    getEl("qContentInput").addEventListener("input", updateContentPreview);
-
-    getEl("openAddQuestionBtn").addEventListener("click", function () {
-      openQuestionModal(null);
-    });
-    getEl("closeQuestionModalBtn").addEventListener("click", closeQuestionModal);
-    getEl("cancelQuestionModalBtn").addEventListener("click", closeQuestionModal);
-
-    getEl("questionTableBody").addEventListener("click", function (evt) {
-      const editBtn = evt.target.closest("[data-edit-q]");
-      if (editBtn) {
-        const q = (db.questions || []).find(function (item) { return Number(item.id) === Number(editBtn.getAttribute("data-edit-q")); });
-        if (q) openQuestionModal(q);
-        return;
-      }
-
-      const cloneBtn = evt.target.closest("[data-clone-q]");
-      if (cloneBtn) {
-        const src = (db.questions || []).find(function (item) { return Number(item.id) === Number(cloneBtn.getAttribute("data-clone-q")); });
-        if (src) {
-          const copy = Object.assign({}, src, {
-            id: window.CalculusLecturer.nextId(db.questions),
-            content: src.content + " (Bản sao)"
-          });
-          db.questions.push(copy);
-          window.CalculusApi.saveDatabase(db);
-          renderTable();
-          window.CalculusShell.showToast("Đã nhân bản câu hỏi #" + copy.id);
-        }
-        return;
-      }
-
-      const delBtn = evt.target.closest("[data-del-q]");
-      if (delBtn) {
-        pendingDeleteId = Number(delBtn.getAttribute("data-del-q"));
-        getEl("deleteQuestionDesc").textContent = "Bạn chắc chắn muốn xóa câu hỏi #" + pendingDeleteId + "?";
-        getEl("deleteQuestionModal").hidden = false;
-      }
-    });
-
-    function closeDeleteModal() {
-      getEl("deleteQuestionModal").hidden = true;
-      pendingDeleteId = null;
-    }
-
-    getEl("closeDeleteQModal").addEventListener("click", closeDeleteModal);
-    getEl("cancelDeleteQBtn").addEventListener("click", closeDeleteModal);
-    getEl("confirmDeleteQBtn").addEventListener("click", function () {
-      if (pendingDeleteId === null) return;
-      db.questions = (db.questions || []).filter(function (q) { return Number(q.id) !== pendingDeleteId; });
-      window.CalculusApi.saveDatabase(db);
-      closeDeleteModal();
-      renderTable();
-      window.CalculusShell.showToast("Đã xóa câu hỏi khỏi ngân hàng.");
-    });
-
-    getEl("questionForm").addEventListener("submit", function (evt) {
-      evt.preventDefault();
-      const content = (getEl("qContentInput").value || "").trim();
-      const answer = (getEl("qAnswerInput").value || "").trim();
-      let valid = true;
-
-      if (!content) {
-        getEl("qContentInput").classList.add("is-invalid");
-        getEl("qContentErr").hidden = false;
-        valid = false;
-      } else {
-        getEl("qContentInput").classList.remove("is-invalid");
-        getEl("qContentErr").hidden = true;
-      }
-
-      if (!answer) {
-        getEl("qAnswerInput").classList.add("is-invalid");
-        getEl("qAnswerErr").hidden = false;
-        valid = false;
-      } else {
-        getEl("qAnswerInput").classList.remove("is-invalid");
-        getEl("qAnswerErr").hidden = true;
-      }
-
-      if (!valid) return;
-
-      const type = getEl("qTypeSelect").value;
-      const steps = (getEl("qStepsInput").value || "")
-        .split(/\r?\n/)
-        .map(function (s) { return s.trim(); })
-        .filter(Boolean);
-
-      const editingId = Number(getEl("qIdInput").value) || null;
-      const payload = {
-        id: editingId || window.CalculusLecturer.nextId(db.questions),
-        lessonId: Number(getEl("qLessonSelect").value) || 1,
-        type: type,
-        difficulty: getEl("qDiffSelect").value,
-        content: content,
-        answer: answer,
-        steps: steps,
-        status: getEl("qStatusSelect").value || "active"
-      };
-
-      if (type === "trac_nghiem") {
-        payload.options = [
-          getEl("qOpt0").value.trim() || "A",
-          getEl("qOpt1").value.trim() || "B",
-          getEl("qOpt2").value.trim() || "C",
-          getEl("qOpt3").value.trim() || "D"
-        ];
-      }
-
-      if (!Array.isArray(db.questions)) db.questions = [];
-      if (editingId) {
-        const idx = db.questions.findIndex(function (q) { return Number(q.id) === editingId; });
-        if (idx >= 0) db.questions[idx] = payload;
-        else db.questions.push(payload);
-        window.CalculusShell.showToast("Đã cập nhật câu hỏi #" + payload.id + "!");
-      } else {
-        db.questions.push(payload);
-        window.CalculusShell.showToast("Đã thêm câu hỏi #" + payload.id + "!");
-      }
-
-      window.CalculusApi.saveDatabase(db);
-      closeQuestionModal();
-      renderTable();
-    });
-  }
-
-  async function loadPageData(options) {
-    const banner = getEl("lecturerApiStatus");
-    if (window.CalculusApi.getForcedState() === "loading") {
-      window.CalculusLecturer.setStatusBanner(banner, "loading", "Đang tải ngân hàng câu hỏi...");
+    const forced = window.CalculusApi.getForcedState();
+    if (forced === "loading") {
+      showState("loading", "Đang tải ngân hàng câu hỏi...", "Vui lòng chờ trong giây lát.");
     }
 
     try {
-      db = await window.CalculusApi.loadDatabase(options);
-      if (!db || (!Array.isArray(db.questions) || db.questions.length === 0)) {
-        window.CalculusLecturer.setStatusBanner(banner, "empty", "Ngân hàng câu hỏi đang trống.", function () {
-          loadPageData({ forceRefresh: true, ignoreForcedState: true });
-        });
-      } else {
-        window.CalculusLecturer.setStatusBanner(banner, null);
+      db = await window.CalculusApi.loadDatabase();
+      db.questions = db.questions || [];
+      showState(null);
+      populateSelects();
+      renderQuestionsTable();
+      if (forced === "empty") {
+        showState("empty", "Ngân hàng câu hỏi trống", "Nhấn '+ Thêm câu hỏi' để tạo câu hỏi đầu tiên.");
       }
-      populateLessonSelect();
-      renderTable();
     } catch (err) {
-      window.CalculusLecturer.setStatusBanner(banner, "error", err && err.message ? err.message : "Lỗi tải dữ liệu.", function () {
-        loadPageData({ forceRefresh: true, ignoreForcedState: true });
-      });
+      showState("error", "Không thể tải ngân hàng câu hỏi", err.message);
+      return;
     }
-  }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    window.CalculusShell.initShell();
-    bindEvents();
-    window.CalculusLecturer.bindResetDbButton(getEl("resetMockDbBtn"), function (freshDb) {
-      db = freshDb;
-      populateLessonSelect();
-      renderTable();
+    ["filterQType", "filterQDiff", "filterQChapter", "filterQLesson"].forEach(function (id) {
+      document.getElementById(id).addEventListener("change", renderQuestionsTable);
     });
-    loadPageData();
+    document.getElementById("searchQuestionInput").addEventListener("input", renderQuestionsTable);
+
+    document.getElementById("openCreateQuestionBtn").addEventListener("click", function () {
+      openQuestionModal(null);
+    });
+
+    document.getElementById("qTypeSelect").addEventListener("change", syncOptionsVisibility);
+    document.getElementById("qContentInput").addEventListener("input", function (e) {
+      renderLatex(document.getElementById("qContentPreview"), e.target.value);
+    });
+
+    document.getElementById("qOptionsGroup").addEventListener("change", syncAnswerFromSelectedRadio);
+    document.getElementById("qOptionsGroup").addEventListener("input", syncAnswerFromSelectedRadio);
+
+    document.getElementById("questionsTableBody").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const id = Number(btn.getAttribute("data-id"));
+      const action = btn.getAttribute("data-action");
+      if (action === "edit") {
+        openQuestionModal(id);
+      } else if (action === "duplicate") {
+        const orig = db.questions.find(function (q) { return q.id === id; });
+        if (orig) {
+          const nextId = db.questions.reduce(function (m, q) { return Math.max(m, q.id || 0); }, 0) + 1;
+          const copy = Object.assign({}, orig, {
+            id: nextId,
+            content: orig.content + " (Bản sao)",
+            options: Array.isArray(orig.options) ? orig.options.slice() : undefined,
+            steps: Array.isArray(orig.steps) ? orig.steps.slice() : []
+          });
+          db.questions.push(copy);
+          window.CalculusApi.saveDatabase(db);
+          renderQuestionsTable();
+          window.CalculusShell.showToast("Đã nhân bản câu hỏi Q" + id + " thành Q" + nextId + ".");
+        }
+      } else if (action === "delete") {
+        pendingDeleteId = id;
+        document.getElementById("deleteQuestionModalText").textContent = "Bạn có chắc muốn xóa câu hỏi Q" + id + "?";
+        document.getElementById("deleteQuestionModal").hidden = false;
+      }
+    });
+
+    document.getElementById("closeQuestionModalBtn").addEventListener("click", function () {
+      document.getElementById("questionModal").hidden = true;
+    });
+    document.getElementById("cancelQuestionModalBtn").addEventListener("click", function () {
+      document.getElementById("questionModal").hidden = true;
+    });
+
+    document.getElementById("questionForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      ["qLessonSelect", "qContentInput", "qAnswerInput"].forEach(function (id) {
+        document.getElementById(id).classList.remove("is-invalid");
+      });
+      ["qLessonErr", "qContentErr", "qAnswerErr"].forEach(function (id) {
+        document.getElementById(id).hidden = true;
+      });
+
+      const editId = document.getElementById("qEditId").value;
+      const lessonId = Number(document.getElementById("qLessonSelect").value);
+      const type = document.getElementById("qTypeSelect").value;
+      const difficulty = document.getElementById("qDiffSelect").value;
+      const status = document.getElementById("qStatusSelect").value;
+      const content = document.getElementById("qContentInput").value.trim();
+      const answer = document.getElementById("qAnswerInput").value.trim();
+      const steps = document
+        .getElementById("qStepsInput")
+        .value.split(/\r?\n/)
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean);
+
+      let valid = true;
+      if (!lessonId) {
+        document.getElementById("qLessonSelect").classList.add("is-invalid");
+        document.getElementById("qLessonErr").textContent = "Vui lòng chọn bài giảng liên kết.";
+        document.getElementById("qLessonErr").hidden = false;
+        valid = false;
+      }
+      if (!content) {
+        document.getElementById("qContentInput").classList.add("is-invalid");
+        document.getElementById("qContentErr").textContent = "Vui lòng nhập nội dung câu hỏi.";
+        document.getElementById("qContentErr").hidden = false;
+        valid = false;
+      }
+      if (!answer) {
+        document.getElementById("qAnswerInput").classList.add("is-invalid");
+        document.getElementById("qAnswerErr").textContent = "Vui lòng nhập đáp án chuẩn.";
+        document.getElementById("qAnswerErr").hidden = false;
+        valid = false;
+      }
+      if (!valid) return;
+
+      const options =
+        type === "trac_nghiem"
+          ? [...document.querySelectorAll(".q-opt-input")].map(function (inp) { return inp.value.trim(); }).filter(Boolean)
+          : undefined;
+
+      const payload = { lessonId, type, difficulty, status, content, answer, steps };
+      if (options && options.length) {
+        payload.options = options;
+      }
+
+      if (editId) {
+        const idx = db.questions.findIndex(function (q) { return q.id === Number(editId); });
+        if (idx !== -1) {
+          db.questions[idx] = Object.assign({}, db.questions[idx], payload);
+        }
+        window.CalculusShell.showToast("Đã cập nhật câu hỏi!");
+      } else {
+        const nextId = db.questions.reduce(function (m, q) { return Math.max(m, q.id || 0); }, 0) + 1;
+        db.questions.push(Object.assign({ id: nextId }, payload));
+        window.CalculusShell.showToast("Đã thêm câu hỏi mới Q" + nextId + "!");
+      }
+
+      window.CalculusApi.saveDatabase(db);
+      document.getElementById("questionModal").hidden = true;
+      showState(null);
+      renderQuestionsTable();
+    });
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      document.getElementById("deleteQuestionModal").hidden = true;
+    }
+
+    document.getElementById("closeDeleteQuestionModalBtn").addEventListener("click", closeDeleteModal);
+    document.getElementById("cancelDeleteQuestionBtn").addEventListener("click", closeDeleteModal);
+    document.getElementById("confirmDeleteQuestionBtn").addEventListener("click", function () {
+      if (pendingDeleteId == null) return;
+      db.questions = db.questions.filter(function (q) { return q.id !== pendingDeleteId; });
+      window.CalculusApi.saveDatabase(db);
+      closeDeleteModal();
+      renderQuestionsTable();
+      window.CalculusShell.showToast("Đã xóa câu hỏi.");
+    });
   });
 })();
