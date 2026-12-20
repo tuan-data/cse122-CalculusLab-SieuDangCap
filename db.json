@@ -1,421 +1,3963 @@
 {
-  "siteStats": {
-    "interactiveLessonsLabel": "24+",
-    "stepByStepSolutionsLabel": "180+",
-    "featuredFormula": "f(x) = 0.25x³ − x + 1.5"
-  },
   "courses": [
     {
       "id": 1,
-      "code": "CALC101-A",
-      "title": "Giới hạn, Đạo hàm & Tiếp tuyến",
-      "semester": "HKI",
-      "semesterBadge": "HKI · Giải tích 1",
-      "accent": "terracotta",
-      "lessonsCount": 12,
-      "exercisesCount": 45,
-      "studentsCount": 320,
-      "metaText": "12 bài giảng · 45 bài tập · 320 SV",
-      "progressPercent": 72,
+      "code": "CSE122-01",
+      "title": "Giải tích 1: Giới hạn, Đạo hàm & Tích phân một biến",
+      "semester": "HK1 2026-2027",
+      "credits": 3,
+      "lecturerId": 3,
+      "lecturerName": "TS. Doãn Tuấn Anh",
+      "studentsCount": 128,
+      "lessonsCount": 8,
+      "assignmentsCount": 4,
+      "progressPercent": 75,
+      "level": "Cơ sở ngành",
       "status": "active",
-      "summary": "Nắm vững bản chất hình học của giới hạn hàm số, đạo hàm là hệ số góc tiếp tuyến và ứng dụng khảo sát sự biến thiên.",
+      "summary": "Khám phá bản chất hình học của giới hạn, đạo hàm là hệ số góc tiếp tuyến và tổng Riemann hội tụ về tích phân xác định trên hàm một biến thực.",
       "syllabus": [
-        { "week": "Tuần 1–2", "topic": "Giới hạn dãy số, giới hạn hàm số & khử dạng vô định 0/0, ∞/∞" },
-        { "week": "Tuần 3–4", "topic": "Hàm số liên tục, điểm gián đoạn và định lý giá trị trung gian" },
-        { "week": "Tuần 5–6", "topic": "Đạo hàm, vi phân và mô phỏng đường tiếp tuyến động tại điểm x₀" }
+        {
+          "week": "Tuần 1-3",
+          "topic": "Chương 1: Giới hạn dãy số, giới hạn hàm số và tính liên tục trên đoạn đóng"
+        },
+        {
+          "week": "Tuần 4-7",
+          "topic": "Chương 2: Đạo hàm, vi phân, quy tắc L'Hôpital và cực trị hàm một biến"
+        },
+        {
+          "week": "Tuần 8-12",
+          "topic": "Chương 3: Nguyên hàm, tổng Riemann, tích phân xác định và diện tích hình phẳng"
+        }
       ]
     },
     {
       "id": 2,
-      "code": "CALC101-B",
-      "title": "Tích phân xác định & Tổng Riemann",
-      "semester": "HKI",
-      "semesterBadge": "HKI · Giải tích 1",
-      "accent": "emerald",
-      "lessonsCount": 10,
-      "exercisesCount": 38,
-      "studentsCount": 285,
-      "metaText": "10 bài giảng · 38 bài tập · Mô phỏng Δx",
-      "progressPercent": 45,
+      "code": "CSE123-01",
+      "title": "Giải tích 2: Chuỗi số, Khai triển Taylor & Hàm nhiều biến",
+      "semester": "HK2 2026-2027",
+      "credits": 3,
+      "lecturerId": 3,
+      "lecturerName": "TS. Doãn Tuấn Anh",
+      "studentsCount": 96,
+      "lessonsCount": 6,
+      "assignmentsCount": 3,
+      "progressPercent": 42,
+      "level": "Nâng cao",
       "status": "active",
-      "summary": "Thực hành kéo thanh trượt a, b, Δx để quan sát tổng diện tích hình chữ nhật Riemann hội tụ về tích phân xác định.",
+      "summary": "Trực quan hóa sự hội tụ của chuỗi lũy thừa, đa thức xấp xỉ Taylor-Maclaurin, đạo hàm riêng và tích phân bội trong kỹ thuật.",
       "syllabus": [
-        { "week": "Tuần 7–8", "topic": "Nguyên hàm, tích phân bất định & phương pháp đổi biến / từng phần" },
-        { "week": "Tuần 9–10", "topic": "Phân hoạch đoạn [a, b], tổng Riemann và công thức Newton–Leibniz" },
-        { "week": "Tuần 11", "topic": "Ứng dụng tích phân tính diện tích hình phẳng & thể tích vật thể tròn xoay" }
+        {
+          "week": "Tuần 1-4",
+          "topic": "Chương 1: Chuỗi số dương, tiêu chuẩn D'Alembert, Cauchy và chuỗi đan dấu Leibniz"
+        },
+        {
+          "week": "Tuần 5-8",
+          "topic": "Chương 2: Chuỗi lũy thừa, miền hội tụ và đa thức Taylor xấp xỉ hàm sơ cấp"
+        },
+        {
+          "week": "Tuần 9-12",
+          "topic": "Chương 3: Đạo hàm riêng, vector Gradient, cực trị có điều kiện và tích phân kép"
+        }
       ]
     },
     {
       "id": 3,
-      "code": "CALC102",
-      "title": "Chuỗi số, Chuỗi Taylor & Luyện thi",
-      "semester": "HKII",
-      "semesterBadge": "HKII · Giải tích 2",
-      "accent": "amber",
-      "lessonsCount": 14,
-      "exercisesCount": 60,
-      "studentsCount": 240,
-      "metaText": "14 bài giảng · 120 Flashcards · 10 Đề thi",
-      "progressPercent": 20,
-      "status": "active",
-      "summary": "Khám phá tiêu chuẩn hội tụ của chuỗi số dương, xấp xỉ đa thức Taylor/Maclaurin và luyện đề bấm giờ toàn màn hình.",
+      "code": "CSE122-02",
+      "title": "Chuyên đề Bổ trợ Giải tích & Phương trình vi phân cấp 1",
+      "semester": "HK Hè 2026",
+      "credits": 2,
+      "lecturerId": 3,
+      "lecturerName": "TS. Doãn Tuấn Anh",
+      "studentsCount": 54,
+      "lessonsCount": 4,
+      "assignmentsCount": 2,
+      "progressPercent": 100,
+      "level": "Bổ trợ",
+      "status": "archived",
+      "summary": "Lớp ôn tập chuyên sâu kỹ năng tính tích phân suy rộng và giải phương trình vi phân tách biến, tuyến tính cấp 1.",
       "syllabus": [
-        { "week": "Tuần 1–3", "topic": "Chuỗi số dương, tiêu chuẩn D'Alembert, Cauchy và tích phân" },
-        { "week": "Tuần 4–6", "topic": "Chuỗi lũy thừa, bán kính hội tụ và đa thức Taylor xấp xỉ hàm eˣ, sin(x)" },
-        { "week": "Tuần 7–8", "topic": "Ôn tập 120 Flashcards công thức & thi thử 10 đề kiểm tra bấm giờ" }
+        {
+          "week": "Tuần 1-2",
+          "topic": "Tích phân suy rộng loại 1, loại 2 và tiêu chuẩn so sánh hội tụ"
+        },
+        {
+          "week": "Tuần 3-4",
+          "topic": "Phương trình vi phân tách biến, đẳng cấp và tuyến tính cấp 1"
+        }
       ]
     }
   ],
-  "enrollments": [
+  "chapters": [
     {
       "id": 1,
       "courseId": 1,
-      "fullName": "Nguyễn Mạnh Cường",
-      "email": "241001@e.tlu.edu.vn",
-      "targetScore": 8.5,
-      "createdAt": "2026-12-09T14:00:00Z"
+      "order": 1,
+      "title": "Chương 1: Giới hạn & Hàm số liên tục",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "courseId": 1,
+      "order": 2,
+      "title": "Chương 2: Đạo hàm, Vi phân & Tiếp tuyến",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "courseId": 1,
+      "order": 3,
+      "title": "Chương 3: Tổng Riemann & Tích phân xác định",
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "courseId": 2,
+      "order": 1,
+      "title": "Chương 1: Chuỗi số & Khai triển Taylor-Maclaurin",
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "courseId": 2,
+      "order": 2,
+      "title": "Chương 2: Đạo hàm riêng & Cực trị hàm hai biến",
+      "status": "active"
     }
-  ],
-  "chapters": [
-    { "id": 1, "courseId": 1, "order": 1, "title": "Chương 1 · Giới hạn & Liên tục", "status": "active" },
-    { "id": 2, "courseId": 1, "order": 2, "title": "Chương 2 · Đạo hàm & Tiếp tuyến", "status": "active" },
-    { "id": 3, "courseId": 2, "order": 1, "title": "Chương 3 · Tích phân & Tổng Riemann", "status": "active" },
-    { "id": 4, "courseId": 3, "order": 1, "title": "Chương 4 · Chuỗi số & Khai triển Taylor", "status": "active" }
   ],
   "lessons": [
     {
       "id": 1,
       "courseId": 1,
       "chapterId": 1,
-      "title": "Giới hạn hàm số và ý nghĩa hình học",
-      "formula": "sin(x) / x",
-      "latexNote": "Giới hạn cơ bản: $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$.",
-      "hasGraph": true,
-      "durationMin": 20,
-      "status": "published"
+      "order": 1,
+      "title": "Giới hạn lượng giác cơ bản và khử dạng vô định 0/0",
+      "durationMin": 25,
+      "formula": "sin(x)/x",
+      "defaultX0": 1,
+      "defaultDx": 0.6,
+      "defaultA": -3.14,
+      "defaultB": 3.14,
+      "defaultN": 12,
+      "theoryHtml": "Khi $x \\to 0$, tỷ số $\\frac{\\sin x}{x}$ có dạng vô định $\\frac{0}{0}$, nhưng dựa trên bất đẳng thức diện tích hình quạt đơn vị $\\cos x < \\frac{\\sin x}{x} < 1$, theo nguyên lý kẹp ta thu được giới hạn nền tảng:",
+      "keyFormulaLatex": "\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1 \\quad \\text{và} \\quad \\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2}",
+      "applicationNote": "Dùng để xấp xỉ dao động góc nhỏ $\\sin x \\approx x$ trong cơ học và xử lý tín hiệu số.",
+      "authorId": 3,
+      "status": "completed",
+      "approvalStatus": "completed",
+      "updatedAt": "2026-12-10T08:30:00Z"
     },
     {
       "id": 2,
       "courseId": 1,
       "chapterId": 2,
-      "title": "Đạo hàm và hệ số góc đường tiếp tuyến",
+      "order": 1,
+      "title": "Ý nghĩa hình học của Đạo hàm: Từ Cát tuyến đến Tiếp tuyến",
+      "durationMin": 30,
       "formula": "0.25*x^3 - x + 1.5",
-      "latexNote": "Hệ số góc tiếp tuyến tại $x_0$: $k = f'(x_0) = \\lim_{\\Delta x \\to 0} \\frac{f(x_0+\\Delta x)-f(x_0)}{\\Delta x}$.",
-      "hasGraph": true,
-      "durationMin": 25,
-      "status": "published"
+      "defaultX0": 1.2,
+      "defaultDx": 0.8,
+      "defaultA": -1.5,
+      "defaultB": 2.2,
+      "defaultN": 10,
+      "theoryHtml": "Cho điểm cố định $P_0(x_0, f(x_0))$ và điểm lân cận $Q(x_0 + \\Delta x, f(x_0 + \\Delta x))$. Khi kéo thanh trượt cho $\\Delta x \\to 0$, đường cát tuyến $P_0Q$ xoay dần về vị trí giới hạn là tiếp tuyến tại $P_0$ với hệ số góc $k = f'(x_0)$:",
+      "keyFormulaLatex": "f'(x_0) = \\lim_{\\Delta x \\to 0} \\frac{f(x_0 + \\Delta x) - f(x_0)}{\\Delta x}, \\quad y - f(x_0) = f'(x_0)(x - x_0)",
+      "applicationNote": "Đạo hàm biểu diễn vận tốc tức thời và tốc độ biến thiên cực đại của hàm mục tiêu trong tối ưu hóa.",
+      "authorId": 3,
+      "status": "completed",
+      "approvalStatus": "completed",
+      "updatedAt": "2026-12-11T09:15:00Z"
     },
     {
       "id": 3,
-      "courseId": 2,
+      "courseId": 1,
       "chapterId": 3,
-      "title": "Tổng Riemann hội tụ về tích phân xác định",
-      "formula": "-0.3*x^2 + x + 1",
-      "latexNote": "Tích phân xác định: $\\int_a^b f(x)\\,dx = \\lim_{\\Delta x \\to 0} \\sum_{i=1}^n f(x_i^*)\\Delta x$.",
-      "hasGraph": true,
-      "durationMin": 30,
-      "status": "published"
+      "order": 1,
+      "title": "Tổng Riemann và Công thức Newton-Leibniz",
+      "durationMin": 35,
+      "formula": "-0.25*x^2 + x + 1.8",
+      "defaultX0": 1,
+      "defaultDx": 0.5,
+      "defaultA": -1,
+      "defaultB": 3.5,
+      "defaultN": 14,
+      "theoryHtml": "Chia đoạn $[a, b]$ thành $n$ đoạn nhỏ đều nhau có bề rộng $\\Delta x = \\frac{b-a}{n}$. Tổng diện tích đại số của $n$ hình chữ nhật điểm giữa hội tụ về tích phân xác định khi $n \\to \\infty$:",
+      "keyFormulaLatex": "S_n = \\sum_{i=1}^{n} f(x_i^*)\\,\\Delta x \\xrightarrow{n \\to \\infty} \\int_{a}^{b} f(x)\\,dx = F(b) - F(a)",
+      "applicationNote": "Tính diện tích mặt cắt dòng chảy, công cơ học của lực biến thiên và xác suất tích lũy.",
+      "authorId": 3,
+      "status": "completed",
+      "approvalStatus": "completed",
+      "updatedAt": "2026-12-12T10:00:00Z"
     },
     {
       "id": 4,
-      "courseId": 3,
+      "courseId": 2,
       "chapterId": 4,
-      "title": "Khai triển chuỗi Taylor và xấp xỉ đa thức",
-      "formula": "1 + x + x^2/2 + x^3/6",
-      "latexNote": "Đa thức Taylor bậc 3 quanh $x=0$ của $e^x$: $P_3(x) = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!}$.",
-      "hasGraph": true,
-      "durationMin": 35,
-      "status": "published"
+      "order": 1,
+      "title": "Xấp xỉ hàm sơ cấp bằng Đa thức Taylor-Maclaurin",
+      "durationMin": 30,
+      "formula": "cos(x)",
+      "defaultX0": 0.7,
+      "defaultDx": 0.4,
+      "defaultA": -2.5,
+      "defaultB": 2.5,
+      "defaultN": 16,
+      "theoryHtml": "Mọi hàm khả vi vô hạn lần quanh $x_0 = 0$ có thể xấp xỉ cục bộ bởi đa thức Maclaurin bậc $m$. Với hàm $\\cos(x)$, các số hạng bậc chẵn đan dấu giúp sai số giảm rất nhanh quanh gốc tọa độ:",
+      "keyFormulaLatex": "\\cos x = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\frac{x^6}{6!} + R_7(x)",
+      "applicationNote": "Cốt lõi của thuật toán tính hàm lượng giác trong vi xử lý và phương pháp phần tử hữu hạn.",
+      "authorId": 3,
+      "status": "pending",
+      "approvalStatus": "pending",
+      "updatedAt": "2026-12-13T14:20:00Z"
+    },
+    {
+      "id": 5,
+      "courseId": 2,
+      "chapterId": 5,
+      "order": 1,
+      "title": "Cực trị tự do của hàm hai biến & Định thức Hessian",
+      "durationMin": 28,
+      "formula": "0.2*x^2 - 0.8*cos(2*x) + 0.5",
+      "defaultX0": 0.9,
+      "defaultDx": 0.35,
+      "defaultA": -2,
+      "defaultB": 2,
+      "defaultN": 12,
+      "theoryHtml": "Tại điểm dừng $M_0(x_0, y_0)$ thỏa mãn $f'_x = f'_y = 0$, dấu của định thức cấp hai $\\Delta = AC - B^2$ quyết định điểm cực đại, cực tiểu hay điểm yên ngựa.",
+      "keyFormulaLatex": "A = f''_{xx}(M_0),\\; B = f''_{xy}(M_0),\\; C = f''_{yy}(M_0),\\; \\Delta = AC - B^2",
+      "applicationNote": "Phân tích độ cong bề mặt thế năng và huấn luyện mạng nơ-ron bằng Gradient Descent.",
+      "authorId": 3,
+      "status": "rejected",
+      "approvalStatus": "rejected",
+      "rejectReason": "Cần bổ sung thêm ví dụ minh họa điểm yên ngựa z = x² - y² trước khi xuất bản cho sinh viên.",
+      "updatedAt": "2026-12-13T16:00:00Z"
     }
   ],
   "assignments": [
     {
       "id": 1,
-      "lessonId": 1,
-      "title": "Bài tập khử dạng vô định 0/0",
-      "difficulty": "co_ban",
-      "type": "tu_luan",
-      "status": "open"
+      "courseId": 1,
+      "chapterId": 2,
+      "title": "Bài tập tuần 4: Tiếp tuyến, Quy tắc L'Hôpital & Cực trị",
+      "type": "essay_mixed",
+      "dueDate": "2026-12-20T23:59:00Z",
+      "maxScore": 10,
+      "questionIds": [
+        1,
+        2,
+        5
+      ],
+      "submissionsCount": 2,
+      "status": "active",
+      "description": "Hoàn thành 2 bài tự luận giải từng bước và 1 câu trắc nghiệm đạo hàm hợp."
     },
     {
       "id": 2,
-      "lessonId": 2,
-      "title": "Viết phương trình tiếp tuyến của đồ thị bậc ba",
-      "difficulty": "trung_binh",
-      "type": "tu_luan",
-      "status": "open"
+      "courseId": 1,
+      "chapterId": 3,
+      "title": "Bài tập tuần 8: Tích phân từng phần & Diện tích hình phẳng",
+      "type": "essay_mixed",
+      "dueDate": "2026-12-25T23:59:00Z",
+      "maxScore": 10,
+      "questionIds": [
+        3,
+        6
+      ],
+      "submissionsCount": 1,
+      "status": "active",
+      "description": "Vận dụng công thức tích phân từng phần và tổng Riemann để tính diện tích miền phẳng."
     },
     {
       "id": 3,
-      "lessonId": 3,
-      "title": "Tính tổng Riemann trên đoạn [0, 3]",
-      "difficulty": "trung_binh",
-      "type": "trac_nghiem",
-      "status": "open"
-    },
-    {
-      "id": 4,
-      "lessonId": 4,
-      "title": "Xấp xỉ hàm eˣ bằng đa thức Taylor bậc 3",
-      "difficulty": "nang_cao",
-      "type": "tu_luan",
-      "status": "open"
-    }
-  ],
-  "questions": [
-    {
-      "id": 1,
-      "lessonId": 1,
-      "type": "trac_nghiem",
-      "difficulty": "co_ban",
-      "content": "Tính giới hạn lim (x → 2) của (x² − 4) / (x − 2)",
-      "options": ["2", "4", "0", "Không tồn tại"],
-      "answer": "4",
-      "steps": [
-        "Bước 1: Phân tích tử số x² − 4 = (x − 2)(x + 2).",
-        "Bước 2: Rút gọn nhân tử (x − 2) với x ≠ 2, biểu thức còn x + 2.",
-        "Bước 3: Thay x = 2 vào x + 2 ta thu được giới hạn bằng 4."
+      "courseId": 2,
+      "chapterId": 4,
+      "title": "Bài tập chuyên đề: Bán kính hội tụ chuỗi lũy thừa",
+      "type": "mcq",
+      "dueDate": "2026-12-28T23:59:00Z",
+      "maxScore": 10,
+      "questionIds": [
+        4,
+        7,
+        8
       ],
-      "status": "active"
-    },
-    {
-      "id": 2,
-      "lessonId": 2,
-      "type": "tu_luan",
-      "difficulty": "trung_binh",
-      "content": "Tìm hệ số góc tiếp tuyến của f(x) = 0.25x³ − x + 1.5 tại x₀ = 2",
-      "answer": "2",
-      "steps": [
-        "Bước 1: Tính đạo hàm f′(x) = 0.75x² − 1.",
-        "Bước 2: Thay hoành độ tiếp điểm x₀ = 2 vào f′(x): f′(2) = 0.75 × 4 − 1 = 2.",
-        "Bước 3: Kết luận hệ số góc tiếp tuyến tại x₀ = 2 là k = 2."
-      ],
-      "status": "active"
-    },
-    {
-      "id": 3,
-      "lessonId": 3,
-      "type": "trac_nghiem",
-      "difficulty": "co_ban",
-      "content": "Giá trị tích phân xác định ∫₀¹ x² dx bằng bao nhiêu?",
-      "options": ["1/2", "1/3", "1/4", "1"],
-      "answer": "1/3",
-      "steps": [
-        "Bước 1: Tìm nguyên hàm F(x) = x³ / 3.",
-        "Bước 2: Áp dụng công thức Newton–Leibniz: F(1) − F(0) = 1/3 − 0 = 1/3."
-      ],
-      "status": "active"
-    },
-    {
-      "id": 4,
-      "lessonId": 4,
-      "type": "trac_nghiem",
-      "difficulty": "nang_cao",
-      "content": "Hệ số của x³ trong khai triển Maclaurin của hàm f(x) = eˣ là:",
-      "options": ["1/2", "1/3", "1/6", "1/24"],
-      "answer": "1/6",
-      "steps": [
-        "Bước 1: Công thức Maclaurin: f(x) = ∑ [f⁽ⁿ⁾(0) / n!] · xⁿ.",
-        "Bước 2: Với f(x) = eˣ thì f⁽³⁾(0) = 1 và 3! = 6, nên hệ số của x³ là 1/6."
-      ],
-      "status": "active"
-    }
-  ],
-  "flashcards": [
-    {
-      "id": 1,
-      "topic": "Đạo hàm",
-      "front": "Ý nghĩa hình học của đạo hàm f′(x₀)",
-      "back": "f′(x₀) là hệ số góc của tiếp tuyến với đồ thị y = f(x) tại điểm M(x₀, f(x₀)).",
-      "example": "Với f(x) = x² tại x₀ = 1.5 thì hệ số góc k = 2 × 1.5 = 3."
-    },
-    {
-      "id": 2,
-      "topic": "Tích phân",
-      "front": "Định nghĩa tích phân xác định qua tổng Riemann",
-      "back": "∫[a→b] f(x) dx = lim (Δx → 0) ∑ f(xᵢ*) · Δx",
-      "example": "Khi chia nhỏ bước Δx, tổng diện tích các hình chữ nhật hội tụ về diện tích dưới đường cong."
-    },
-    {
-      "id": 3,
-      "topic": "Giới hạn",
-      "front": "Giới hạn lượng giác cơ bản lim (x → 0) sin(x)/x",
-      "back": "lim (x → 0) sin(x) / x = 1 (với x tính theo radian).",
-      "example": "Suy ra lim (x → 0) sin(3x) / x = 3."
-    },
-    {
-      "id": 4,
-      "topic": "Chuỗi Taylor",
-      "front": "Khai triển Maclaurin của hàm mũ eˣ",
-      "back": "eˣ = 1 + x + x²/2! + x³/3! + ... + xⁿ/n! + ...",
-      "example": "Xấp xỉ bậc 3 tại x = 1: P₃(1) = 1 + 1 + 0.5 + 0.167 = 2.667."
-    }
-  ],
-  "galleryGraphs": [
-    {
-      "id": 1,
-      "funcKey": "cubic",
-      "formula": "f(x) = 0.25x³ − x + 1.5",
-      "category": "Đạo hàm",
-      "title": "Đa thức bậc 3 & Tiếp tuyến",
-      "description": "Quan sát hệ số góc tiếp tuyến f'(x₀) đổi dấu khi đi qua cực đại và cực tiểu địa phương."
-    },
-    {
-      "id": 2,
-      "funcKey": "sinc",
-      "formula": "f(x) = sin(x) / x",
-      "category": "Giới hạn",
-      "title": "Sóng điều hòa & Giới hạn",
-      "description": "Minh họa giới hạn kinh điển lim (x→0) sin(x)/x = 1 với đồ thị dao động tắt dần."
-    },
-    {
-      "id": 3,
-      "funcKey": "parabola",
-      "formula": "∫₀³ (−0.3x² + x + 1) dx",
-      "category": "Tích phân",
-      "title": "Tổng Riemann hội tụ",
-      "description": "Chia nhỏ bước Δx để thấy tổng diện tích hình chữ nhật tiến sát diện tích hình thang cong."
-    },
-    {
-      "id": 4,
-      "funcKey": "taylor",
-      "formula": "P₃(x) = 1 + x + x²/2 + x³/6",
-      "category": "Chuỗi Taylor",
-      "title": "Chuỗi Taylor xấp xỉ eˣ",
-      "description": "So sánh đa thức Taylor bậc 3 quanh x = 0 với đường cong hàm mũ tự nhiên."
-    },
-    {
-      "id": 5,
-      "funcKey": "log",
-      "formula": "f(x) = ln(x + 1)",
-      "category": "Tiệm cận",
-      "title": "Hàm Logarit & Tiệm cận",
-      "description": "Quan sát tiệm cận đứng x = −1 và tốc độ tăng chậm dần của hàm logarit tự nhiên."
-    },
-    {
-      "id": 6,
-      "funcKey": "quartic",
-      "formula": "f(x) = 0.15x⁴ − 0.8x² + 1.5",
-      "category": "Khảo sát hàm",
-      "title": "Cực trị địa phương",
-      "description": "Đồ thị hàm trùng phương có 3 điểm cực trị và tiếp tuyến nằm ngang tại f'(x) = 0."
+      "submissionsCount": 0,
+      "status": "closed",
+      "description": "Xác định bán kính và miền hội tụ của các chuỗi lũy thừa bằng tiêu chuẩn D'Alembert."
     }
   ],
   "exams": [
     {
       "id": 1,
-      "title": "Đề thi giữa kỳ Giải tích 1 — Giới hạn & Đạo hàm",
-      "durationSec": 900,
-      "questions": [
-        {
-          "id": 101,
-          "content": "Tính giới hạn lim (x → 2) của (x² − 4) / (x − 2)",
-          "options": ["0", "2", "4", "Không tồn tại"],
-          "answer": "4"
-        },
-        {
-          "id": 102,
-          "content": "Đạo hàm của hàm số f(x) = 0.25x³ − x + 1.5 tại x₀ = 2 là:",
-          "options": ["1", "2", "3", "−1"],
-          "answer": "2"
-        },
-        {
-          "id": 103,
-          "content": "Ý nghĩa hình học của f'(x₀) là gì?",
-          "options": [
-            "Diện tích dưới đường cong",
-            "Hệ số góc tiếp tuyến tại x₀",
-            "Giá trị cực đại của hàm số",
-            "Tiệm cận đứng của đồ thị"
-          ],
-          "answer": "Hệ số góc tiếp tuyến tại x₀"
-        },
-        {
-          "id": 104,
-          "content": "Giá trị của ∫₀¹ x² dx bằng bao nhiêu?",
-          "options": ["1/2", "1/3", "1/4", "1"],
-          "answer": "1/3"
-        },
-        {
-          "id": 105,
-          "content": "Khi Δx → 0, tổng Riemann ∑ f(xᵢ*)Δx hội tụ về:",
-          "options": ["Đạo hàm cấp 2", "Tích phân xác định ∫[a→b] f(x)dx", "Giới hạn vô cực", "Chuỗi phân kỳ"],
-          "answer": "Tích phân xác định ∫[a→b] f(x)dx"
-        }
-      ]
-    }
-  ],
-  "studentProgress": {
-    "estimatedScore": 8.6,
-    "accuracyPercent": 84,
-    "streakDays": 5,
-    "xp": 4841,
-    "chapters": [
-      { "title": "Chương 1 · Giới hạn & Liên tục", "percent": 95 },
-      { "title": "Chương 2 · Đạo hàm & Tiếp tuyến", "percent": 80 },
-      { "title": "Chương 3 · Tích phân & Tổng Riemann", "percent": 55 },
-      { "title": "Chương 4 · Chuỗi số & Khai triển Taylor", "percent": 25 }
-    ]
-  },
-  "submissions": [
-    {
-      "id": 1,
-      "studentId": 10,
-      "assignmentId": 1,
-      "answerText": "Phân tích tử số x² − 4 = (x − 2)(x + 2), rút gọn (x − 2) với x ≠ 2, thay x = 2 được 4.",
-      "score": 8.5,
-      "feedback": "Trình bày bước rút gọn nhân tử rõ ràng.",
-      "status": "graded",
-      "submittedAt": "2026-12-08T14:20:00Z"
+      "courseId": 1,
+      "code": "MID-CSE122",
+      "title": "Đề kiểm tra Giữa kỳ Giải tích 1 (45 phút)",
+      "durationMin": 45,
+      "maxTabSwitches": 3,
+      "passScore": 5,
+      "questionIds": [
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "status": "active",
+      "scheduledAt": "2026-12-18T08:00:00Z",
+      "description": "Bài thi trắc nghiệm khách quan 18 câu bao phủ Giới hạn, Đạo hàm, Vi phân, Tích phân xác định và Ứng dụng hình học. Bắt buộc toàn màn hình & giám sát chuyển tab."
     },
     {
       "id": 2,
-      "studentId": 11,
-      "assignmentId": 1,
-      "answerText": "Áp dụng quy tắc L'Hôpital: đạo hàm tử 2x, mẫu 1, tại x = 2 kết quả là 4.",
-      "score": null,
-      "feedback": "",
-      "status": "pending",
-      "submittedAt": "2026-12-10T09:15:00Z"
+      "courseId": 2,
+      "code": "QUIZ-CSE123",
+      "title": "Kiểm tra nhanh 15 phút: Chuỗi số & Khai triển Maclaurin",
+      "durationMin": 15,
+      "maxTabSwitches": 2,
+      "passScore": 6,
+      "questionIds": [
+        7,
+        8,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "status": "active",
+      "scheduledAt": "2026-12-22T14:00:00Z",
+      "description": "Đánh giá nhanh 12 câu trắc nghiệm về tiêu chuẩn hội tụ chuỗi số, bán kính hội tụ chuỗi lũy thừa và khai triển Taylor–Maclaurin."
     },
     {
       "id": 3,
-      "studentId": 12,
-      "assignmentId": 2,
-      "answerText": "f'(x) = 0.75x² − 1 => f'(2) = 2, f(2) = 1.5. Tiếp tuyến y = 2(x − 2) + 1.5.",
-      "score": 9.5,
-      "feedback": "Chính xác cả hệ số góc và phương trình tiếp tuyến.",
-      "status": "graded",
-      "submittedAt": "2026-12-10T16:40:00Z"
+      "courseId": 1,
+      "code": "MOCK-OLD-01",
+      "title": "Đề thi thử Giải tích 1 — Đợt khảo sát đầu kỳ",
+      "durationMin": 30,
+      "maxTabSwitches": 3,
+      "passScore": 5,
+      "questionIds": [
+        5,
+        6,
+        9,
+        11,
+        12
+      ],
+      "status": "cancelled",
+      "scheduledAt": "2026-11-15T09:00:00Z",
+      "description": "Đề khảo sát đầu kỳ (5 câu nền tảng) đã kết thúc và chuyển sang trạng thái hủy/lưu trữ."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "courseId": 1,
+      "chapterId": 1,
+      "type": "step",
+      "difficulty": "Trung bình",
+      "topic": "Giới hạn L'Hôpital",
+      "prompt": "Tính giới hạn hàm số sau khi $x \\to 0$:",
+      "promptLatex": "L = \\lim_{x \\to 0} \\frac{e^{2x} - 1 - 2x}{x^2}",
+      "steps": [
+        {
+          "title": "Bước 1: Kiểm tra dạng vô định",
+          "detail": "Thay $x = 0$ vào tử thức $e^0 - 1 - 0 = 0$ và mẫu thức $0^2 = 0$. Giới hạn có dạng vô định $\\frac{0}{0}$, đủ điều kiện áp dụng quy tắc L'Hôpital.",
+          "latex": "\\frac{e^{2\\cdot 0} - 1 - 0}{0^2} = \\frac{0}{0}"
+        },
+        {
+          "title": "Bước 2: Đạo hàm tử và mẫu lần thứ nhất",
+          "detail": "Lấy đạo hàm riêng biệt tử thức $(e^{2x} - 1 - 2x)' = 2e^{2x} - 2$ và mẫu thức $(x^2)' = 2x$, rồi rút gọn hệ số 2:",
+          "latex": "L = \\lim_{x \\to 0} \\frac{2e^{2x} - 2}{2x} = \\lim_{x \\to 0} \\frac{e^{2x} - 1}{x}"
+        },
+        {
+          "title": "Bước 3: Áp dụng L'Hôpital lần 2 (hoặc giới hạn cơ bản)",
+          "detail": "Biểu thức vẫn ở dạng $\\frac{0}{0}$. Tiếp tục đạo hàm tử thức $(e^{2x}-1)' = 2e^{2x}$ và mẫu thức $(x)' = 1$:",
+          "latex": "L = \\lim_{x \\to 0} \\frac{2e^{2x}}{1}"
+        },
+        {
+          "title": "Bước 4: Thay giá trị giới hạn và kết luận đáp án",
+          "detail": "Thay $x = 0$ vào hàm liên tục $2e^{2x}$, ta thu được kết quả cuối cùng:",
+          "latex": "L = 2e^{0} = 2"
+        }
+      ],
+      "finalAnswer": "L = 2",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "courseId": 1,
+      "chapterId": 2,
+      "type": "step",
+      "difficulty": "Cơ bản",
+      "topic": "Phương trình tiếp tuyến",
+      "prompt": "Viết phương trình tiếp tuyến của đồ thị hàm số $f(x) = 0.25x^3 - x + 1.5$ tại điểm có hoành độ $x_0 = 2$.",
+      "promptLatex": "f(x) = 0.25x^3 - x + 1.5, \\quad x_0 = 2",
+      "steps": [
+        {
+          "title": "Bước 1: Tính tung độ tiếp điểm y₀ = f(x₀)",
+          "detail": "Thay $x_0 = 2$ vào biểu thức hàm số để tìm tọa độ tiếp điểm $P_0(2, y_0)$:",
+          "latex": "y_0 = f(2) = 0.25 \\cdot 2^3 - 2 + 1.5 = 2 - 2 + 1.5 = 1.5"
+        },
+        {
+          "title": "Bước 2: Tìm đạo hàm f'(x)",
+          "detail": "Áp dụng quy tắc đạo hàm lũy thừa $(x^n)' = n x^{n-1}$ trên từng số hạng:",
+          "latex": "f'(x) = 0.75x^2 - 1"
+        },
+        {
+          "title": "Bước 3: Tính hệ số góc tiếp tuyến k = f'(2)",
+          "detail": "Thay $x_0 = 2$ vào đạo hàm để xác định độ dốc tiếp tuyến tại $P_0$:",
+          "latex": "k = f'(2) = 0.75 \\cdot 2^2 - 1 = 3 - 1 = 2"
+        },
+        {
+          "title": "Bước 4: Lập phương trình tiếp tuyến hoàn chỉnh",
+          "detail": "Thay $(x_0, y_0) = (2, 1.5)$ và $k = 2$ vào công thức $y - y_0 = k(x - x_0)$:",
+          "latex": "y = 2(x - 2) + 1.5 \\iff y = 2x - 2.5"
+        }
+      ],
+      "finalAnswer": "y = 2x - 2.5",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "courseId": 1,
+      "chapterId": 3,
+      "type": "step",
+      "difficulty": "Vận dụng",
+      "topic": "Tích phân từng phần",
+      "prompt": "Tính tích phân xác định sau bằng phương pháp tích phân từng phần:",
+      "promptLatex": "I = \\int_{0}^{1} x e^{x}\\,dx",
+      "steps": [
+        {
+          "title": "Bước 1: Đặt u và dv theo quy tắc ưu tiên Đa - Mũ",
+          "detail": "Chọn $u = x$ (đa thức) và $dv = e^x dx$ (hàm mũ) để sau khi vi phân bậc đa thức giảm đi:",
+          "latex": "\\begin{cases} u = x \\implies du = dx \\\\ dv = e^x dx \\implies v = e^x \\end{cases}"
+        },
+        {
+          "title": "Bước 2: Áp dụng công thức tích phân từng phần",
+          "detail": "Thay $u, v, du$ vào công thức $\\int_0^1 u\\,dv = \\left.uv\\right|_0^1 - \\int_0^1 v\\,du$:",
+          "latex": "I = \\left. x e^x \\right|_{0}^{1} - \\int_{0}^{1} e^x\\,dx"
+        },
+        {
+          "title": "Bước 3: Tính nguyên hàm còn lại và thế cận Newton-Leibniz",
+          "detail": "Nguyên hàm của $e^x$ là chính $e^x$. Thế cận trên $x=1$ và cận dưới $x=0$:",
+          "latex": "I = (1 \\cdot e^1 - 0 \\cdot e^0) - (e^1 - e^0) = e - (e - 1) = 1"
+        }
+      ],
+      "finalAnswer": "I = 1",
+      "status": "active"
     },
     {
       "id": 4,
-      "studentId": 13,
-      "assignmentId": 2,
-      "answerText": "Tính nhầm f'(2) = 3 nên phương trình tiếp tuyến bị sai hệ số góc.",
-      "score": 4.5,
-      "feedback": "Cần kiểm tra lại đạo hàm của 0.25x³ là 0.75x².",
-      "status": "graded",
-      "submittedAt": "2026-12-11T08:05:00Z"
+      "courseId": 2,
+      "chapterId": 4,
+      "type": "step",
+      "difficulty": "Vận dụng",
+      "topic": "Chuỗi lũy thừa",
+      "prompt": "Tìm bán kính hội tụ $R$ của chuỗi lũy thừa sau:",
+      "promptLatex": "\\sum_{n=1}^{\\infty} \\frac{x^n}{n \\cdot 2^n}",
+      "steps": [
+        {
+          "title": "Bước 1: Xác định hệ số tổng quát aₙ",
+          "detail": "Chuỗi có dạng $\\sum a_n x^n$ với hệ số dương:",
+          "latex": "a_n = \\frac{1}{n \\cdot 2^n}"
+        },
+        {
+          "title": "Bước 2: Tính giới hạn tỷ số D'Alembert",
+          "detail": "Xét giới hạn $\\rho = \\lim_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right|$:",
+          "latex": "\\rho = \\lim_{n \\to \\infty} \\frac{n \\cdot 2^n}{(n+1) \\cdot 2^{n+1}} = \\lim_{n \\to \\infty} \\frac{n}{2(n+1)} = \\frac{1}{2}"
+        },
+        {
+          "title": "Bước 3: Suy ra bán kính hội tụ R = 1/ρ",
+          "detail": "Nghịch đảo giá trị $\\rho$ vừa tìm được để kết luận bán kính hội tụ:",
+          "latex": "R = \\frac{1}{\\rho} = 2"
+        }
+      ],
+      "finalAnswer": "R = 2",
+      "status": "active"
     },
     {
       "id": 5,
-      "studentId": 14,
-      "assignmentId": 1,
-      "answerText": "Rút gọn (x² − 4)/(x − 2) = x + 2 → lim = 4.",
+      "courseId": 1,
+      "chapterId": 2,
+      "type": "mcq",
+      "difficulty": "Cơ bản",
+      "topic": "Đạo hàm hàm hợp",
+      "prompt": "Đạo hàm của hàm số $y = \\ln(x^2 + 1)$ tại điểm $x = 1$ bằng bao nhiêu?",
+      "promptLatex": "y = \\ln(x^2 + 1), \\quad y'(1) = ?",
+      "options": [
+        "0.5",
+        "1",
+        "2",
+        "ln(2)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ta có $y' = \\frac{2x}{x^2+1}$. Thay $x = 1$ được $y'(1) = \\frac{2}{1+1} = 1$.",
+      "correctRate": 86,
+      "status": "active"
+    },
+    {
+      "id": 6,
+      "courseId": 1,
+      "chapterId": 3,
+      "type": "mcq",
+      "difficulty": "Trung bình",
+      "topic": "Tích phân xác định",
+      "prompt": "Giá trị của tích phân xác định $\\int_{0}^{\\pi/2} \\cos(x)\\,dx$ là:",
+      "promptLatex": "\\int_{0}^{\\pi/2} \\cos(x)\\,dx",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "π / 2"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nguyên hàm của $\\cos x$ là $\\sin x$. Thế cận: $\\sin(\\pi/2) - \\sin(0) = 1 - 0 = 1$.",
+      "correctRate": 91,
+      "status": "active"
+    },
+    {
+      "id": 7,
+      "courseId": 2,
+      "chapterId": 4,
+      "type": "mcq",
+      "difficulty": "Trung bình",
+      "topic": "Khai triển Maclaurin",
+      "prompt": "Khai triển Maclaurin đến bậc 2 của hàm số $f(x) = e^x$ quanh $x_0 = 0$ là:",
+      "promptLatex": "e^x = P_2(x) + o(x^2)",
+      "options": [
+        "1 + x + x²/2",
+        "1 - x + x²/2",
+        "x + x²/2",
+        "1 + x + x²"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vì $f^{(k)}(0) = 1$ với mọi $k$, nên $P_2(x) = 1 + x + \\frac{x^2}{2!}$.",
+      "correctRate": 78,
+      "status": "active"
+    },
+    {
+      "id": 8,
+      "courseId": 2,
+      "chapterId": 4,
+      "type": "mcq",
+      "difficulty": "Vận dụng",
+      "topic": "Hội tụ chuỗi số p",
+      "prompt": "Chuỗi điều hòa suy rộng $\\sum_{n=1}^{\\infty} \\frac{1}{n^p}$ hội tụ khi và chỉ khi:",
+      "promptLatex": "\\sum_{n=1}^{\\infty} \\frac{1}{n^p}",
+      "options": [
+        "p >= 1",
+        "p > 1",
+        "0 < p < 1",
+        "p = 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Theo tiêu chuẩn tích phân Cauchy, chuỗi Riemann hội tụ khi và chỉ khi $p > 1$ (với $p = 1$ chuỗi điều hòa phân kỳ).",
+      "correctRate": 64,
+      "status": "active"
+    },
+    {
+      "id": 9,
+      "courseId": 1,
+      "chapterId": 1,
+      "type": "mcq",
+      "difficulty": "Cơ bản",
+      "topic": "Giới hạn số e",
+      "prompt": "Giá trị của giới hạn cơ bản $\\lim_{x \\to \\infty} \\left(1 + \\frac{1}{x}\\right)^x$ là:",
+      "promptLatex": "\\lim_{x \\to \\infty} \\left(1 + \\frac{1}{x}\\right)^x",
+      "options": [
+        "1",
+        "e",
+        "0",
+        "+∞"
+      ],
+      "correctIndex": 1,
+      "explanation": "Đây là định nghĩa chuẩn của hằng số Euler $e \\approx 2.71828$.",
+      "correctRate": 89,
+      "status": "active"
+    },
+    {
+      "id": 10,
+      "courseId": 1,
+      "chapterId": 3,
+      "type": "mcq",
+      "difficulty": "Khó",
+      "topic": "Đạo hàm tích phân cận biến thiên",
+      "prompt": "Cho $F(x) = \\int_{0}^{x^2} \\sin(t)\\,dt$. Đạo hàm $F'(x)$ bằng biểu thức nào?",
+      "promptLatex": "F(x) = \\int_{0}^{x^2} \\sin(t)\\,dt \\implies F'(x) = ?",
+      "options": [
+        "sin(x²)",
+        "2x · sin(x²)",
+        "2x · cos(x²)",
+        "-cos(x²)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Theo định lý cơ bản của Giải tích kết hợp đạo hàm hàm hợp: $F'(x) = \\sin(x^2) \\cdot (x^2)' = 2x \\sin(x^2)$.",
+      "correctRate": 48,
+      "status": "active"
+    },
+    {
+      "id": 11,
+      "courseId": 1,
+      "chapterId": 1,
+      "type": "mcq",
+      "difficulty": "Cơ bản",
+      "topic": "Giới hạn lượng giác",
+      "prompt": "Tính giá trị của giới hạn $\\lim_{x \\to 0} \\frac{\\sin(3x)}{\\tan(2x)}$:",
+      "promptLatex": "\\lim_{x \\to 0} \\frac{\\sin(3x)}{\\tan(2x)}",
+      "options": [
+        "2 / 3",
+        "3 / 2",
+        "1",
+        "0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dùng vô cùng bé tương đương khi $x \\to 0$: $\\sin(3x) \\sim 3x$ và $\\tan(2x) \\sim 2x$, suy ra giới hạn bằng $\\frac{3}{2}$.",
+      "correctRate": 88,
+      "status": "active"
+    },
+    {
+      "id": 12,
+      "courseId": 1,
+      "chapterId": 1,
+      "type": "mcq",
+      "difficulty": "Trung bình",
+      "topic": "Giới hạn vô cùng bé",
+      "prompt": "Giới hạn $\\lim_{x \\to 0} \\frac{1 - \\cos(2x)}{x^2}$ có kết quả bằng:",
+      "promptLatex": "\\lim_{x \\to 0} \\frac{1 - \\cos(2x)}{x^2}",
+      "options": [
+        "1",
+        "2",
+        "0.5",
+        "4"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ta có $1 - \\cos(2x) = 2\\sin^2(x) \\sim 2x^2$ khi $x \\to 0$, do đó tỷ số tiến về $2$.",
+      "correctRate": 79,
+      "status": "active"
+    },
+    {
+      "id": 13,
+      "courseId": 1,
+      "chapterId": 1,
+      "type": "mcq",
+      "difficulty": "Trung bình",
+      "topic": "Hàm số liên tục",
+      "prompt": "Tìm tham số $m$ để hàm số $f(x) = \\frac{x^2 - 4}{x - 2}$ (khi $x \\neq 2$) và $f(2) = m$ liên tục tại $x = 2$:",
+      "promptLatex": "f(x) = \\begin{cases} \\frac{x^2-4}{x-2}, & x \\neq 2 \\\\ m, & x = 2 \\end{cases}",
+      "options": [
+        "m = 2",
+        "m = 4",
+        "m = 0",
+        "m = -4"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ta có $\\lim_{x \\to 2} \\frac{(x-2)(x+2)}{x-2} = \\lim_{x \\to 2}(x+2) = 4$. Để hàm liên tục tại $x=2$ thì $m = 4$.",
+      "correctRate": 85,
+      "status": "active"
+    },
+    {
+      "id": 14,
+      "courseId": 1,
+      "chapterId": 1,
+      "type": "mcq",
+      "difficulty": "Vận dụng",
+      "topic": "Quy tắc L'Hôpital",
+      "prompt": "Bằng quy tắc L'Hôpital, giới hạn $\\lim_{x \\to 0} \\frac{e^x - e^{-x} - 2x}{x - \\sin x}$ bằng:",
+      "promptLatex": "\\lim_{x \\to 0} \\frac{e^x - e^{-x} - 2x}{x - \\sin x}",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2,
+      "explanation": "Khai triển bậc 3: tử số $(1+x+\\frac{x^2}{2}+\\frac{x^3}{6}) - (1-x+\\frac{x^2}{2}-\\frac{x^3}{6}) - 2x = \\frac{x^3}{3}$, mẫu số $x - (x - \\frac{x^3}{6}) = \\frac{x^3}{6}$. Tỷ số tiến tới $2$.",
+      "correctRate": 54,
+      "status": "active"
+    },
+    {
+      "id": 15,
+      "courseId": 1,
+      "chapterId": 2,
+      "type": "mcq",
+      "difficulty": "Cơ bản",
+      "topic": "Đạo hàm tích & mũ",
+      "prompt": "Đạo hàm cấp một của hàm số $f(x) = x^2 e^x$ tại $x = 1$ bằng:",
+      "promptLatex": "f(x) = x^2 e^x \\implies f'(1) = ?",
+      "options": [
+        "e",
+        "2e",
+        "3e",
+        "e²"
+      ],
+      "correctIndex": 2,
+      "explanation": "Áp dụng $(uv)' = u'v + uv'$: $f'(x) = 2x e^x + x^2 e^x = (x^2 + 2x)e^x$. Tại $x = 1$, $f'(1) = 3e$.",
+      "correctRate": 84,
+      "status": "active"
+    },
+    {
+      "id": 16,
+      "courseId": 1,
+      "chapterId": 2,
+      "type": "mcq",
+      "difficulty": "Cơ bản",
+      "topic": "Phương trình tiếp tuyến",
+      "prompt": "Hệ số góc tiếp tuyến của đồ thị hàm số $y = x^3 - 3x + 1$ tại điểm có hoành độ $x_0 = 2$ là:",
+      "promptLatex": "y = x^3 - 3x + 1, \\quad k = y'(2) = ?",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "12"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ta có $y' = 3x^2 - 3$. Thay $x_0 = 2$ thu được $k = 3 \\cdot 4 - 3 = 9$.",
+      "correctRate": 90,
+      "status": "active"
+    },
+    {
+      "id": 17,
+      "courseId": 1,
+      "chapterId": 2,
+      "type": "mcq",
+      "difficulty": "Trung bình",
+      "topic": "Vi phân cấp một",
+      "prompt": "Vi phân $dy$ của hàm số $y = \\arctan(2x)$ được xác định bởi công thức:",
+      "promptLatex": "y = \\arctan(2x) \\implies dy = ?",
+      "options": [
+        "2 dx / (1 + 4x²)",
+        "dx / (1 + 2x²)",
+        "2 dx / (1 + x²)",
+        "-2 dx / (1 + 4x²)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Áp dụng $(\\arctan u)' = \\frac{u'}{1+u^2}$ với $u = 2x$, ta có $dy = \\frac{2}{1 + 4x^2}\\,dx$.",
+      "correctRate": 76,
+      "status": "active"
+    },
+    {
+      "id": 18,
+      "courseId": 1,
+      "chapterId": 2,
+      "type": "mcq",
+      "difficulty": "Trung bình",
+      "topic": "Cực trị hàm một biến",
+      "prompt": "Hàm số $f(x) = x^3 - 3x^2 + 4$ đạt cực tiểu địa phương tại điểm nào sau đây?",
+      "promptLatex": "f(x) = x^3 - 3x^2 + 4",
+      "options": [
+        "x = 0",
+        "x = 1",
+        "x = 2",
+        "x = -2"
+      ],
+      "correctIndex": 2,
+      "explanation": "Giải $f'(x) = 3x^2 - 6x = 0 \\implies x = 0$ hoặc $x = 2$. Vì $f''(x) = 6x - 6$ nên $f''(2) = 6 > 0$, hàm đạt cực tiểu tại $x = 2$.",
+      "correctRate": 82,
+      "status": "active"
+    },
+    {
+      "id": 19,
+      "courseId": 1,
+      "chapterId": 2,
+      "type": "mcq",
+      "difficulty": "Vận dụng",
+      "topic": "Đạo hàm cấp cao",
+      "prompt": "Đạo hàm cấp hai $y''(0)$ của hàm số $y = \\ln(1 + 3x)$ có giá trị bằng:",
+      "promptLatex": "y = \\ln(1 + 3x) \\implies y''(0) = ?",
+      "options": [
+        "3",
+        "-3",
+        "-9",
+        "9"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ta có $y' = \\frac{3}{1+3x}$ và $y'' = \\frac{-9}{(1+3x)^2}$. Thay $x = 0$ được $y''(0) = -9$.",
+      "correctRate": 71,
+      "status": "active"
+    },
+    {
+      "id": 20,
+      "courseId": 1,
+      "chapterId": 3,
+      "type": "mcq",
+      "difficulty": "Cơ bản",
+      "topic": "Tích phân đổi biến",
+      "prompt": "Tính tích phân xác định $I = \\int_{0}^{1} 2x e^{x^2}\\,dx$:",
+      "promptLatex": "I = \\int_{0}^{1} 2x e^{x^2}\\,dx",
+      "options": [
+        "e",
+        "e - 1",
+        "e + 1",
+        "2e - 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Đặt $u = x^2 \\implies du = 2x\\,dx$. Khi đó $I = \\int_{0}^{1} e^u\\,du = e^1 - e^0 = e - 1$.",
+      "correctRate": 87,
+      "status": "active"
+    },
+    {
+      "id": 21,
+      "courseId": 1,
+      "chapterId": 3,
+      "type": "mcq",
+      "difficulty": "Trung bình",
+      "topic": "Tích phân từng phần",
+      "prompt": "Giá trị của tích phân xác định $I = \\int_{1}^{e} \\ln(x)\\,dx$ bằng:",
+      "promptLatex": "I = \\int_{1}^{e} \\ln(x)\\,dx",
+      "options": [
+        "0",
+        "1",
+        "e - 1",
+        "e"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nguyên hàm của $\\ln x$ là $x\\ln x - x$. Thế cận từ $1$ đến $e$: $(e\\cdot 1 - e) - (0 - 1) = 1$.",
+      "correctRate": 74,
+      "status": "active"
+    },
+    {
+      "id": 22,
+      "courseId": 1,
+      "chapterId": 3,
+      "type": "mcq",
+      "difficulty": "Trung bình",
+      "topic": "Tích phân hàm lẻ trên đoạn đối xứng",
+      "prompt": "Giá trị của tích phân $I = \\int_{-2}^{2} x^3 \\cos(x)\\,dx$ bằng:",
+      "promptLatex": "I = \\int_{-2}^{2} x^3 \\cos(x)\\,dx",
+      "options": [
+        "0",
+        "4",
+        "2 sin(2)",
+        "8 cos(2)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hàm dưới dấu tích phân $g(x) = x^3 \\cos(x)$ là hàm lẻ liên tục trên đoạn đối xứng $[-2, 2]$, nên tích phân bằng $0$.",
+      "correctRate": 83,
+      "status": "active"
+    },
+    {
+      "id": 23,
+      "courseId": 1,
+      "chapterId": 3,
+      "type": "mcq",
+      "difficulty": "Vận dụng",
+      "topic": "Diện tích hình phẳng",
+      "prompt": "Diện tích hình phẳng giới hạn bởi đường parabol $y = x^2$ và đường thẳng $y = x$ trên đoạn $[0, 1]$ là:",
+      "promptLatex": "S = \\int_{0}^{1} |x - x^2|\\,dx",
+      "options": [
+        "1 / 2",
+        "1 / 3",
+        "1 / 6",
+        "2 / 3"
+      ],
+      "correctIndex": 2,
+      "explanation": "Trên $[0, 1]$, $x \\ge x^2$ nên $S = \\int_0^1 (x - x^2)\\,dx = \\left[\\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^1 = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6}$.",
+      "correctRate": 77,
+      "status": "active"
+    },
+    {
+      "id": 24,
+      "courseId": 1,
+      "chapterId": 3,
+      "type": "mcq",
+      "difficulty": "Khó",
+      "topic": "Tích phân suy rộng loại 1",
+      "prompt": "Giá trị của tích phân suy rộng $I = \\int_{1}^{+\\infty} \\frac{dx}{x^2}$ là:",
+      "promptLatex": "I = \\int_{1}^{+\\infty} \\frac{dx}{x^2}",
+      "options": [
+        "0.5",
+        "1",
+        "2",
+        "Phân kỳ (+∞)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ta có $\\lim_{b \\to +\\infty} \\left[-\\frac{1}{x}\\right]_1^b = \\lim_{b \\to +\\infty}\\left(1 - \\frac{1}{b}\\right) = 1$.",
+      "correctRate": 68,
+      "status": "active"
+    },
+    {
+      "id": 25,
+      "courseId": 2,
+      "chapterId": 4,
+      "type": "mcq",
+      "difficulty": "Cơ bản",
+      "topic": "Tổng chuỗi hình học",
+      "prompt": "Tổng của chuỗi cấp số nhân lùi vô hạn $\\sum_{n=0}^{\\infty} \\frac{1}{2^n}$ bằng:",
+      "promptLatex": "S = \\sum_{n=0}^{\\infty} \\left(\\frac{1}{2}\\right)^n",
+      "options": [
+        "1",
+        "1.5",
+        "2",
+        "4"
+      ],
+      "correctIndex": 2,
+      "explanation": "Áp dụng công thức tổng chuỗi hình học với $q = \\frac{1}{2}$ ($|q| < 1$): $S = \\frac{1}{1 - 1/2} = 2$.",
+      "correctRate": 91,
+      "status": "active"
+    },
+    {
+      "id": 26,
+      "courseId": 2,
+      "chapterId": 4,
+      "type": "mcq",
+      "difficulty": "Cơ bản",
+      "topic": "Điều kiện cần của chuỗi hội tụ",
+      "prompt": "Khẳng định nào đúng về chuỗi số $\\sum_{n=1}^{\\infty} \\frac{n}{2n + 1}$?",
+      "promptLatex": "\\sum_{n=1}^{\\infty} \\frac{n}{2n + 1}",
+      "options": [
+        "Hội tụ về 1/2",
+        "Phân kỳ vì số hạng tổng quát không tiến về 0",
+        "Hội tụ tuyệt đối theo D'Alembert",
+        "Bán hội tụ theo Leibniz"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ta có $\\lim_{n \\to \\infty} a_n = \\frac{1}{2} \\neq 0$, vi phạm điều kiện cần nên chuỗi phân kỳ.",
+      "correctRate": 85,
+      "status": "active"
+    },
+    {
+      "id": 27,
+      "courseId": 2,
+      "chapterId": 4,
+      "type": "mcq",
+      "difficulty": "Trung bình",
+      "topic": "Tiêu chuẩn D'Alembert",
+      "prompt": "Xét chuỗi số dương $\\sum_{n=1}^{\\infty} \\frac{3^n}{n!}$. Giới hạn tỷ số $D = \\lim_{n \\to \\infty} \\frac{a_{n+1}}{a_n}$ bằng:",
+      "promptLatex": "a_n = \\frac{3^n}{n!}, \\quad D = \\lim_{n \\to \\infty} \\frac{a_{n+1}}{a_n}",
+      "options": [
+        "D = 0 (Chuỗi hội tụ)",
+        "D = 3 (Chuỗi phân kỳ)",
+        "D = 1/3 (Chuỗi hội tụ)",
+        "D = 1 (Chưa kết luận)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ta có $\\frac{a_{n+1}}{a_n} = \\frac{3}{n+1} \\to 0 < 1$ khi $n \\to \\infty$, nên chuỗi hội tụ rất nhanh.",
+      "correctRate": 80,
+      "status": "active"
+    },
+    {
+      "id": 28,
+      "courseId": 2,
+      "chapterId": 4,
+      "type": "mcq",
+      "difficulty": "Trung bình",
+      "topic": "Tiêu chuẩn căn Cauchy",
+      "prompt": "Với chuỗi $\\sum_{n=1}^{\\infty} \\left(\\frac{2n + 1}{3n + 2}\\right)^n$, giới hạn căn thức $C = \\lim_{n \\to \\infty} \\sqrt[n]{a_n}$ bằng:",
+      "promptLatex": "C = \\lim_{n \\to \\infty} \\sqrt[n]{\\left(\\frac{2n+1}{3n+2}\\right)^n}",
+      "options": [
+        "2 / 3 (Hội tụ)",
+        "3 / 2 (Phân kỳ)",
+        "1 (Chưa kết luận)",
+        "0 (Hội tụ)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ta có $\\sqrt[n]{a_n} = \\frac{2n+1}{3n+2} \\to \\frac{2}{3} < 1$, theo tiêu chuẩn Cauchy chuỗi đã cho hội tụ.",
+      "correctRate": 79,
+      "status": "active"
+    },
+    {
+      "id": 29,
+      "courseId": 2,
+      "chapterId": 4,
+      "type": "mcq",
+      "difficulty": "Trung bình",
+      "topic": "Chuỗi đan dấu Leibniz",
+      "prompt": "Chuỗi đan dấu điều hòa $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n}$ có tính chất hội tụ nào?",
+      "promptLatex": "\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n} = 1 - \\frac{1}{2} + \\frac{1}{3} - \\cdots",
+      "options": [
+        "Hội tụ tuyệt đối",
+        "Bán hội tụ (hội tụ có điều kiện)",
+        "Phân kỳ ra vô cùng",
+        "Dao động không có giới hạn"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chuỗi hội tụ theo tiêu chuẩn Leibniz (về $\\ln 2$), nhưng chuỗi trị tuyệt đối $\\sum \\frac{1}{n}$ phân kỳ nên đây là chuỗi bán hội tụ.",
+      "correctRate": 72,
+      "status": "active"
+    },
+    {
+      "id": 30,
+      "courseId": 2,
+      "chapterId": 4,
+      "type": "mcq",
+      "difficulty": "Trung bình",
+      "topic": "Bán kính hội tụ chuỗi lũy thừa",
+      "prompt": "Bán kính hội tụ $R$ của chuỗi lũy thừa $\\sum_{n=1}^{\\infty} \\frac{x^n}{3^n}$ bằng:",
+      "promptLatex": "\\sum_{n=1}^{\\infty} \\frac{x^n}{3^n}",
+      "options": [
+        "R = 1/3",
+        "R = 1",
+        "R = 3",
+        "R = +∞"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hệ số $a_n = 3^{-n}$ có $\\rho = \\lim_{n \\to \\infty} \\sqrt[n]{|a_n|} = \\frac{1}{3} \\implies R = \\frac{1}{\\rho} = 3$.",
+      "correctRate": 84,
+      "status": "active"
+    },
+    {
+      "id": 31,
+      "courseId": 2,
+      "chapterId": 4,
+      "type": "mcq",
+      "difficulty": "Cơ bản",
+      "topic": "Khai triển Maclaurin hàm lượng giác",
+      "prompt": "Hai số hạng khác 0 đầu tiên trong khai triển Maclaurin của hàm số $f(x) = \\sin(x)$ quanh $x = 0$ là:",
+      "promptLatex": "\\sin(x) = P_3(x) + o(x^4)",
+      "options": [
+        "x - x³ / 6",
+        "1 - x² / 2",
+        "x + x³ / 6",
+        "x - x² / 2"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hàm $\\sin x$ là hàm lẻ nên chỉ chứa lũy thừa lẻ đan dấu: $\\sin x = x - \\frac{x^3}{3!} + o(x^4) = x - \\frac{x^3}{6} + o(x^4)$.",
+      "correctRate": 88,
+      "status": "active"
+    },
+    {
+      "id": 32,
+      "courseId": 2,
+      "chapterId": 4,
+      "type": "mcq",
+      "difficulty": "Trung bình",
+      "topic": "Khai triển Maclaurin hàm logarit",
+      "prompt": "Khai triển Maclaurin đến bậc 3 của hàm số $f(x) = \\ln(1 + x)$ với $|x| < 1$ là:",
+      "promptLatex": "\\ln(1 + x) = P_3(x) + o(x^3)",
+      "options": [
+        "x - x²/2 + x³/3",
+        "x + x²/2 + x³/3",
+        "1 + x - x²/2",
+        "x - x²/2! + x³/3!"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lấy tích phân từng số hạng chuỗi $\\frac{1}{1+t} = 1 - t + t^2 - \\cdots$ từ $0$ đến $x$ được $x - \\frac{x^2}{2} + \\frac{x^3}{3}$.",
+      "correctRate": 67,
+      "status": "active"
+    },
+    {
+      "id": 33,
+      "courseId": 2,
+      "chapterId": 4,
+      "type": "mcq",
+      "difficulty": "Vận dụng",
+      "topic": "Khai triển chuỗi phân thức",
+      "prompt": "Miền hội tụ của khai triển chuỗi Maclaurin $\\frac{1}{1 - 2x} = \\sum_{n=0}^{\\infty} 2^n x^n$ là:",
+      "promptLatex": "\\frac{1}{1 - 2x} = 1 + 2x + 4x^2 + \\cdots",
+      "options": [
+        "(-1/2, 1/2)",
+        "[-1/2, 1/2]",
+        "(-2, 2)",
+        "(-1, 1)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chuỗi cấp số nhân hội tụ khi và chỉ khi $|2x| < 1 \\iff x \\in (-\\frac{1}{2}, \\frac{1}{2})$.",
+      "correctRate": 73,
+      "status": "active"
+    },
+    {
+      "id": 34,
+      "courseId": 2,
+      "chapterId": 5,
+      "type": "mcq",
+      "difficulty": "Khó",
+      "topic": "Xấp xỉ tích phân bằng chuỗi Maclaurin",
+      "prompt": "Khai triển dưới dấu tích phân của $\\int_{0}^{x} e^{-t^2}\\,dt$ đến số hạng bậc 3 là:",
+      "promptLatex": "\\int_{0}^{x} e^{-t^2}\\,dt = P_3(x) + o(x^4)",
+      "options": [
+        "x - x³ / 3",
+        "x - x³ / 6",
+        "1 - x² + x⁴ / 2",
+        "x + x³ / 3"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vì $e^{-t^2} = 1 - t^2 + o(t^3)$, lấy tích phân từ $0$ đến $x$ thu được $x - \\frac{x^3}{3} + o(x^4)$.",
+      "correctRate": 56,
+      "status": "active"
+    }
+  ],
+  "submissions": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "studentName": "Nguyễn Mạnh Cường",
+      "studentEmail": "241001@e.tlu.edu.vn",
+      "courseId": 1,
+      "targetType": "assignment",
+      "targetId": 1,
+      "targetTitle": "Bài tập tuần 4: Tiếp tuyến, Quy tắc L'Hôpital & Cực trị",
+      "submittedAt": "2026-12-12T15:20:00Z",
+      "score": 9,
+      "maxScore": 10,
+      "tabSwitches": 0,
+      "essayAnswer": "Em áp dụng quy tắc L'Hôpital hai lần cho câu 1 được L = 2; câu 2 tính f(2)=1.5, f'(2)=2 suy ra tiếp tuyến y = 2x - 2.5.",
+      "feedback": "Trình bày biến đổi giới hạn rất chặt chẽ, nhớ ghi rõ điều kiện khả vi lân cận x=0.",
+      "weakWarning": false,
+      "status": "completed"
+    },
+    {
+      "id": 2,
+      "studentId": 2,
+      "studentName": "Đỗ Minh Châu",
+      "studentEmail": "241008@e.tlu.edu.vn",
+      "courseId": 1,
+      "targetType": "assignment",
+      "targetId": 1,
+      "targetTitle": "Bài tập tuần 4: Tiếp tuyến, Quy tắc L'Hôpital & Cực trị",
+      "submittedAt": "2026-12-13T10:45:00Z",
       "score": null,
+      "maxScore": 10,
+      "tabSwitches": 0,
+      "essayAnswer": "Câu 1: Đạo hàm tử và mẫu được (2e^2x - 2)/2x, thay x=0 em chưa khử hết dạng 0/0. Câu 2: f'(x) = 0.75x^2 - 1 nên k = 2.",
       "feedback": "",
-      "status": "pending",
-      "submittedAt": "2026-12-11T11:30:00Z"
+      "weakWarning": true,
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "studentId": 1,
+      "studentName": "Nguyễn Mạnh Cường",
+      "studentEmail": "241001@e.tlu.edu.vn",
+      "courseId": 1,
+      "targetType": "exam",
+      "targetId": 1,
+      "targetTitle": "Đề kiểm tra Giữa kỳ Giải tích 1 (45 phút)",
+      "submittedAt": "2026-12-13T09:10:00Z",
+      "score": 8,
+      "maxScore": 10,
+      "tabSwitches": 1,
+      "essayAnswer": "Hoàn thành 4/5 câu trắc nghiệm chính xác trong 28 phút.",
+      "feedback": "Kết quả tốt, cần ôn thêm đạo hàm của tích phân cận biến thiên.",
+      "weakWarning": false,
+      "status": "completed"
+    },
+    {
+      "id": 4,
+      "studentId": 2,
+      "studentName": "Đỗ Minh Châu",
+      "studentEmail": "241008@e.tlu.edu.vn",
+      "courseId": 1,
+      "targetType": "exam",
+      "targetId": 1,
+      "targetTitle": "Đề kiểm tra Giữa kỳ Giải tích 1 (45 phút)",
+      "submittedAt": "2026-12-13T09:42:00Z",
+      "score": 4,
+      "maxScore": 10,
+      "tabSwitches": 2,
+      "essayAnswer": "Đạt 2/5 câu trắc nghiệm.",
+      "feedback": "Cảnh báo học vụ: Điểm dưới 5.0, cần ôn lại Chương 2 và làm bộ Flashcards Đạo hàm.",
+      "weakWarning": true,
+      "status": "completed"
     }
   ],
   "users": [
-    { "id": 1, "fullName": "Từ Thị Trà My", "email": "admin@calculuslab.edu.vn", "role": "admin", "status": "active" },
-    { "id": 2, "fullName": "Doãn Tuấn Anh", "email": "lecturer@calculuslab.edu.vn", "role": "lecturer", "status": "active" },
-    { "id": 10, "fullName": "Nguyễn Mạnh Cường", "email": "student@calculuslab.edu.vn", "role": "student", "status": "active" },
-    { "id": 11, "fullName": "Lê Minh Hoàng", "email": "241002@e.tlu.edu.vn", "role": "student", "status": "active" },
-    { "id": 12, "fullName": "Phạm Thu Hà", "email": "241003@e.tlu.edu.vn", "role": "student", "status": "active" },
-    { "id": 13, "fullName": "Trần Quốc Bảo", "email": "241004@e.tlu.edu.vn", "role": "student", "status": "active" },
-    { "id": 14, "fullName": "Vũ Ngọc Ánh", "email": "241005@e.tlu.edu.vn", "role": "student", "status": "active" }
+    {
+      "id": 1,
+      "code": "241001",
+      "fullName": "Nguyễn Mạnh Cường",
+      "email": "241001@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT1",
+      "streakDays": 12,
+      "xp": 1480,
+      "avgScore": 8.6,
+      "completedLessonIds": [
+        1,
+        2
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "indigo",
+      "equippedFrame": "frame-indigo-energy",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-limit-conqueror",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "frame-indigo-energy",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default",
+        "title-limit-conqueror"
+      ],
+      "xpHistory": [
+        {
+          "id": 1,
+          "title": "Hoàn thành Bài giảng Đạo hàm & Tiếp tuyến",
+          "delta": 120,
+          "balanceAfter": 1780,
+          "type": "earn",
+          "createdAt": "2026-12-12T10:30:00Z"
+        },
+        {
+          "id": 2,
+          "title": "Đổi thưởng: Vòng Tím Indigo Năng Lượng",
+          "delta": -300,
+          "balanceAfter": 1480,
+          "type": "spend",
+          "createdAt": "2026-12-13T16:40:00Z"
+        }
+      ],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-05T08:00:00Z",
+      "classSection": "66CNTT1 - Giải tích 1",
+      "courseId": 1,
+      "progressPercent": 86,
+      "completedExamsCount": 3,
+      "academicStatus": "Xuất sắc"
+    },
+    {
+      "id": 2,
+      "code": "241008",
+      "fullName": "Đỗ Minh Châu",
+      "email": "241008@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT1",
+      "streakDays": 3,
+      "xp": 520,
+      "avgScore": 4.5,
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "parabola",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": true,
+      "status": "active",
+      "createdAt": "2026-09-05T08:15:00Z",
+      "classSection": "66CNTT1 - Giải tích 1",
+      "courseId": 1,
+      "progressPercent": 42,
+      "completedExamsCount": 1,
+      "academicStatus": "Cần hỗ trợ"
+    },
+    {
+      "id": 3,
+      "code": "GV0102",
+      "fullName": "TS. Doãn Tuấn Anh",
+      "email": "gv.tuananh@tlu.edu.vn",
+      "password": "Password123!",
+      "role": "lecturer",
+      "department": "Bộ môn Toán ứng dụng - ĐH Thủy Lợi",
+      "className": "66CNTT1 · 66CNTT2 · 66KTPM1 · 66HTTT1",
+      "streakDays": 28,
+      "xp": 3200,
+      "avgScore": null,
+      "avatarType": "preset",
+      "avatarValue": "integral",
+      "equippedFrame": "frame-golden-integral",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-integral-architect",
+      "equippedEffect": "effect-formula-confetti",
+      "ownedRewards": [
+        "frame-default",
+        "frame-golden-integral",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default",
+        "title-integral-architect",
+        "effect-formula-confetti"
+      ],
+      "xpHistory": [],
+      "status": "active",
+      "createdAt": "2026-08-20T07:30:00Z"
+    },
+    {
+      "id": 4,
+      "code": "ADM001",
+      "fullName": "Từ Thị Trà My",
+      "email": "admin.tramy@tlu.edu.vn",
+      "password": "Password123!",
+      "role": "admin",
+      "department": "Trung tâm Quản trị Học liệu Số",
+      "className": "Hệ thống CalculusLab",
+      "streakDays": 45,
+      "xp": 5000,
+      "avgScore": null,
+      "avatarType": "preset",
+      "avatarValue": "astronaut",
+      "equippedFrame": "frame-calculus-scholar",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "effect-formula-confetti",
+      "ownedRewards": [
+        "frame-default",
+        "frame-calculus-scholar",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default",
+        "title-derivative-master",
+        "effect-formula-confetti"
+      ],
+      "xpHistory": [],
+      "status": "active",
+      "createdAt": "2026-08-01T07:00:00Z"
+    },
+    {
+      "id": 5,
+      "code": "GV0199",
+      "fullName": "ThS. Lê Hoàng Nam",
+      "email": "gv.hoangnam@tlu.edu.vn",
+      "password": "Password123!",
+      "role": "lecturer",
+      "department": "Bộ môn Toán Giải tích",
+      "className": "Chờ phân lớp",
+      "streakDays": 0,
+      "xp": 0,
+      "avgScore": null,
+      "avatarType": "initials",
+      "avatarValue": "teal",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "status": "pending",
+      "createdAt": "2026-12-13T11:00:00Z"
+    },
+    {
+      "id": 6,
+      "code": "241099",
+      "fullName": "Phạm Quốc Bảo",
+      "email": "240999@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT2",
+      "streakDays": 0,
+      "xp": 120,
+      "avgScore": 5.2,
+      "avatarType": "initials",
+      "avatarValue": "slate",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "status": "disabled",
+      "rejectReason": "Bảo lưu học kỳ 1 năm học 2026-2027 theo đơn xác nhận của Khoa.",
+      "createdAt": "2026-09-06T09:00:00Z",
+      "classSection": "66CNTT2 - Giải tích 1",
+      "courseId": 1,
+      "progressPercent": 25,
+      "completedExamsCount": 0,
+      "academicStatus": "Cần hỗ trợ"
+    },
+    {
+      "id": 7,
+      "code": "241015",
+      "fullName": "Lê Thu Hà",
+      "email": "241015@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT1",
+      "streakDays": 19,
+      "xp": 2150,
+      "avgScore": 9.2,
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "avatarType": "preset",
+      "avatarValue": "infinity",
+      "equippedFrame": "frame-taylor-legend",
+      "equippedTheme": "theme-violet",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-integral-architect",
+      "equippedEffect": "effect-formula-confetti",
+      "ownedRewards": [
+        "frame-default",
+        "frame-taylor-legend",
+        "theme-indigo",
+        "theme-violet",
+        "pattern-clean",
+        "skin-default",
+        "title-integral-architect",
+        "effect-formula-confetti"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-05T08:20:00Z",
+      "classSection": "66CNTT1 - Giải tích 1",
+      "courseId": 1,
+      "progressPercent": 95,
+      "completedExamsCount": 4,
+      "academicStatus": "Xuất sắc"
+    },
+    {
+      "id": 8,
+      "code": "241022",
+      "fullName": "Trần Hoàng Minh",
+      "email": "241022@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT1",
+      "streakDays": 9,
+      "xp": 1190,
+      "avgScore": 7.9,
+      "completedLessonIds": [
+        1,
+        2
+      ],
+      "masteredFlashcardIds": [
+        1,
+        3
+      ],
+      "avatarType": "preset",
+      "avatarValue": "robot",
+      "equippedFrame": "frame-neon-cyber",
+      "equippedTheme": "theme-teal",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "frame-neon-cyber",
+        "theme-indigo",
+        "theme-teal",
+        "pattern-clean",
+        "skin-default",
+        "title-derivative-master"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-05T08:25:00Z",
+      "classSection": "66CNTT1 - Giải tích 1",
+      "courseId": 1,
+      "progressPercent": 78,
+      "completedExamsCount": 3,
+      "academicStatus": "Đạt"
+    },
+    {
+      "id": 9,
+      "code": "241002",
+      "fullName": "Phạm Minh Tuấn",
+      "email": "241002@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT1",
+      "classSection": "66CNTT1 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 13,
+      "xp": 1701,
+      "progressPercent": 76,
+      "avgScore": 7.4,
+      "completedExamsCount": 2,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "preset",
+      "avatarValue": "integral",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 10,
+      "code": "241003",
+      "fullName": "Vũ Ngọc Ánh",
+      "email": "241003@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT1",
+      "classSection": "66CNTT1 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 15,
+      "xp": 2039,
+      "progressPercent": 91,
+      "avgScore": 8.9,
+      "completedExamsCount": 4,
+      "academicStatus": "Xuất sắc",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "teal",
+      "equippedFrame": "frame-golden-integral",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 11,
+      "code": "241004",
+      "fullName": "Hoàng Gia Huy",
+      "email": "241004@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT1",
+      "classSection": "66CNTT1 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 11,
+      "xp": 1530,
+      "progressPercent": 68,
+      "avgScore": 6.8,
+      "completedExamsCount": 2,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "parabola",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 12,
+      "code": "241005",
+      "fullName": "Nguyễn Thùy Linh",
+      "email": "241005@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT1",
+      "classSection": "66CNTT1 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 14,
+      "xp": 1895,
+      "progressPercent": 84,
+      "avgScore": 8.5,
+      "completedExamsCount": 3,
+      "academicStatus": "Xuất sắc",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "rose",
+      "equippedFrame": "frame-indigo-energy",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 13,
+      "code": "241006",
+      "fullName": "Đặng Quốc Khánh",
+      "email": "241006@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT1",
+      "classSection": "66CNTT1 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 8,
+      "xp": 1080,
+      "progressPercent": 48,
+      "avgScore": 4.8,
+      "completedExamsCount": 1,
+      "academicStatus": "Cần hỗ trợ",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "sigma",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": true,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 14,
+      "code": "241007",
+      "fullName": "Bùi Phương Thảo",
+      "email": "241007@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT1",
+      "classSection": "66CNTT1 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 12,
+      "xp": 1638,
+      "progressPercent": 73,
+      "avgScore": 7.2,
+      "completedExamsCount": 3,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "initials",
+      "avatarValue": "violet",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 15,
+      "code": "241009",
+      "fullName": "Trịnh Đức Anh",
+      "email": "241009@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT1",
+      "classSection": "66CNTT1 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 11,
+      "xp": 1463,
+      "progressPercent": 65,
+      "avgScore": 6.5,
+      "completedExamsCount": 2,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "robot",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 16,
+      "code": "241010",
+      "fullName": "Lý Thanh Trúc",
+      "email": "241010@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT1",
+      "classSection": "66CNTT1 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 15,
+      "xp": 1976,
+      "progressPercent": 88,
+      "avgScore": 8.7,
+      "completedExamsCount": 3,
+      "academicStatus": "Xuất sắc",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "teal",
+      "equippedFrame": "frame-golden-integral",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 17,
+      "code": "241101",
+      "fullName": "Nguyễn Hải Đăng",
+      "email": "241101@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT2",
+      "classSection": "66CNTT2 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 15,
+      "xp": 1998,
+      "progressPercent": 89,
+      "avgScore": 8.8,
+      "completedExamsCount": 4,
+      "academicStatus": "Xuất sắc",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "preset",
+      "avatarValue": "owl",
+      "equippedFrame": "frame-neon-cyber",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 18,
+      "code": "241102",
+      "fullName": "Trần Khánh Vy",
+      "email": "241102@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT2",
+      "classSection": "66CNTT2 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 14,
+      "xp": 1841,
+      "progressPercent": 82,
+      "avgScore": 8.1,
+      "completedExamsCount": 3,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "rose",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 19,
+      "code": "241103",
+      "fullName": "Lê Quốc Việt",
+      "email": "241103@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT2",
+      "classSection": "66CNTT2 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 9,
+      "xp": 1139,
+      "progressPercent": 51,
+      "avgScore": 4.9,
+      "completedExamsCount": 1,
+      "academicStatus": "Cần hỗ trợ",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "integral",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": true,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 20,
+      "code": "241104",
+      "fullName": "Phạm Bảo Ngọc",
+      "email": "241104@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT2",
+      "classSection": "66CNTT2 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 13,
+      "xp": 1692,
+      "progressPercent": 75,
+      "avgScore": 7.6,
+      "completedExamsCount": 3,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "violet",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 21,
+      "code": "241105",
+      "fullName": "Đỗ Tuấn Kiệt",
+      "email": "241105@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT2",
+      "classSection": "66CNTT2 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 11,
+      "xp": 1440,
+      "progressPercent": 64,
+      "avgScore": 6.4,
+      "completedExamsCount": 2,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "parabola",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 22,
+      "code": "241106",
+      "fullName": "Võ Minh Thư",
+      "email": "241106@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT2",
+      "classSection": "66CNTT2 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 16,
+      "xp": 2084,
+      "progressPercent": 93,
+      "avgScore": 9.1,
+      "completedExamsCount": 4,
+      "academicStatus": "Xuất sắc",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "teal",
+      "equippedFrame": "frame-golden-integral",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 23,
+      "code": "241107",
+      "fullName": "Ngô Quang Hải",
+      "email": "241107@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT2",
+      "classSection": "66CNTT2 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 7,
+      "xp": 981,
+      "progressPercent": 44,
+      "avgScore": 4.2,
+      "completedExamsCount": 1,
+      "academicStatus": "Cần hỗ trợ",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "sigma",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": true,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 24,
+      "code": "241108",
+      "fullName": "Đinh Hà My",
+      "email": "241108@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT2",
+      "classSection": "66CNTT2 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 13,
+      "xp": 1773,
+      "progressPercent": 79,
+      "avgScore": 7.8,
+      "completedExamsCount": 3,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "rose",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 25,
+      "code": "241109",
+      "fullName": "Phan Văn Khải",
+      "email": "241109@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT2",
+      "classSection": "66CNTT2 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 12,
+      "xp": 1575,
+      "progressPercent": 70,
+      "avgScore": 7,
+      "completedExamsCount": 2,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "robot",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 26,
+      "code": "241110",
+      "fullName": "Mai Hương Giang",
+      "email": "241110@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT2",
+      "classSection": "66CNTT2 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 14,
+      "xp": 1935,
+      "progressPercent": 86,
+      "avgScore": 8.6,
+      "completedExamsCount": 3,
+      "academicStatus": "Xuất sắc",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "violet",
+      "equippedFrame": "frame-neon-cyber",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 27,
+      "code": "241111",
+      "fullName": "Hồ Trọng Nghĩa",
+      "email": "241111@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT2",
+      "classSection": "66CNTT2 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 10,
+      "xp": 1305,
+      "progressPercent": 58,
+      "avgScore": 5.8,
+      "completedExamsCount": 2,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "owl",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 28,
+      "code": "241112",
+      "fullName": "Dương Bích Phương",
+      "email": "241112@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Khoa Công nghệ thông tin - ĐH Thủy Lợi",
+      "className": "66CNTT2",
+      "classSection": "66CNTT2 - Giải tích 1",
+      "courseId": 1,
+      "streakDays": 12,
+      "xp": 1625,
+      "progressPercent": 72,
+      "avgScore": 7.3,
+      "completedExamsCount": 2,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "initials",
+      "avatarValue": "teal",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 29,
+      "code": "241201",
+      "fullName": "Nguyễn Nhật Minh",
+      "email": "241201@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Kỹ thuật phần mềm - ĐH Thủy Lợi",
+      "className": "66KTPM1",
+      "classSection": "66KTPM1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 16,
+      "xp": 2115,
+      "progressPercent": 94,
+      "avgScore": 9.4,
+      "completedExamsCount": 4,
+      "academicStatus": "Xuất sắc",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "preset",
+      "avatarValue": "integral",
+      "equippedFrame": "frame-neon-cyber",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 30,
+      "code": "241202",
+      "fullName": "Lương Thanh Huyền",
+      "email": "241202@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Kỹ thuật phần mềm - ĐH Thủy Lợi",
+      "className": "66KTPM1",
+      "classSection": "66KTPM1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 14,
+      "xp": 1818,
+      "progressPercent": 81,
+      "avgScore": 8,
+      "completedExamsCount": 3,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "rose",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 31,
+      "code": "241203",
+      "fullName": "Tạ Minh Quân",
+      "email": "241203@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Kỹ thuật phần mềm - ĐH Thủy Lợi",
+      "className": "66KTPM1",
+      "classSection": "66KTPM1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 8,
+      "xp": 1035,
+      "progressPercent": 46,
+      "avgScore": 4.6,
+      "completedExamsCount": 1,
+      "academicStatus": "Cần hỗ trợ",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "parabola",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": true,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 32,
+      "code": "241204",
+      "fullName": "Chu Ngọc Diệp",
+      "email": "241204@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Kỹ thuật phần mềm - ĐH Thủy Lợi",
+      "className": "66KTPM1",
+      "classSection": "66KTPM1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 15,
+      "xp": 1962,
+      "progressPercent": 87,
+      "avgScore": 8.8,
+      "completedExamsCount": 4,
+      "academicStatus": "Xuất sắc",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "violet",
+      "equippedFrame": "frame-neon-cyber",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 33,
+      "code": "241205",
+      "fullName": "Kiều Tuấn Phong",
+      "email": "241205@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Kỹ thuật phần mềm - ĐH Thủy Lợi",
+      "className": "66KTPM1",
+      "classSection": "66KTPM1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 12,
+      "xp": 1553,
+      "progressPercent": 69,
+      "avgScore": 6.9,
+      "completedExamsCount": 2,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "sigma",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 34,
+      "code": "241206",
+      "fullName": "Đoàn Phương Anh",
+      "email": "241206@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Kỹ thuật phần mềm - ĐH Thủy Lợi",
+      "className": "66KTPM1",
+      "classSection": "66KTPM1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 13,
+      "xp": 1724,
+      "progressPercent": 77,
+      "avgScore": 7.5,
+      "completedExamsCount": 3,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "teal",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 35,
+      "code": "241207",
+      "fullName": "Lâm Gia Bảo",
+      "email": "241207@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Kỹ thuật phần mềm - ĐH Thủy Lợi",
+      "className": "66KTPM1",
+      "classSection": "66KTPM1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 9,
+      "xp": 1166,
+      "progressPercent": 52,
+      "avgScore": 5.1,
+      "completedExamsCount": 1,
+      "academicStatus": "Cần hỗ trợ",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "robot",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": true,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 36,
+      "code": "241208",
+      "fullName": "Trương Mỹ Linh",
+      "email": "241208@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Kỹ thuật phần mềm - ĐH Thủy Lợi",
+      "className": "66KTPM1",
+      "classSection": "66KTPM1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 14,
+      "xp": 1913,
+      "progressPercent": 85,
+      "avgScore": 8.5,
+      "completedExamsCount": 3,
+      "academicStatus": "Xuất sắc",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "rose",
+      "equippedFrame": "frame-indigo-energy",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 37,
+      "code": "241209",
+      "fullName": "Nghiêm Đức Duy",
+      "email": "241209@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Kỹ thuật phần mềm - ĐH Thủy Lợi",
+      "className": "66KTPM1",
+      "classSection": "66KTPM1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 12,
+      "xp": 1652,
+      "progressPercent": 74,
+      "avgScore": 7.1,
+      "completedExamsCount": 2,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "owl",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 38,
+      "code": "241210",
+      "fullName": "Quách Thu Trang",
+      "email": "241210@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Kỹ thuật phần mềm - ĐH Thủy Lợi",
+      "className": "66KTPM1",
+      "classSection": "66KTPM1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 11,
+      "xp": 1490,
+      "progressPercent": 66,
+      "avgScore": 6.7,
+      "completedExamsCount": 2,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "initials",
+      "avatarValue": "violet",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 39,
+      "code": "241211",
+      "fullName": "Bạch Hoàng Long",
+      "email": "241211@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Kỹ thuật phần mềm - ĐH Thủy Lợi",
+      "className": "66KTPM1",
+      "classSection": "66KTPM1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 15,
+      "xp": 2025,
+      "progressPercent": 90,
+      "avgScore": 9,
+      "completedExamsCount": 4,
+      "academicStatus": "Xuất sắc",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "preset",
+      "avatarValue": "integral",
+      "equippedFrame": "frame-indigo-energy",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 40,
+      "code": "241212",
+      "fullName": "Tô Khánh Linh",
+      "email": "241212@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Kỹ thuật phần mềm - ĐH Thủy Lợi",
+      "className": "66KTPM1",
+      "classSection": "66KTPM1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 10,
+      "xp": 1400,
+      "progressPercent": 62,
+      "avgScore": 6.3,
+      "completedExamsCount": 2,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "initials",
+      "avatarValue": "teal",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 41,
+      "code": "241301",
+      "fullName": "Nguyễn Thành Đạt",
+      "email": "241301@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Hệ thống thông tin - ĐH Thủy Lợi",
+      "className": "66HTTT1",
+      "classSection": "66HTTT1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 15,
+      "xp": 1976,
+      "progressPercent": 88,
+      "avgScore": 8.7,
+      "completedExamsCount": 3,
+      "academicStatus": "Xuất sắc",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "preset",
+      "avatarValue": "parabola",
+      "equippedFrame": "frame-neon-cyber",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 42,
+      "code": "241302",
+      "fullName": "Phạm Yến Nhi",
+      "email": "241302@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Hệ thống thông tin - ĐH Thủy Lợi",
+      "className": "66HTTT1",
+      "classSection": "66HTTT1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 15,
+      "xp": 2075,
+      "progressPercent": 92,
+      "avgScore": 9.3,
+      "completedExamsCount": 4,
+      "academicStatus": "Xuất sắc",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "rose",
+      "equippedFrame": "frame-indigo-energy",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 43,
+      "code": "241303",
+      "fullName": "Vũ Tiến Dũng",
+      "email": "241303@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Hệ thống thông tin - ĐH Thủy Lợi",
+      "className": "66HTTT1",
+      "classSection": "66HTTT1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 7,
+      "xp": 878,
+      "progressPercent": 39,
+      "avgScore": 3.9,
+      "completedExamsCount": 1,
+      "academicStatus": "Cần hỗ trợ",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "sigma",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": true,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 44,
+      "code": "241304",
+      "fullName": "Hoàng Minh Châu",
+      "email": "241304@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Hệ thống thông tin - ĐH Thủy Lợi",
+      "className": "66HTTT1",
+      "classSection": "66HTTT1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 13,
+      "xp": 1701,
+      "progressPercent": 76,
+      "avgScore": 7.4,
+      "completedExamsCount": 3,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "violet",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 45,
+      "code": "241305",
+      "fullName": "Trần Quốc Toản",
+      "email": "241305@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Hệ thống thông tin - ĐH Thủy Lợi",
+      "className": "66HTTT1",
+      "classSection": "66HTTT1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 11,
+      "xp": 1503,
+      "progressPercent": 67,
+      "avgScore": 6.6,
+      "completedExamsCount": 2,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "robot",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 46,
+      "code": "241306",
+      "fullName": "Lê Bảo Trâm",
+      "email": "241306@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Hệ thống thông tin - ĐH Thủy Lợi",
+      "className": "66HTTT1",
+      "classSection": "66HTTT1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 14,
+      "xp": 1863,
+      "progressPercent": 83,
+      "avgScore": 8.2,
+      "completedExamsCount": 3,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "teal",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 47,
+      "code": "241307",
+      "fullName": "Đặng Văn Lâm",
+      "email": "241307@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Hệ thống thông tin - ĐH Thủy Lợi",
+      "className": "66HTTT1",
+      "classSection": "66HTTT1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 8,
+      "xp": 1094,
+      "progressPercent": 49,
+      "avgScore": 4.7,
+      "completedExamsCount": 1,
+      "academicStatus": "Cần hỗ trợ",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "owl",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": true,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 48,
+      "code": "241308",
+      "fullName": "Bùi Ngọc Hân",
+      "email": "241308@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Hệ thống thông tin - ĐH Thủy Lợi",
+      "className": "66HTTT1",
+      "classSection": "66HTTT1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 12,
+      "xp": 1602,
+      "progressPercent": 71,
+      "avgScore": 7.2,
+      "completedExamsCount": 2,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "initials",
+      "avatarValue": "rose",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 49,
+      "code": "241309",
+      "fullName": "Ngô Minh Hiếu",
+      "email": "241309@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Hệ thống thông tin - ĐH Thủy Lợi",
+      "className": "66HTTT1",
+      "classSection": "66HTTT1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 9,
+      "xp": 1188,
+      "progressPercent": 53,
+      "avgScore": 5.2,
+      "completedExamsCount": 1,
+      "academicStatus": "Cần hỗ trợ",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "integral",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": true,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 50,
+      "code": "241310",
+      "fullName": "Đỗ Thu Thủy",
+      "email": "241310@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Hệ thống thông tin - ĐH Thủy Lợi",
+      "className": "66HTTT1",
+      "classSection": "66HTTT1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 14,
+      "xp": 1935,
+      "progressPercent": 86,
+      "avgScore": 8.6,
+      "completedExamsCount": 4,
+      "academicStatus": "Xuất sắc",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "avatarType": "initials",
+      "avatarValue": "violet",
+      "equippedFrame": "frame-neon-cyber",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "title-derivative-master",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 51,
+      "code": "241311",
+      "fullName": "Phan Anh Tuấn",
+      "email": "241311@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Hệ thống thông tin - ĐH Thủy Lợi",
+      "className": "66HTTT1",
+      "classSection": "66HTTT1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 12,
+      "xp": 1670,
+      "progressPercent": 74,
+      "avgScore": 7.5,
+      "completedExamsCount": 3,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1,
+        2,
+        3
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "preset",
+      "avatarValue": "parabola",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    },
+    {
+      "id": 52,
+      "code": "241312",
+      "fullName": "Lý Mai Anh",
+      "email": "241312@e.tlu.edu.vn",
+      "password": "Password123!",
+      "role": "student",
+      "department": "Bộ môn Hệ thống thông tin - ĐH Thủy Lợi",
+      "className": "66HTTT1",
+      "classSection": "66HTTT1 - Giải tích 2",
+      "courseId": 2,
+      "streakDays": 11,
+      "xp": 1413,
+      "progressPercent": 63,
+      "avgScore": 6.2,
+      "completedExamsCount": 2,
+      "academicStatus": "Đạt",
+      "completedLessonIds": [
+        1
+      ],
+      "masteredFlashcardIds": [
+        1
+      ],
+      "avatarType": "initials",
+      "avatarValue": "teal",
+      "equippedFrame": "frame-default",
+      "equippedTheme": "theme-indigo",
+      "equippedPattern": "pattern-clean",
+      "equippedSkin": "skin-default",
+      "equippedTitle": "",
+      "equippedEffect": "",
+      "ownedRewards": [
+        "frame-default",
+        "theme-indigo",
+        "pattern-clean",
+        "skin-default"
+      ],
+      "xpHistory": [],
+      "weakFlag": false,
+      "status": "active",
+      "createdAt": "2026-09-06T08:00:00Z"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": 1,
+      "courseId": 1,
+      "topic": "Giới hạn cơ bản",
+      "frontTitle": "Giới hạn lượng giác sin(x)/x quanh 0",
+      "frontHint": "Dạng vô định 0/0 nền tảng của Giải tích 1",
+      "backLatex": "\\lim_{x \\to 0} \\frac{\\sin(ax)}{bx} = \\frac{a}{b}",
+      "example": "Ví dụ: lim(x→0) sin(3x)/(2x) = 3/2."
+    },
+    {
+      "id": 2,
+      "courseId": 1,
+      "topic": "Đạo hàm & Vi phân",
+      "frontTitle": "Quy tắc đạo hàm hàm hợp (Chain Rule)",
+      "frontHint": "Đạo hàm của y = f(u(x)) theo biến x",
+      "backLatex": "\\frac{dy}{dx} = f'(u(x)) \\cdot u'(x)",
+      "example": "Ví dụ: (sin(x²))' = cos(x²) · 2x."
+    },
+    {
+      "id": 3,
+      "courseId": 1,
+      "topic": "Tích phân xác định",
+      "frontTitle": "Công thức Tích phân từng phần",
+      "frontHint": "Áp dụng theo thứ tự ưu tiên u: Lô - Đa - Lượng - Mũ",
+      "backLatex": "\\int_{a}^{b} u\\,dv = \\left. u v \\right|_{a}^{b} - \\int_{a}^{b} v\\,du",
+      "example": "Ví dụ: ∫ x·eˣ dx = x·eˣ - eˣ + C."
+    },
+    {
+      "id": 4,
+      "courseId": 1,
+      "topic": "Tổng Riemann",
+      "frontTitle": "Định nghĩa Tích phân xác định từ Tổng Riemann",
+      "frontHint": "Giới hạn tổng diện tích n hình chữ nhật trên đoạn [a, b]",
+      "backLatex": "\\int_{a}^{b} f(x)\\,dx = \\lim_{n \\to \\infty} \\sum_{i=1}^{n} f(x_i^*) \\frac{b-a}{n}",
+      "example": "Khi tăng n từ 4 lên 60, sai số diện tích giảm về gần 0."
+    },
+    {
+      "id": 5,
+      "courseId": 2,
+      "topic": "Chuỗi Taylor-Maclaurin",
+      "frontTitle": "Khai triển Maclaurin của hàm số mũ eˣ",
+      "frontHint": "Hội tụ với mọi x thuộc ℝ (bán kính R = +∞)",
+      "backLatex": "e^x = \\sum_{n=0}^{\\infty} \\frac{x^n}{n!} = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\cdots",
+      "example": "Xấp xỉ nhanh e^(0.1) ≈ 1 + 0.1 + 0.005 = 1.105."
+    },
+    {
+      "id": 6,
+      "courseId": 2,
+      "topic": "Chuỗi số dương",
+      "frontTitle": "Tiêu chuẩn tỷ số D'Alembert",
+      "frontHint": "Xét giới hạn D = lim(a_{n+1} / a_n) cho chuỗi số dương",
+      "backLatex": "D = \\lim_{n \\to \\infty} \\frac{a_{n+1}}{a_n}: \\; D < 1 \\text{ hội tụ}, \\; D > 1 \\text{ phân kỳ}",
+      "example": "Rất hiệu quả khi số hạng tổng quát chứa giai thừa n! hoặc lũy thừa aⁿ."
+    }
+  ],
+  "galleryGraphs": [
+    {
+      "id": 1,
+      "title": "Đa thức bậc ba & Tiếp tuyến cực trị",
+      "category": "2D Đạo hàm",
+      "dimension": "2D",
+      "formula": "0.25*x^3 - x + 1.5",
+      "latex": "f(x) = 0.25x^3 - x + 1.5",
+      "x0": 1.15,
+      "a": -1.5,
+      "b": 2,
+      "n": 12,
+      "description": "Quan sát điểm cực đại tại x = -2/√3, cực tiểu tại x = 2/√3 nơi tiếp tuyến nằm ngang f'(x) = 0."
+    },
+    {
+      "id": 2,
+      "title": "Hàm Sinc chuẩn hóa & Giới hạn tại gốc",
+      "category": "2D Giới hạn",
+      "dimension": "2D",
+      "formula": "sin(x)/x",
+      "latex": "f(x) = \\frac{\\sin x}{x}",
+      "x0": 0.5,
+      "a": -3.14,
+      "b": 3.14,
+      "n": 16,
+      "description": "Đồ thị đối xứng chẵn tiến dần về tung độ y = 1 khi x → 0 và dao động tắt dần khi |x| tăng."
+    },
+    {
+      "id": 3,
+      "title": "Phân phối chuẩn Gauss & Tích phân xác suất",
+      "category": "2D Tích phân",
+      "dimension": "2D",
+      "formula": "2*exp(-0.5*x^2)",
+      "latex": "f(x) = 2e^{-0.5x^2}",
+      "x0": -0.8,
+      "a": -1.8,
+      "b": 1.8,
+      "n": 20,
+      "description": "Hàm không có nguyên hàm sơ cấp, minh họa vai trò thiết yếu của tổng số học Riemann."
+    },
+    {
+      "id": 4,
+      "title": "Dao động điều hòa tắt dần (Cơ học & Mạch RLC)",
+      "category": "2D Vi phân",
+      "dimension": "2D",
+      "formula": "2.2*exp(-0.35*x)*cos(2.5*x)",
+      "latex": "f(x) = 2.2e^{-0.35x}\\cos(2.5x)",
+      "x0": 0.6,
+      "a": 0,
+      "b": 4,
+      "n": 18,
+      "description": "Nghiệm của phương trình vi phân tuyến tính cấp 2 mô tả biên độ giảm theo đường bao hàm mũ."
+    },
+    {
+      "id": 5,
+      "title": "Mặt cắt Yên ngựa Hyperbolic Paraboloid (Lát cắt 3D→2D)",
+      "category": "3D Hàm nhiều biến",
+      "dimension": "3D",
+      "formula": "0.35*x^2 - 0.8",
+      "latex": "z(x, y_0) = 0.35x^2 - 0.35y_0^2",
+      "x0": 0,
+      "a": -2.2,
+      "b": 2.2,
+      "n": 14,
+      "description": "Lát cắt mặt yên ngựa z = 0.35(x² - y²) tại mặt phẳng y₀ cố định, minh họa điểm dừng không phải cực trị."
+    },
+    {
+      "id": 6,
+      "title": "Mặt sóng gợn đồng tâm Sombrero (Lát cắt xuyên tâm 3D)",
+      "category": "3D Hàm nhiều biến",
+      "dimension": "3D",
+      "formula": "2*cos(1.8*x)/(1 + 0.35*x^2)",
+      "latex": "z(r) = \\frac{2\\cos(1.8r)}{1 + 0.35r^2}",
+      "x0": 0.9,
+      "a": -3,
+      "b": 3,
+      "n": 20,
+      "description": "Mặt tròn xoay trong không gian Oxyz với vector Gradient luôn hướng dọc theo bán kính r."
+    }
+  ],
+  "enrollments": [
+    {
+      "id": 1,
+      "courseId": 1,
+      "userId": 1,
+      "fullName": "Nguyễn Mạnh Cường",
+      "email": "241001@e.tlu.edu.vn",
+      "targetScore": 9,
+      "status": "active",
+      "createdAt": "2026-09-10T08:00:00Z"
+    },
+    {
+      "id": 2,
+      "courseId": 2,
+      "userId": 1,
+      "fullName": "Nguyễn Mạnh Cường",
+      "email": "241001@e.tlu.edu.vn",
+      "targetScore": 8.5,
+      "status": "active",
+      "createdAt": "2026-09-12T08:30:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "userId": 1,
+      "role": "student",
+      "type": "grade",
+      "title": "Bài tập tuần 4 đã được chấm điểm: 9.0/10",
+      "message": "TS. Doãn Tuấn Anh đã chấm bài và để lại nhận xét chi tiết cho Bài tập tuần 4 (CSE122-01).",
+      "link": "pages/my-progress.html",
+      "isRead": false,
+      "status": "active",
+      "createdAt": "2026-12-13T15:30:00Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "role": "student",
+      "type": "exam",
+      "title": "Phòng thi Giữa kỳ Giải tích 1 đang mở",
+      "message": "Đề kiểm tra MID-CSE122 (45 phút) đã sẵn sàng. Lưu ý không chuyển tab quá 3 lần khi làm bài.",
+      "link": "pages/exam-taking.html",
+      "isRead": false,
+      "status": "active",
+      "createdAt": "2026-12-13T08:00:00Z"
+    },
+    {
+      "id": 3,
+      "userId": 3,
+      "role": "lecturer",
+      "type": "submission",
+      "title": "Bài nộp tự luận mới chờ chấm từ Đỗ Minh Châu",
+      "message": "Sinh viên Đỗ Minh Châu (241008@e.tlu.edu.vn) vừa nộp Bài tập tuần 4 cần giảng viên chấm điểm.",
+      "link": "pages/grading.html",
+      "isRead": false,
+      "status": "active",
+      "createdAt": "2026-12-13T10:46:00Z"
+    },
+    {
+      "id": 4,
+      "userId": 4,
+      "role": "admin",
+      "type": "approval",
+      "title": "1 tài khoản Giảng viên & 1 Bài giảng chờ kiểm duyệt",
+      "message": "ThS. Lê Hoàng Nam đăng ký quyền Giảng viên và bài giảng Taylor-Maclaurin đang chờ duyệt xuất bản.",
+      "link": "pages/admin-dashboard.html",
+      "isRead": false,
+      "status": "active",
+      "createdAt": "2026-12-13T14:25:00Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": 1,
+      "actorName": "Từ Thị Trà My",
+      "actorRole": "admin",
+      "action": "Khởi tạo học kỳ HK1 2026-2027",
+      "target": "Khóa học CSE122-01 & CSE123-01",
+      "status": "completed",
+      "createdAt": "2026-12-10T07:30:00Z"
+    },
+    {
+      "id": 2,
+      "actorName": "TS. Doãn Tuấn Anh",
+      "actorRole": "lecturer",
+      "action": "Chấm điểm tự luận (9.0/10)",
+      "target": "Bài nộp #1 — Nguyễn Mạnh Cường",
+      "status": "completed",
+      "createdAt": "2026-12-12T16:05:00Z"
+    },
+    {
+      "id": 3,
+      "actorName": "Từ Thị Trà My",
+      "actorRole": "admin",
+      "action": "Từ chối xuất bản bài giảng (yêu cầu bổ sung ví dụ)",
+      "target": "Bài giảng #5 — Cực trị tự do hàm hai biến",
+      "status": "rejected",
+      "createdAt": "2026-12-13T16:00:00Z"
+    }
+  ],
+  "settings": {
+    "id": 1,
+    "theme": "light",
+    "emailNotifications": true,
+    "examReminder": true,
+    "autoSavePractice": true,
+    "highContrastGraph": false,
+    "soundEffects": true,
+    "allowGuestTrial": true,
+    "guestTrialLimit": 3,
+    "maintenanceMode": false,
+    "maxExamTabSwitches": 3
+  },
+  "rewards": [
+    {
+      "id": "frame-default",
+      "category": "frame",
+      "name": "Khung Mặc Định Tinh Gọn",
+      "cost": 0,
+      "badge": "Mặc định",
+      "cssValue": "frame-default",
+      "description": "Viền mảnh trung tính gọn gàng, phù hợp mọi chế độ Sáng và Tối."
+    },
+    {
+      "id": "frame-indigo-energy",
+      "category": "frame",
+      "name": "Vòng Tím Indigo Năng Lượng",
+      "cost": 300,
+      "badge": "Phổ biến",
+      "cssValue": "frame-indigo-energy",
+      "description": "Viền gradient Indigo–Cyan xoay nhẹ mượt mà quanh ảnh đại diện."
+    },
+    {
+      "id": "frame-golden-integral",
+      "category": "frame",
+      "name": "Vòng Tích Phân Vàng Kim",
+      "cost": 800,
+      "badge": "Tinh hoa",
+      "cssValue": "frame-golden-integral",
+      "description": "Viền ánh kim vàng sang trọng kèm huy hiệu tích phân ∫ ở góc dưới."
+    },
+    {
+      "id": "frame-neon-cyber",
+      "category": "frame",
+      "name": "Vòng Đồ Thị Neon Cyber",
+      "cost": 1200,
+      "badge": "Nổi bật Dark Mode",
+      "cssValue": "frame-neon-cyber",
+      "description": "Hiệu ứng phát sáng Neon Cyan–Violet sắc nét lấy cảm hứng từ hệ trục số."
+    },
+    {
+      "id": "frame-taylor-legend",
+      "category": "frame",
+      "name": "Vòng Chuỗi Taylor Huyền Thoại",
+      "cost": 2000,
+      "badge": "Sử thi",
+      "cssValue": "frame-taylor-legend",
+      "description": "Viền đa sắc hội tụ chuyển động kèm huy hiệu tổng chuỗi ∑ ở góc Avatar."
+    },
+    {
+      "id": "frame-calculus-scholar",
+      "category": "frame",
+      "name": "Vòng Học Giả Giải Tích",
+      "cost": 3500,
+      "badge": "Huyền thoại",
+      "cssValue": "frame-calculus-scholar",
+      "description": "Khung vòng nguyệt quế vàng kim & vương miện học thuật cao cấp nhất."
+    },
+    {
+      "id": "theme-indigo",
+      "category": "theme",
+      "name": "Indigo Chuẩn Phòng Lab",
+      "cost": 0,
+      "badge": "Mặc định",
+      "cssValue": "indigo",
+      "swatchLight": "#4F46E5",
+      "swatchDark": "#5258B8",
+      "description": "Bảng màu Indigo tiêu chuẩn Figma v3.0 cân bằng thị giác."
+    },
+    {
+      "id": "theme-teal",
+      "category": "theme",
+      "name": "Deep Teal Phòng Lab",
+      "cost": 500,
+      "badge": "Dịu mắt",
+      "cssValue": "teal",
+      "swatchLight": "#0F766E",
+      "swatchDark": "#2DD4BF",
+      "description": "Sắc xanh ngọc lục bảo đậm chất phòng thí nghiệm khoa học (WCAG AA)."
+    },
+    {
+      "id": "theme-emerald",
+      "category": "theme",
+      "name": "Emerald Ma Trận",
+      "cost": 900,
+      "badge": "Tập trung",
+      "cssValue": "emerald",
+      "swatchLight": "#047857",
+      "swatchDark": "#34D399",
+      "description": "Sắc xanh lá ma trận giúp giảm mỏi mắt khi giải tích phân dài giờ."
+    },
+    {
+      "id": "theme-rose",
+      "category": "theme",
+      "name": "Academic Rose Đại Học",
+      "cost": 1400,
+      "badge": "Cá tính",
+      "cssValue": "rose",
+      "swatchLight": "#9F1239",
+      "swatchDark": "#FB7185",
+      "description": "Tông đỏ hồng học thuật sang trọng, độ tương phản cao trên mọi màn hình."
+    },
+    {
+      "id": "theme-violet",
+      "category": "theme",
+      "name": "Midnight Royal Violet",
+      "cost": 2200,
+      "badge": "Cao cấp",
+      "cssValue": "violet",
+      "swatchLight": "#7C3AED",
+      "swatchDark": "#A78BFA",
+      "description": "Sắc tím hoàng gia hiện đại cho nút bấm, thanh tiến độ và đường cong đồ thị."
+    },
+    {
+      "id": "pattern-clean",
+      "category": "canvas",
+      "subtype": "pattern",
+      "name": "Nền Trắng Phẳng Tinh Gọn",
+      "cost": 0,
+      "badge": "Mặc định",
+      "cssValue": "clean",
+      "description": "Mặt nền phẳng tối giản, tập trung tối đa vào nội dung bài giảng."
+    },
+    {
+      "id": "pattern-math-grid",
+      "category": "canvas",
+      "subtype": "pattern",
+      "name": "Giấy Ô Ly Tọa Độ Toán Học",
+      "cost": 600,
+      "badge": "Toán học",
+      "cssValue": "math-grid",
+      "description": "Họa tiết lưới trục tọa độ Oxy siêu mảnh tinh tế cho vùng nền chính."
+    },
+    {
+      "id": "pattern-dot-grid",
+      "category": "canvas",
+      "subtype": "pattern",
+      "name": "Chấm Bi Dot-Grid Kỹ Thuật",
+      "cost": 800,
+      "badge": "Kỹ thuật",
+      "cssValue": "dot-grid",
+      "description": "Nền chấm bi phong cách sổ tay kỹ sư STEM / Notion hiện đại."
+    },
+    {
+      "id": "skin-glass",
+      "category": "canvas",
+      "subtype": "skin",
+      "name": "Thẻ Kính Mờ Glassmorphism",
+      "cost": 1500,
+      "badge": "Hiệu ứng Kính",
+      "cssValue": "glass",
+      "description": "Hiệu ứng kính mờ backdrop-blur nhẹ, bo góc mềm 18px và đổ bóng nổi khối cho Card & Topbar."
+    },
+    {
+      "id": "title-limit-conqueror",
+      "category": "title",
+      "subtype": "title",
+      "name": "Danh hiệu: Kẻ chinh phục Giới hạn",
+      "titleText": "Kẻ chinh phục Giới hạn",
+      "cost": 400,
+      "badge": "Danh hiệu",
+      "cssValue": "title-limit-conqueror",
+      "description": "Hiển thị huy hiệu danh giá dưới tên của bạn ở Sidebar, Hồ sơ và Bảng xếp hạng lớp."
+    },
+    {
+      "id": "effect-formula-confetti",
+      "category": "title",
+      "subtype": "effect",
+      "name": "Hiệu ứng: Pháo giấy Công thức (Confetti)",
+      "cost": 700,
+      "badge": "Hiệu ứng",
+      "cssValue": "effect-formula-confetti",
+      "description": "Bắn pháo giấy ký hiệu Giải tích (∫, ∑, π, ∞) khi hoàn thành bài học, đạt điểm cao hoặc đổi thưởng."
+    },
+    {
+      "id": "title-derivative-master",
+      "category": "title",
+      "subtype": "title",
+      "name": "Danh hiệu: Bậc thầy Đạo hàm",
+      "titleText": "Bậc thầy Đạo hàm",
+      "cost": 1000,
+      "badge": "Danh hiệu",
+      "cssValue": "title-derivative-master",
+      "description": "Khẳng định đẳng cấp làm chủ tiếp tuyến, vi phân và quy tắc L'Hôpital."
+    },
+    {
+      "id": "title-integral-architect",
+      "category": "title",
+      "subtype": "title",
+      "name": "Danh hiệu: Kiến trúc sư Tích phân",
+      "titleText": "Kiến trúc sư Tích phân",
+      "cost": 1800,
+      "badge": "Danh hiệu Hiếm",
+      "cssValue": "title-integral-architect",
+      "description": "Danh hiệu cao quý dành cho chiến binh chinh phục tổng Riemann và chuỗi Taylor."
+    }
+  ],
+  "_schemaVersion": "3.3",
+  "lecturerClasses": [
+    {
+      "id": "66CNTT1",
+      "label": "66CNTT1 - Giải tích 1",
+      "className": "66CNTT1",
+      "courseId": 1,
+      "courseCode": "CSE122-01",
+      "courseTitle": "Giải tích 1",
+      "lecturerId": 3,
+      "semester": "HK1 2026-2027",
+      "room": "A2-304"
+    },
+    {
+      "id": "66CNTT2",
+      "label": "66CNTT2 - Giải tích 1",
+      "className": "66CNTT2",
+      "courseId": 1,
+      "courseCode": "CSE122-01",
+      "courseTitle": "Giải tích 1",
+      "lecturerId": 3,
+      "semester": "HK1 2026-2027",
+      "room": "A2-306"
+    },
+    {
+      "id": "66KTPM1",
+      "label": "66KTPM1 - Giải tích 2",
+      "className": "66KTPM1",
+      "courseId": 2,
+      "courseCode": "CSE123-01",
+      "courseTitle": "Giải tích 2",
+      "lecturerId": 3,
+      "semester": "HK2 2026-2027",
+      "room": "B1-202"
+    },
+    {
+      "id": "66HTTT1",
+      "label": "66HTTT1 - Giải tích 2",
+      "className": "66HTTT1",
+      "courseId": 2,
+      "courseCode": "CSE123-01",
+      "courseTitle": "Giải tích 2",
+      "lecturerId": 3,
+      "semester": "HK2 2026-2027",
+      "room": "B1-405"
+    }
   ]
 }

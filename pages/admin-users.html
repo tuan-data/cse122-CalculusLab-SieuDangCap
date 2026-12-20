@@ -1,131 +1,127 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-bs-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quản lý tài khoản — CalculusLab Admin</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="description" content="Quản lý tài khoản, phê duyệt Giảng viên, phân quyền RBAC và vô hiệu hóa mềm trên CalculusLab." />
+  <title>Quản lý Tài khoản &amp; Phân quyền — CalculusLab</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <script>
+    try {
+      const d = document.documentElement, t = localStorage.getItem('calculuslab_theme_v30'), a = JSON.parse(localStorage.getItem('calculuslab_appearance_v30') || '{}');
+      if (t === 'dark' || t === 'light') d.setAttribute('data-bs-theme', t);
+      const tm = { 'theme-teal': 'teal', 'theme-emerald': 'emerald', 'theme-rose': 'rose', 'theme-violet': 'violet' }, pm = { 'pattern-math-grid': 'math-grid', 'pattern-dot-grid': 'dot-grid' };
+      if (tm[a.equippedTheme]) d.setAttribute('data-accent', tm[a.equippedTheme]);
+      if (pm[a.equippedPattern]) d.setAttribute('data-bg-pattern', pm[a.equippedPattern]); if (a.equippedSkin === 'skin-glass') d.setAttribute('data-card-skin', 'glass');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../css/theme.css" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
-  <link rel="stylesheet" href="../css/design-tokens.css" />
-  <link rel="stylesheet" href="../css/admin.css" />
 </head>
-<body class="app-shell-body">
-  <div class="app-shell">
-    <div id="adminSidebarMount"></div>
+<body data-page="admin-users">
+  <div id="clAppShell"></div>
 
-    <div class="app-workspace">
-      <div id="adminTopbarMount"></div>
-
-      <main class="workspace-main">
-        <div class="courses-heading-row">
-          <div>
-            <h1 class="workspace-title">Quản lý tài khoản người dùng</h1>
-            <p class="workspace-subtitle">Tìm kiếm, lọc theo vai trò/trạng thái, duyệt Giảng viên và khóa/mở khóa mềm (không xóa cứng dữ liệu).</p>
-          </div>
-          <div class="admin-action-row">
-            <button type="button" class="btn btn-sm btn-terracotta" id="btnOpenUserModal">➕ Tạo tài khoản mới</button>
-          </div>
-        </div>
-
-        <div class="state-demo-strip">
-          <div class="state-demo-group">
-            <span>Kiểm thử trạng thái:</span>
-            <button type="button" class="btn btn-sm btn-soft-warm" data-user-state="ready">Dữ liệu thật</button>
-            <button type="button" class="btn btn-sm btn-outline-stone" data-user-state="loading">Đang tải</button>
-            <button type="button" class="btn btn-sm btn-outline-stone" data-user-state="empty">Rỗng</button>
-            <button type="button" class="btn btn-sm btn-outline-stone" data-user-state="error">Lỗi</button>
-          </div>
-          <span id="userCountSummary" style="font-weight:600;">Đang tải...</span>
-        </div>
-
-        <section class="admin-panel">
-          <div class="admin-toolbar">
-            <div class="admin-filters">
-              <input type="search" id="userSearchInput" class="admin-search-input" placeholder="Tìm theo họ tên, email hoặc ID..." aria-label="Tìm kiếm người dùng" />
-              <select id="userRoleFilter" class="admin-select" aria-label="Lọc theo vai trò">
-                <option value="all">Tất cả vai trò</option>
-                <option value="admin">Quản trị viên</option>
-                <option value="lecturer">Giảng viên</option>
-                <option value="student">Sinh viên</option>
-              </select>
-              <select id="userStatusFilter" class="admin-select" aria-label="Lọc theo trạng thái">
-                <option value="all">Tất cả trạng thái</option>
-                <option value="active">Hoạt động</option>
-                <option value="pending">Chờ duyệt</option>
-                <option value="locked">Đã khóa</option>
-              </select>
-            </div>
-            <div class="view-mode-toggle" role="group" aria-label="Kiểu hiển thị">
-              <button type="button" class="view-mode-btn active" data-user-view="table">Bảng</button>
-              <button type="button" class="view-mode-btn" data-user-view="card">Thẻ</button>
-            </div>
-          </div>
-
-          <div id="usersContent"></div>
-        </section>
-
-        <div id="adminFooterMount"></div>
-      </main>
-    </div>
-  </div>
-
-  <!-- Modal Them / Sua Tai khoan -->
-  <div class="modal-backdrop" id="userModal" hidden role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <span class="status-pill status-info">Quản trị tài khoản</span>
-          <h2 class="modal-title" id="userModalTitle">Tạo tài khoản mới</h2>
-        </div>
-        <button type="button" class="modal-close-btn" id="btnCloseUserModal" aria-label="Đóng">✕</button>
+  <template id="clPageContent">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <span class="cl-badge cl-badge-completed mb-1">QUẢN TRỊ DANH TÍNH &amp; RBAC</span>
+        <h1 class="h4 fw-bold mb-0">Quản lý Tài khoản, Duyệt Giảng viên &amp; Vô hiệu hóa mềm</h1>
       </div>
-
-      <form id="userForm" class="enroll-form" novalidate>
-        <input type="hidden" id="uFieldId" />
-        <div class="form-field">
-          <label for="uFieldName" class="form-label">Họ và tên <span class="req-star">*</span></label>
-          <input type="text" id="uFieldName" class="form-input" placeholder="Ví dụ: TS. Phạm Minh Đức" required />
-          <p class="form-error" id="uErrName" hidden></p>
-        </div>
-
-        <div class="form-field">
-          <label for="uFieldEmail" class="form-label">Email đăng nhập <span class="req-star">*</span></label>
-          <input type="email" id="uFieldEmail" class="form-input" placeholder="ten@calculuslab.edu.vn" required />
-          <p class="form-error" id="uErrEmail" hidden></p>
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-field">
-            <label for="uFieldRole" class="form-label">Vai trò</label>
-            <select id="uFieldRole" class="form-input">
-              <option value="student">Sinh viên</option>
-              <option value="lecturer">Giảng viên</option>
-              <option value="admin">Quản trị viên</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="uFieldStatus" class="form-label">Trạng thái</label>
-            <select id="uFieldStatus" class="form-input">
-              <option value="active">Hoạt động</option>
-              <option value="pending">Chờ duyệt</option>
-              <option value="locked">Đã khóa</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="btn btn-sm btn-outline-stone" id="btnCancelUserModal">Hủy</button>
-          <button type="submit" class="btn btn-sm btn-terracotta">Lưu tài khoản</button>
-        </div>
-      </form>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-outline-neutral btn-sm" id="toggleUserViewModeBtn">
+          <i class="bi bi-grid-3x3-gap"></i> Chuyển dạng Thẻ
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#createUserModal">
+          <i class="bi bi-person-plus-fill"></i> Cấp tài khoản mới
+        </button>
+      </div>
     </div>
-  </div>
 
-  <script src="../js/api.js" defer></script>
-  <script src="../js/modules/admin-layout.js" defer></script>
-  <script src="../js/modules/admin-users.js" defer></script>
+    <div class="cl-card p-3 mb-4">
+      <div class="row g-2">
+        <div class="col-12 col-md-4">
+          <input type="search" id="userSearchInput" class="form-control form-control-sm" placeholder="Tìm theo họ tên, email (@tlu.edu.vn) hoặc mã SV/GV..." aria-label="Tìm kiếm tài khoản hệ thống" />
+        </div>
+        <div class="col-6 col-md-3">
+          <select id="userRoleFilter" class="form-select form-select-sm" aria-label="Lọc theo vai trò">
+            <option value="ALL">Tất cả vai trò</option>
+            <option value="student">Sinh viên</option>
+            <option value="lecturer">Giảng viên</option>
+            <option value="admin">Quản trị viên</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <select id="userStatusFilter" class="form-select form-select-sm" aria-label="Lọc theo trạng thái">
+            <option value="ALL">Tất cả trạng thái</option>
+            <option value="active">Đang hoạt động</option>
+            <option value="pending">Đang chờ duyệt (Giảng viên)</option>
+            <option value="disabled">Vô hiệu hóa mềm</option>
+            <option value="rejected">Đã từ chối</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-2">
+          <select id="userSortSelect" class="form-select form-select-sm" aria-label="Sắp xếp tài khoản">
+            <option value="newest">Mới nhất</option>
+            <option value="name_asc">Tên A → Z</option>
+            <option value="name_desc">Tên Z → A</option>
+            <option value="xp_desc">XP cao → thấp</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="cl-card" id="adminUsersHost"></div>
+
+    <!-- Modal Cấp tài khoản mới -->
+    <div class="modal fade" id="createUserModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form id="adminCreateUserForm" novalidate>
+            <div class="modal-header">
+              <h2 class="modal-title h5 fw-bold">Cấp tài khoản hệ thống mới</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-3">
+                <label for="newUserName" class="form-label small fw-medium">Họ và tên <span class="text-danger">*</span></label>
+                <input type="text" id="newUserName" class="form-control" required placeholder="VD: Trần Minh Đức" />
+                <div class="invalid-feedback">Vui lòng nhập họ và tên tối thiểu 3 ký tự.</div>
+              </div>
+              <div class="mb-3">
+                <label for="newUserEmail" class="form-label small fw-medium">Email trường <span class="text-danger">*</span></label>
+                <input type="email" id="newUserEmail" class="form-control" required placeholder="241099@e.tlu.edu.vn" />
+                <div class="invalid-feedback" id="newUserEmailFeedback">Vui lòng nhập Email trường hợp lệ.</div>
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label for="newUserRole" class="form-label small fw-medium">Vai trò</label>
+                  <select id="newUserRole" class="form-select">
+                    <option value="student">Sinh viên</option>
+                    <option value="lecturer">Giảng viên</option>
+                    <option value="admin">Quản trị viên</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label for="newUserDept" class="form-label small fw-medium">Khoa / Bộ môn</label>
+                  <input type="text" id="newUserDept" class="form-control" value="Khoa CNTT - ĐH Thủy Lợi" />
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Hủy</button>
+              <button type="submit" class="btn btn-primary">Tạo tài khoản</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/modules/admin.js"></script>
 </body>
 </html>

@@ -1,41 +1,55 @@
-# Báo cáo Khai báo Sử dụng Công cụ AI (AI Usage Disclosure)
+# Báo cáo Khai báo Sử dụng Trí tuệ Nhân tạo (`ai-usage-report.md`)
 
-- **Học phần:** Phát triển ứng dụng Web cơ bản — CSE122
-- **Đề tài:** BTL-01 — CalculusLab (Hệ thống hỗ trợ giảng dạy và học tập môn Toán cao cấp)
-- **Nhóm thực hiện:** Nguyễn Mạnh Cường (SV1) · Doãn Tuấn Anh (SV2) · Từ Thị Trà My (SV3)
+> Thực hiện nghiêm túc theo quy định liêm chính học thuật (Mục 21 — Hướng dẫn BTL học phần Phát triển ứng dụng Web cơ bản `CSE122`).  
+> **Đề tài:** `BTL-01` — CalculusLab (Hệ thống hỗ trợ giảng dạy và học tập môn Toán cao cấp — Giải tích 1 & 2)  
+> **Nhóm thực hiện:** SV1 Nguyễn Mạnh Cường · SV2 Doãn Tuấn Anh · SV3 Từ Thị Trà My
 
 ---
 
-## Nhật ký sử dụng AI theo từng hạng mục
+## 1. Công cụ AI đã hỗ trợ trong quá trình phát triển
 
-### 1. Khởi tạo cấu trúc kho mã nguồn & chuẩn hóa quy trình Git / Trello
-- **Công cụ:** Gemini / Antigravity AI Assistant
-- **Prompt chính:** Hướng dẫn tổ chức cấu trúc nhánh Git (`main` / `dev` / `feature/...`), quy chuẩn Conventional Commits và khởi tạo cây thư mục dự án theo Mục 16 & Mục 20 đề BTL-01.
-- **Phần AI sinh:** Cấu trúc thư mục khởi tạo (`docs/`, `design/`, `pages/`, `assets/`, `css/`, `js/`) và khung tài liệu kiểm kê màn hình ban đầu.
-- **Phần sinh viên tự thực hiện & chỉnh sửa:** Trực tiếp clone repo, tạo nhánh `dev` và `feature/home-page`, đối chiếu danh sách 16 màn hình nền tảng + 8 màn hình dùng chung với bản thiết kế Figma của nhóm.
-- **Cách kiểm chứng:** Kiểm tra trạng thái nhánh bằng `git branch`, kiểm tra cây thư mục trong VS Code và đối chiếu với Mục 20 của đề bài.
-- **Điều học được:** Cách tách nhánh `feature/...` từ `dev` để làm việc nhóm độc lập không ghi đè code của nhau và cách viết thông điệp commit rõ nghĩa theo chuẩn Conventional Commits.
+- **Công cụ sử dụng:** Trợ lý lập trình AI (Google Gemini / Antigravity IDE) & công cụ kiểm tra tương phản màu WCAG AA.
+- **Nguyên tắc sử dụng của nhóm:** Chỉ dùng AI để tham khảo kiến trúc, gợi ý mẫu dữ liệu Giải tích, rà soát lỗi responsive/logic và kiểm tra chéo liên kết; mọi mã nguồn đưa vào dự án đều được từng thành viên đọc hiểu, tự kiểm thử trên trình duyệt và sẵn sàng chỉnh sửa trực tiếp tại buổi bảo vệ.
 
-### 2. Hiện thực màn hình Trang chủ giới thiệu (`index.html` — Vai Khách, SV1)
-- **Công cụ:** Gemini / Antigravity AI Assistant + Figma MCP
-- **Prompt chính:** Chuyển bản thiết kế Figma `G01 · index.html — Trang chủ giới thiệu (Khách)` sang HTML5 ngữ nghĩa, hệ thống biến màu CSS Design Tokens, mô phỏng đồ thị hàm số `f(x) = 0.25x³ − x + 1.5` trên Canvas kèm tổng Riemann và tiếp tuyến xoay theo `x₀`, kết nối `db.json` và hỗ trợ Responsive Mobile `390px`.
-- **Phần AI sinh:** Khung HTML ngữ nghĩa (`index.html`), biến màu & bố cục (`css/style.css`, `css/responsive.css`), hàm vẽ đồ thị Canvas 2D (`js/modules/graph-canvas.js`) và bộ đọc dữ liệu giả lập (`js/api.js`, `db.json`).
-- **Phần sinh viên tự thực hiện & chỉnh sửa:** Đối chiếu từng thành phần giao diện với frame Figma `148:3`, kiểm thử kéo thanh trượt `x₀` kiểm chứng hệ số góc đạo hàm `f'(x₀) = 0.75x₀² − 1`, kiểm thử 3 trạng thái `?state=loading`, `?state=empty`, `?state=error` và kiểm tra co giãn màn hình ở kích thước `390px`.
-- **Cách kiểm chứng:** Mở trang qua VS Code Live Server, kiểm tra DevTools Console không có lỗi đỏ, thu nhỏ khung nhìn trình duyệt về `390px` kiểm tra menu hamburger và lưới 1 cột.
-- **Điều học được:** Cách ánh xạ tọa độ Toán học `(x, y)` sang hệ tọa độ pixel của thẻ `<canvas>`, cách dùng CSS Grid/Flexbox chuyển từ 2–3 cột trên Desktop về 1 cột trên Mobile, và cách tách trạng thái giao diện khi gọi dữ liệu bất đồng bộ `fetch`.
+---
 
-### 3. Hiện thực màn hình Danh sách khóa học (`pages/courses.html` — Vai Khách, SV1)
-- **Công cụ:** Gemini / Antigravity AI Assistant + Figma MCP
-- **Prompt chính:** Chuyển thiết kế Figma `G02 · courses.html — Danh sách khóa học (Khách)` (Node `143:506`) gồm khung `Cozy Sidebar`, `Cozy TopBar`, lưới 3 thẻ học phần Giải tích 1–2 và thẻ chứng nhận hoàn thành sang HTML5 ngữ nghĩa, CSS Responsive `390px` (drawer menu) và module JS lọc học kỳ, tìm kiếm, xem Đề cương (Syllabus) và biểu mẫu Đăng ký học phần (`R/C`) có kiểm tra hợp lệ.
-- **Phần AI sinh:** Khung giao diện `pages/courses.html`, CSS dùng chung cho `Cozy Sidebar` / `Cozy TopBar` / hộp thoại Modal / Dark Mode trong `css/style.css` & `css/responsive.css`, cùng logic lọc và validate form trong `js/modules/courses.js`.
-- **Phần sinh viên tự thực hiện & chỉnh sửa:** Đối chiếu 12 biểu tượng SVG và màu sắc thanh tiến độ (`#C2591F`, `#059669`, `#B45309`) với Figma, kiểm thử lọc theo `HKI` / `HKII`, thử nhập sai/bỏ trống form Đăng ký khóa học để kiểm chứng báo lỗi đỏ `#E11D48` và lưu dữ liệu mới vào `localStorage`.
-- **Cách kiểm chứng:** Chạy trực tiếp trên VS Code Live Server, kiểm tra DevTools Console không có lỗi, thử nghiệm `?state=loading`, `?state=empty`, `?state=error` và kiểm tra ngăn kéo Sidebar ở màn hình Mobile `390px`.
-- **Điều học được:** Cách tái sử dụng hệ thống khung Sidebar/TopBar đồng nhất cho các trang tiếp theo, kỹ thuật lọc mảng kết hợp nhiều điều kiện (từ khóa + học kỳ) và cách kiểm tra dữ liệu biểu mẫu phía client trước khi lưu vào Mock API.
+## 2. Nhật ký Khai báo Chi tiết Theo Thành viên
 
-### 4. Hiện thực cụm màn hình Học bài, Đồ thị, Luyện tập, Flashcards, Thi & Tiến độ (SV1)
-- **Công cụ:** Gemini / Antigravity AI Assistant + Figma MCP
-- **Prompt chính:** Xây dựng 6 màn hình còn lại của SV1 (`gallery.html`, `lesson-view.html`, `practice.html`, `flashcards.html`, `exam-taking.html`, `my-progress.html`) kèm `403.html`, `404.html` sử dụng chung `shell.js`, `api.js` và bộ vẽ đồ thị Canvas đa hàm số `graph-canvas.js`.
-- **Phần AI sinh:** Khung HTML ngữ nghĩa, CSS tương tác (lật thẻ 3D, highlight từng bước, bảng câu hỏi thi) và các module JS kết nối `db.json` / `localStorage`.
-- **Phần sinh viên tự thực hiện & chỉnh sửa:** Kiểm thử kéo 4 thanh trượt `a, b, Δx, x₀` trên `lesson-view.html`, kiểm thử nút `Prev/Next` trên `practice.html`, nộp bài thi tính điểm tự động trên `exam-taking.html` và kiểm tra cập nhật trên `my-progress.html`.
-- **Cách kiểm chứng:** Chạy `node --check` toàn bộ file JS và mở từng trang trên VS Code Live Server ở cả Desktop và Mobile `390px`.
-- **Điều học được:** Cách tổ chức module JS tách biệt theo từng màn hình và tái sử dụng hàm dùng chung để không lặp code.
+### A. Sinh viên 1 — Nguyễn Mạnh Cường (Khách, Sinh viên & Đồ thị Canvas)
+- **Hạng mục dùng AI hỗ trợ:**
+  1. Tham khảo quy chuẩn cấu trúc thư mục, nhánh Git (`main` / `dev` / `feature/*`) và khung bảng kiểm kê màn hình ban đầu.
+  2. Hỗ trợ chuyển bản thiết kế Figma các màn `index.html`, `courses.html`, `gallery.html`, `lesson-view.html`, `practice.html`, `exam-taking.html`, `my-progress.html`, `flashcards.html` sang HTML5 ngữ nghĩa và kết nối `CalculusGraphEngine`.
+- **Phần SV1 tự thiết kế, kiểm chứng & chỉnh sửa:**
+  - Trực tiếp kiểm chứng hệ số góc tiếp tuyến $f'(x_0)$, tổng Riemann trái/phải/điểm giữa trên `lesson-view.html` theo giáo trình Giải tích 1–2 ĐH Thủy Lợi.
+  - Kiểm thử trực tiếp đồng hồ đếm ngược, giám sát chuyển tab trên `exam-taking.html`, lật thẻ 3D trên `flashcards.html` và Responsive Mobile `390px` trên Live Server.
+
+### B. Sinh viên 2 — Doãn Tuấn Anh (Giảng viên & Tầng dữ liệu Mock API)
+- **Hạng mục dùng AI hỗ trợ:**
+  1. Gợi ý dữ liệu mẫu câu hỏi, bài giảng và đề thi Giải tích 1–2 chuẩn cú pháp LaTeX/KaTeX cho `db.json`.
+  2. Tham khảo cơ chế kết nối kép `JSON Server (:3000)` tự động fallback sang `localStorage` và đồng bộ đa tab `BroadcastChannel` trong `js/api.js`.
+- **Phần SV2 tự thiết kế, kiểm chứng & chỉnh sửa:**
+  - Thiết kế lược đồ thực thể `db.json` (8 thực thể cốt lõi + dữ liệu mở rộng), thực hiện CRUD mềm (`archived`, `closed`, `cancelled`) và đồng bộ điểm chấm/nhận xét từ `grading.html` sang `my-progress.html`.
+  - Quản trị kho GitHub, cấu trúc nhánh v3.0 và review Pull Request chéo cho các thành viên.
+
+### C. Sinh viên 3 — Từ Thị Trà My (Quản trị viên, Shared Shell, RBAC & Nhất quán Dự án)
+- **Hạng mục dùng AI hỗ trợ:**
+  1. Tham khảo cấu trúc Design Tokens Light/Dark đạt chuẩn WCAG AA (`css/theme.css`, `css/style.css`, `css/responsive.css`) và bố cục Offcanvas Mobile `390px`.
+  2. Rà soát lỗi tương thích ES Modules giữa nhánh `feature/sv3-v3-update` và nhánh `origin/dev`, kiểm tra tự động toàn bộ liên kết nội bộ trên **27 tệp HTML** (kết quả: 0 link hỏng).
+  3. Rà soát và sửa lỗi giả lập trạng thái UI (`?state=empty`, `?state=loading`, `?state=error`) trong `js/auth.js`, `js/layout.js`, `js/modules/admin.js`, `js/main.js` và chuẩn hóa bộ tài liệu nộp bài (`README.md` 16 mục, `docs/project-proposal.md`, `docs/screen-inventory.md`, `docs/obs-evidence.md`).
+- **Phần SV3 tự thiết kế, kiểm chứng & làm chủ:**
+  - Trực tiếp thiết kế và kiểm soát luồng **RBAC 4 vai trò** (`enforceRole`, `ROLE_ALLOWED_PAGES`, `resolveSafeNextPath`, chặn URL trái quyền sang `403.html`).
+  - Kiểm chứng đầy đủ nghiệp vụ **3 màn Quản trị viên** (`admin-dashboard.html`: KPI, biểu đồ, cấu hình, xuất CSV/JSON Audit Logs; `admin-users.html`: lọc/sắp xếp/phân trang/đổi Bảng-Thẻ/duyệt & từ chối GV kèm lý do/khóa mềm; `admin-courses.html`: tạo-sửa-lưu trữ khóa học & chương, đổi thứ tự chương, kiểm duyệt bài giảng) và **8 màn dùng chung**.
+  - Kiểm thử trực tiếp 3 trạng thái `?state=loading`, `?state=empty`, `?state=error` không bị văng đăng xuất và kiểm thử Responsive `390px`.
+
+---
+
+## 3. Lưu ý về Cấu hình Cổng AI Tùy chọn trong Sản phẩm
+
+- Trong `pages/settings.html` (mục *Cổng AI Giải tích Hybrid*), người dùng có thể tùy chọn nhập Gemini API Key tạm thời nếu muốn thử nghiệm mở rộng.
+- Khóa này **tuyệt đối không hardcode trong mã nguồn** — chỉ lưu tạm trong `sessionStorage` (`calculuslab_gemini_api_key_v30`) và tự xóa khi đóng tab trình duyệt. Khi không nhập khóa, toàn bộ hệ thống chạy hoàn toàn độc lập bằng dữ liệu thật từ `db.json`.
+
+---
+
+## 4. Cam kết Liêm chính Học thuật & Sẵn sàng Bảo vệ
+
+Cả 3 thành viên cam kết nắm vững cấu trúc mã nguồn phần việc của mình (`api.js`, `auth.js`, `layout.js`, `main.js`, `graph-engine.js`, `guest.js`, `student.js`, `lecturer.js`, `admin.js`) và sẵn sàng thực hiện yêu cầu chỉnh sửa trực tiếp trong 5–10 phút tại buổi bảo vệ (thêm bộ lọc, đổi chế độ Bảng ↔ Thẻ, thêm trường form + validation, giả lập trạng thái rỗng/lỗi).

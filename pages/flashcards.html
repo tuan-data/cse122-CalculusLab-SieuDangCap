@@ -1,100 +1,83 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-bs-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CalculusLab — Thẻ công thức Flashcards</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="description" content="Ôn tập công thức Giải tích 1–2 bằng thẻ lật 3D hai mặt KaTeX và Mini Quiz kiểm tra trí nhớ nhanh." />
+  <title>Flashcards Công thức 3D &amp; Mini Quiz — CalculusLab</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" />
+  <script>
+    try {
+      const d = document.documentElement, t = localStorage.getItem('calculuslab_theme_v30'), a = JSON.parse(localStorage.getItem('calculuslab_appearance_v30') || '{}');
+      if (t === 'dark' || t === 'light') d.setAttribute('data-bs-theme', t);
+      const tm = { 'theme-teal': 'teal', 'theme-emerald': 'emerald', 'theme-rose': 'rose', 'theme-violet': 'violet' }, pm = { 'pattern-math-grid': 'math-grid', 'pattern-dot-grid': 'dot-grid' };
+      if (tm[a.equippedTheme]) d.setAttribute('data-accent', tm[a.equippedTheme]);
+      if (pm[a.equippedPattern]) d.setAttribute('data-bg-pattern', pm[a.equippedPattern]); if (a.equippedSkin === 'skin-glass') d.setAttribute('data-card-skin', 'glass');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../css/theme.css" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
-<body class="app-shell-body">
-  <div class="app-shell">
-    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
-    <aside class="cozy-sidebar" id="appSidebar" aria-label="Menu điều hướng hệ thống">
-      <a href="../index.html" class="sidebar-brand">
-        <span class="sidebar-logo-box"><img src="../assets/images/logo.png" alt="CalculusLab" width="34" height="34" class="sidebar-logo-img" /></span>
-        <span class="sidebar-brand-text">Calculus<span class="sidebar-brand-accent">Lab</span></span>
-      </a>
-      <nav class="sidebar-nav">
-        <a href="../index.html" class="sidebar-link"><img src="../assets/icons/nav-overview.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Tổng quan</span></a>
-        <a href="lesson-view.html" class="sidebar-link"><img src="../assets/icons/nav-lesson.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Học bài &amp; Đồ thị</span></a>
-        <a href="practice.html" class="sidebar-link"><img src="../assets/icons/nav-practice.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Luyện tập</span></a>
-        <a href="exam-taking.html" class="sidebar-link"><img src="../assets/icons/nav-exam.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Phòng thi ảo</span></a>
-        <a href="flashcards.html" class="sidebar-link active" aria-current="page"><img src="../assets/icons/nav-flashcards.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Flashcards</span></a>
-        <a href="courses.html" class="sidebar-link"><img src="../assets/icons/nav-courses.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Khóa học</span></a>
-        <a href="gallery.html" class="sidebar-link"><img src="../assets/icons/nav-gallery.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Gallery đồ thị</span></a>
-        <a href="my-progress.html" class="sidebar-link"><img src="../assets/icons/nav-progress.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Bảng điểm</span></a>
-      </nav>
-      <div class="sidebar-spacer"></div>
-      <div class="sidebar-streak"><span class="streak-label">Streak</span><strong class="streak-value">5 ngày</strong></div>
-    </aside>
+<body data-page="flashcards">
+  <div id="clAppShell"></div>
 
-    <div class="app-workspace">
-      <header class="cozy-topbar">
-        <div class="topbar-left">
-          <button type="button" class="mobile-menu-toggle app-sidebar-toggle" id="sidebarToggleBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="appSidebar">
-            <span class="hamburger-bar"></span><span class="hamburger-bar"></span><span class="hamburger-bar"></span>
-          </button>
-          <strong style="font-size:15px;">Ôn tập công thức Giải tích · Flashcard 2 mặt</strong>
-        </div>
-        <div class="topbar-right">
-          <button type="button" class="theme-switch" id="themeToggleBtn" aria-label="Đổi giao diện Sáng/Tối" aria-pressed="false">
-            <span class="theme-knob"><img src="../assets/icons/icon-sun.svg" alt="" width="14" height="14" /></span>
-            <span class="theme-moon"><img src="../assets/icons/icon-moon.svg" alt="" width="13" height="13" /></span>
-          </button>
-          <a href="my-progress.html" class="topbar-avatar">NC</a>
-        </div>
-      </header>
-
-      <main class="workspace-main">
-        <section class="courses-header-block">
-          <div class="courses-heading-row">
-            <div>
-              <h1 class="workspace-title">Thẻ công thức Giải tích 1–2</h1>
-              <p class="workspace-subtitle">Nhấn trực tiếp vào thẻ để lật xem công thức đầy đủ và ví dụ minh họa.</p>
-            </div>
-            <span class="course-pill pill-terracotta" id="fcProgressPill">Thẻ 1 / 2 · Đã thuộc: 0</span>
-          </div>
-        </section>
-
-        <section class="flashcard-stage" aria-label="Thẻ ghi nhớ công thức">
-          <div class="flashcard-inner" id="flashcardBox" role="button" tabindex="0" aria-label="Nhấn để lật thẻ">
-            <div class="flashcard-face flashcard-front">
-              <span class="course-pill pill-terracotta" id="fcTopicBadge">Đạo hàm</span>
-              <h2 id="fcFrontText" style="margin:0;font-size:21px;">Đang tải thẻ...</h2>
-              <span style="font-size:12px;color:var(--color-stone-500);">Nhấn để lật mặt sau ↻</span>
-            </div>
-            <div class="flashcard-face flashcard-back">
-              <span class="course-pill pill-emerald">Công thức &amp; Ví dụ</span>
-              <p id="fcBackText" style="margin:0;font-size:17px;font-weight:700;color:var(--color-espresso-900);"></p>
-              <p id="fcExampleText" style="margin:0;font-size:13.5px;color:var(--color-stone-600);"></p>
-            </div>
-          </div>
-
-          <div style="display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-course-syllabus" id="fcPrevBtn" style="flex:none;">← Thẻ trước</button>
-            <button type="button" class="btn btn-course-syllabus" id="fcReviewBtn" style="flex:none;">Cần ôn lại</button>
-            <button type="button" class="btn btn-course-primary" id="fcMasteredBtn" style="flex:none;">✓ Đã thuộc</button>
-            <button type="button" class="btn btn-course-syllabus" id="fcNextBtn" style="flex:none;">Thẻ tiếp →</button>
-          </div>
-        </section>
-
-        <footer class="workspace-footer">
-          <div class="footer-brand">
-            <img src="../assets/images/logo.png" alt="" width="24" height="24" class="footer-logo" />
-            <span class="footer-title">CalculusLab · Giải tích 1–2 (CSE122 BTL-01)</span>
-          </div>
-          <p class="footer-credits">Nhóm thực hiện: Nguyễn Mạnh Cường, Doãn Tuấn Anh, Từ Thị Trà My · © 2026</p>
-        </footer>
-      </main>
+  <template id="clPageContent">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <span class="cl-badge cl-badge-primary mb-1">GHI NHỚ CÔNG THỨC CHỦ ĐỘNG</span>
+        <h1 class="h4 fw-bold mb-0">Thẻ Flashcards 2 mặt (3D Flip) &amp; Mini Quiz cuối kỳ</h1>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="cl-badge cl-badge-completed tabular-nums" id="flashcardMasteryCounter" role="status" aria-live="polite">Đã thuộc: 0/6 thẻ</span>
+        <select id="flashcardFilterSelect" class="form-select form-select-sm" style="min-width: 175px;" aria-label="Lọc trạng thái thẻ">
+          <option value="ALL">Tất cả thẻ công thức</option>
+          <option value="REVIEW">Cần ôn lại</option>
+          <option value="MASTERED">Đã thuộc lòng</option>
+        </select>
+      </div>
     </div>
-  </div>
-  <div class="toast-notification" id="appToast" role="status" aria-live="polite" hidden></div>
-  <script src="../js/api.js" defer></script>
-  <script src="../js/modules/shell.js" defer></script>
-  <script src="../js/modules/flashcards.js" defer></script>
+
+    <div class="row g-4">
+      <!-- Sân khấu lật thẻ 3D -->
+      <div class="col-12 col-lg-6">
+        <div class="cl-flashcard-scene mb-3" id="flashcardScene" role="button" tabindex="0" aria-pressed="false" aria-label="Thẻ công thức 2 mặt — nhấn chuột, phím Space hoặc Enter để lật thẻ"></div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-neutral btn-sm" id="prevFlashcardBtn">← Thẻ trước</button>
+            <button type="button" class="btn btn-outline-neutral btn-sm" id="nextFlashcardBtn">Thẻ tiếp →</button>
+            <button type="button" class="btn btn-outline-neutral btn-sm" id="shuffleFlashcardsBtn" title="Xáo trộn ngẫu nhiên thứ tự thẻ"><i class="bi bi-shuffle"></i> Xáo trộn</button>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-warning btn-sm" id="markReviewBtn"><i class="bi bi-arrow-repeat"></i> Cần ôn lại</button>
+            <button type="button" class="btn btn-primary btn-sm" id="markMasteredBtn"><i class="bi bi-check2-circle"></i> Đã thuộc</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Quiz trắc nghiệm nhanh ôn thi cuối kỳ -->
+      <div class="col-12 col-lg-6">
+        <div class="cl-card">
+          <div class="cl-card-header">
+            <div>
+              <h2 class="h6 fw-bold mb-0"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>Mini Quiz kiểm tra trí nhớ nhanh</h2>
+              <span class="text-secondary cl-caption">Chọn đáp án cho 4 câu hỏi trọng tâm dưới đây để tự kiểm tra</span>
+            </div>
+          </div>
+          <div id="flashcardMiniQuizHost"></div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="../js/modules/student.js"></script>
 </body>
 </html>

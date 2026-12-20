@@ -24,12 +24,17 @@ import {
   resetUserPassword,
   enforceRole,
   syncSessionUser,
-  updateCurrentUserProfile
+  updateCurrentUserProfile,
+  resolveSafeNextPath
 } from './auth.js';
 import {
   renderGuestLayout,
   renderAuthenticatedShell,
   renderUserAvatar,
+  getInitials,
+  uniquifyAvatarSvg,
+  isNotificationForUser,
+  refreshTopbarUnreadBadge,
   getUserTitleLabel,
   AVATAR_PRESETS,
   AVATAR_INITIAL_COLORS,
@@ -43,6 +48,44 @@ import {
   cropAndCompressAvatarImage,
   buildEquipPatch
 } from './modules/rewards.js';
+const GEMINI_SESSION_KEY = 'calculuslab_gemini_api_key_v30';
+
+function getGeminiSessionKey() {
+  try {
+    return (sessionStorage.getItem(GEMINI_SESSION_KEY) || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+function setGeminiSessionKey(rawKey) {
+  const clean = String(rawKey || '').trim();
+  if (!clean) {
+    clearGeminiSessionKey();
+    return false;
+  }
+  sessionStorage.setItem(GEMINI_SESSION_KEY, clean);
+  return true;
+}
+
+function clearGeminiSessionKey() {
+  try {
+    sessionStorage.removeItem(GEMINI_SESSION_KEY);
+  } catch {
+    // Bỏ qua nếu trình duyệt chặn sessionStorage
+  }
+}
+
+function hasGeminiSessionKey() {
+  return getGeminiSessionKey().length >= 16;
+}
+
+function getMaskedGeminiKeyPreview() {
+  const key = getGeminiSessionKey();
+  if (!key) return '';
+  if (key.length <= 8) return '••••••••';
+  return `${key.slice(0, 4)}••••••••${key.slice(-4)}`;
+}
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -160,7 +203,7 @@ export function renderEmptyState({
   return `
     <div class="cl-state-box my-2">
       <div class="fs-1 text-secondary mb-2"><i class="bi ${icon}"></i></div>
-      <h6 class="fw-bold mb-1">${escapeHtml(title)}</h6>
+      <p class="h6 fw-bold mb-1">${escapeHtml(title)}</p>
       <p class="text-secondary small mb-3 mx-auto" style="max-width: 440px;">${escapeHtml(message)}</p>
       ${
         actionId
@@ -171,14 +214,146 @@ export function renderEmptyState({
   `;
 }
 
+/**
+ * Trì hoãn thực thi hàm tìm kiếm (Debounce 250ms) để tối ưu hiệu năng DOM
+ */
+export function debounce(fn, delay = 250) {
+  let timerId = null;
+  return (...args) => {
+    clearTimeout(timerId);
+    timerId = setTimeout(() => fn(...args), delay);
+  };
+}
+
+/**
+ * Sinh thanh phân trang chuẩn (mặc định 10 dòng/trang, tự khóa nút Đầu/Trước và Tiếp/Cuối ở biên)
+ */
+export function renderPaginationBar({ currentPage = 1, totalItems = 0, pageSize = 10 }) {
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  if (totalItems <= pageSize) return '';
+
+  const safePage = Math.min(totalPages, Math.max(1, Number(currentPage) || 1));
+  const startIdx = (safePage - 1) * pageSize + 1;
+  const endIdx = Math.min(totalItems, safePage * pageSize);
+  const isFirst = safePage <= 1;
+  const isLast = safePage >= totalPages;
+
+  const pages = [];
+  const winStart = Math.max(1, safePage - 2);
+  const winEnd = Math.min(totalPages, winStart + 4);
+  const adjStart = Math.max(1, winEnd - 4);
+  for (let p = adjStart; p <= winEnd; p++) {
+    pages.push(p);
+  }
+
+  return `
+    <nav class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 mt-2 border-top" aria-label="Phân trang danh sách">
+      <span class="small text-secondary tabular-nums">
+        Hiển thị <strong>${startIdx}–${endIdx}</strong> / <strong>${totalItems}</strong> bản ghi (Trang ${safePage}/${totalPages})
+      </span>
+      <div class="d-flex flex-wrap gap-1">
+        <button type="button" class="btn btn-outline-neutral btn-sm" data-cl-page="1" ${isFirst ? 'disabled' : ''} aria-label="Trang đầu">« Đầu</button>
+        <button type="button" class="btn btn-outline-neutral btn-sm" data-cl-page="${safePage - 1}" ${isFirst ? 'disabled' : ''} aria-label="Trang trước">‹ Trước</button>
+        ${pages
+          .map(
+            (p) => `
+            <button type="button" class="btn ${p === safePage ? 'btn-primary' : 'btn-outline-neutral'} btn-sm tabular-nums" data-cl-page="${p}" ${p === safePage ? 'aria-current="page"' : ''}>
+              ${p}
+            </button>
+          `
+          )
+          .join('')}
+        <button type="button" class="btn btn-outline-neutral btn-sm" data-cl-page="${safePage + 1}" ${isLast ? 'disabled' : ''} aria-label="Trang tiếp">Tiếp ›</button>
+        <button type="button" class="btn btn-outline-neutral btn-sm" data-cl-page="${totalPages}" ${isLast ? 'disabled' : ''} aria-label="Trang cuối">Cuối »</button>
+      </div>
+    </nav>
+  `;
+}
+
+export function bindPaginationEvents(containerEl, onPageChange) {
+  if (!containerEl || typeof onPageChange !== 'function') return;
+  containerEl.querySelectorAll('[data-cl-page]').forEach((btn) => {
+    btn.onclick = () => {
+      if (btn.disabled) return;
+      const targetPage = Number(btn.dataset.clPage);
+      if (Number.isFinite(targetPage) && targetPage >= 1) {
+        onPageChange(targetPage);
+      }
+    };
+  });
+}
+
+/**
+ * Khóa nút Submit (disabled + spinner) trong suốt quá trình xử lý bất đồng bộ để chống gửi trùng
+ */
+export async function withSubmitLock(btn, asyncFn) {
+  if (!btn) return asyncFn();
+  if (btn.disabled) return undefined;
+  const originalHtml = btn.innerHTML;
+  btn.disabled = true;
+  btn.setAttribute('aria-busy', 'true');
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Đang xử lý...';
+  try {
+    return await asyncFn();
+  } finally {
+    btn.disabled = false;
+    btn.removeAttribute('aria-busy');
+    btn.innerHTML = originalHtml;
+  }
+}
+
+/**
+ * Xuất bảng dữ liệu ra tệp CSV chuẩn UTF-8 kèm BOM (\uFEFF) để mở tiếng Việt trên Microsoft Excel không lỗi font
+ */
+export function exportToCsvFile(filename, headers = [], rows = []) {
+  const sanitizeCsvCell = (val) => {
+    let text = String(val ?? '').replace(/\r?\n/g, ' ').trim();
+    if (/^[=+\-@]/.test(text)) {
+      text = `'${text}`;
+    }
+    return `"${text.replace(/"/g, '""')}"`;
+  };
+
+  const lines = [
+    headers.map(sanitizeCsvCell).join(','),
+    ...rows.map((row) => row.map(sanitizeCsvCell).join(','))
+  ];
+  const csvWithBom = `\uFEFF${lines.join('\r\n')}`;
+  const blob = new Blob([csvWithBom], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename.endsWith('.csv') ? filename : `${filename}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/**
+ * Xuất dữ liệu báo cáo ra tệp JSON định dạng đẹp (2 spaces)
+ */
+export function exportToJsonFile(filename, payload) {
+  const jsonText = JSON.stringify(payload, null, 2);
+  const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename.endsWith('.json') ? filename : `${filename}.json`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function renderErrorState({
   message = 'Không thể kết nối tới nguồn dữ liệu Mock API.',
   retryId = 'clRetryLoadBtn'
 } = {}) {
   return `
-    <div class="cl-state-box border-danger my-2">
+    <div class="cl-state-box border-danger my-2" role="alert">
       <div class="fs-1 text-danger mb-2"><i class="bi bi-wifi-off"></i></div>
-      <h6 class="fw-bold text-danger mb-1">Đã xảy ra lỗi tải dữ liệu</h6>
+      <p class="h6 fw-bold text-danger mb-1">Đã xảy ra lỗi tải dữ liệu</p>
       <p class="text-secondary small mb-3">${escapeHtml(message)}</p>
       <a href="${window.location.pathname}" class="btn btn-primary btn-sm" id="${retryId}">
         <i class="bi bi-arrow-clockwise"></i> Kết nối &amp; Tải lại
@@ -198,12 +373,8 @@ function initLoginPage() {
   const errBox = document.getElementById('loginErrorAlert');
 
   const navigateAfterLogin = (user) => {
-    const nextFile = new URLSearchParams(window.location.search).get('next');
-    if (nextFile && !nextFile.includes('login')) {
-      window.location.href = `${getRootPrefix()}/pages/${nextFile}`;
-      return;
-    }
-    window.location.href = getRoleHomePath(user.role);
+    const nextParam = new URLSearchParams(window.location.search).get('next');
+    window.location.href = resolveSafeNextPath(nextParam, user.role);
   };
 
   if (demoHost) {
@@ -245,20 +416,31 @@ function initLoginPage() {
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (errBox) errBox.hidden = true;
-    const email = document.getElementById('loginEmail').value.trim();
-    const password = document.getElementById('loginPassword').value;
+    const emailEl = document.getElementById('loginEmail');
+    const pwdEl = document.getElementById('loginPassword');
+    const email = emailEl?.value.trim() || '';
+    const password = pwdEl?.value || '';
 
-    try {
-      const user = await loginWithCredentials(email, password);
-      showToast(`Đăng nhập thành công (${user.fullName})!`, 'success');
-      setTimeout(() => navigateAfterLogin(user), 350);
-    } catch (err) {
-      if (errBox) {
-        errBox.textContent = err.message;
-        errBox.hidden = false;
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const pwdValid = password.length >= 1;
+    emailEl?.classList.toggle('is-invalid', !emailValid);
+    pwdEl?.classList.toggle('is-invalid', !pwdValid);
+    if (!emailValid || !pwdValid) return;
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    await withSubmitLock(submitBtn, async () => {
+      try {
+        const user = await loginWithCredentials(email, password);
+        showToast(`Đăng nhập thành công (${user.fullName})!`, 'success');
+        setTimeout(() => navigateAfterLogin(user), 350);
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = err.message;
+          errBox.hidden = false;
+        }
+        showToast(err.message, 'danger');
       }
-      showToast(err.message, 'danger');
-    }
+    });
   });
 }
 
@@ -270,44 +452,64 @@ function initRegisterPage() {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const fullName = document.getElementById('regFullName').value.trim();
-    const email = document.getElementById('regEmail').value.trim();
-    const role = document.getElementById('regRole').value;
-    const department = document.getElementById('regDepartment').value.trim();
-    const password = document.getElementById('regPassword').value;
-    const confirmPwd = document.getElementById('regConfirmPassword').value;
+    const nameEl = document.getElementById('regFullName');
+    const emailEl = document.getElementById('regEmail');
+    const roleEl = document.getElementById('regRole');
+    const deptEl = document.getElementById('regDepartment');
+    const pwdEl = document.getElementById('regPassword');
+    const confirmEl = document.getElementById('regConfirmPassword');
 
-    if (fullName.length < 3 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const fullName = nameEl.value.trim();
+    const email = emailEl.value.trim();
+    const role = roleEl.value;
+    const department = deptEl.value.trim();
+    const password = pwdEl.value;
+    const confirmPwd = confirmEl.value;
+
+    const nameOk = fullName.length >= 3;
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const pwdOk = password.length >= 6;
+    const confirmOk = confirmPwd.length >= 6 && password === confirmPwd;
+
+    nameEl.classList.toggle('is-invalid', !nameOk);
+    emailEl.classList.toggle('is-invalid', !emailOk);
+    pwdEl.classList.toggle('is-invalid', !pwdOk);
+    confirmEl.classList.toggle('is-invalid', !confirmOk);
+
+    if (!nameOk || !emailOk) {
       showToast('Vui lòng nhập Họ tên hợp lệ và địa chỉ Email đúng chuẩn.', 'danger');
       return;
     }
-    if (password.length < 6 || password !== confirmPwd) {
+    if (!pwdOk || !confirmOk) {
       showToast('Mật khẩu cần tối thiểu 6 ký tự và khớp với ô xác nhận mật khẩu.', 'danger');
       return;
     }
 
-    try {
-      const created = await registerAccount({ fullName, email, password, role, department });
-      if (created.status === 'pending') {
-        form.hidden = true;
-        msgBox.hidden = false;
-        msgBox.innerHTML = `
-          <div class="text-center py-3">
-            <div class="mb-2">${renderStatusBadge('pending', 'Đang chờ Quản trị viên phê duyệt')}</div>
-            <h5 class="fw-bold mb-2">Đã gửi hồ sơ đăng ký Giảng viên!</h5>
-            <p class="text-secondary small mb-3">Tài khoản <strong>${escapeHtml(created.email)}</strong> đã được chuyển vào hàng đợi duyệt của Quản trị viên Từ Thị Trà My.</p>
-            <a href="login.html" class="btn btn-primary">Quay về trang Đăng nhập</a>
-          </div>
-        `;
-      } else {
-        showToast('Đăng ký tài khoản Sinh viên thành công!', 'success');
-        setTimeout(() => {
-          window.location.href = getRoleHomePath('student');
-        }, 450);
+    const submitBtn = form.querySelector('button[type="submit"]');
+    await withSubmitLock(submitBtn, async () => {
+      try {
+        const created = await registerAccount({ fullName, email, password, role, department });
+        if (created.status === 'pending') {
+          form.hidden = true;
+          msgBox.hidden = false;
+          msgBox.innerHTML = `
+            <div class="text-center py-3">
+              <div class="mb-2">${renderStatusBadge('pending', 'Đang chờ Quản trị viên phê duyệt')}</div>
+              <h2 class="h5 fw-bold mb-2">Đã gửi hồ sơ đăng ký Giảng viên!</h2>
+              <p class="text-secondary small mb-3">Tài khoản <strong>${escapeHtml(created.email)}</strong> đã được chuyển vào hàng đợi duyệt của Quản trị viên Từ Thị Trà My.</p>
+              <a href="login.html" class="btn btn-primary">Quay về trang Đăng nhập</a>
+            </div>
+          `;
+        } else {
+          showToast('Đăng ký tài khoản Sinh viên thành công!', 'success');
+          setTimeout(() => {
+            window.location.href = getRoleHomePath('student');
+          }, 450);
+        }
+      } catch (err) {
+        showToast(err.message, 'danger');
       }
-    } catch (err) {
-      showToast(err.message, 'danger');
-    }
+    });
   });
 }
 
@@ -324,20 +526,37 @@ function initForgotPasswordPage() {
 
   step1.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const email = document.getElementById('fpEmail').value.trim().toLowerCase();
-    const users = await getCollection('users');
-    const exists = users.find((u) => u.email.toLowerCase() === email);
-    if (!exists) {
-      showToast('Không tìm thấy tài khoản nào đăng ký với email này!', 'danger');
+    const emailEl = document.getElementById('fpEmail');
+    const email = (emailEl?.value || '').trim().toLowerCase();
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    emailEl?.classList.toggle('is-invalid', !emailValid);
+    if (!emailValid) {
+      showToast('Vui lòng nhập địa chỉ email tài khoản hợp lệ.', 'danger');
       return;
     }
-    targetEmail = email;
-    generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
-    step1.hidden = true;
-    step2.hidden = false;
-    badge.textContent = 'Bước 2/3 · Xác thực OTP';
-    document.getElementById('fpDemoOtpHint').textContent = generatedOtp;
-    showToast(`Đã gửi mã OTP xác thực (${generatedOtp}) tới ${targetEmail}!`, 'info');
+
+    const submitBtn = step1.querySelector('button[type="submit"]');
+    await withSubmitLock(submitBtn, async () => {
+      try {
+        const users = await getCollection('users');
+        const exists = users.find((u) => String(u.email || '').toLowerCase() === email);
+        if (!exists) {
+          emailEl?.classList.add('is-invalid');
+          showToast('Không tìm thấy tài khoản nào đăng ký với email này!', 'danger');
+          return;
+        }
+        emailEl?.classList.remove('is-invalid');
+        targetEmail = email;
+        generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+        step1.hidden = true;
+        step2.hidden = false;
+        badge.textContent = 'Bước 2/3 · Xác thực OTP';
+        document.getElementById('fpDemoOtpHint').textContent = generatedOtp;
+        showToast(`Đã gửi mã OTP xác thực (${generatedOtp}) tới ${targetEmail}!`, 'info');
+      } catch (err) {
+        showToast(err.message || 'Không thể kiểm tra email lúc này.', 'danger');
+      }
+    });
   });
 
   step2.addEventListener('submit', (e) => {
@@ -376,12 +595,17 @@ async function initProfilePage() {
 
   const host = document.getElementById('profilePageHost');
   if (!host) return;
+  host.innerHTML = renderLoadingSkeleton(2);
 
   let rewards = DEFAULT_REWARDS;
   try {
     const loaded = await getCollection('rewards');
     if (Array.isArray(loaded) && loaded.length) rewards = loaded;
-  } catch {
+  } catch (err) {
+    if ((new URLSearchParams(window.location.search).get('state') || '').toLowerCase() === 'error') {
+      host.innerHTML = renderErrorState({ message: err.message });
+      return;
+    }
     rewards = DEFAULT_REWARDS;
   }
 
@@ -390,8 +614,23 @@ async function initProfilePage() {
   let draftValue = u.avatarValue || 'indigo';
   let activeStudioTab = draftType === 'upload' ? 'upload' : draftType === 'preset' ? 'preset' : 'initials';
   let uploadMetaNote = '';
+  let draftProfileForm = {
+    fullName: u.fullName || '',
+    department: u.department || '',
+    className: u.className || ''
+  };
+
+  function captureUnsavedProfileInputs() {
+    const nameInp = document.getElementById('pfFullName');
+    const deptInp = document.getElementById('pfDepartment');
+    const classInp = document.getElementById('pfClassName');
+    if (nameInp) draftProfileForm.fullName = nameInp.value;
+    if (deptInp) draftProfileForm.department = deptInp.value;
+    if (classInp) draftProfileForm.className = classInp.value;
+  }
 
   function renderProfileView() {
+    captureUnsavedProfileInputs();
     const ownedSet = new Set(u.ownedRewards || ['frame-default', 'theme-indigo', 'pattern-clean', 'skin-default']);
     const ownedFrames = rewards.filter((r) => r.category === 'frame' && (ownedSet.has(r.id) || r.cost === 0));
     const ownedTitles = rewards.filter((r) => r.category === 'title' && r.subtype === 'title' && ownedSet.has(r.id));
@@ -417,7 +656,7 @@ async function initProfilePage() {
               </button>
             </div>
 
-            <h5 class="fw-bold mb-1">${escapeHtml(u.fullName)}</h5>
+            <h2 class="h5 fw-bold mb-1">${escapeHtml(u.fullName)}</h2>
             ${
               titleLabel
                 ? `<div class="mb-2"><span class="cl-user-title-pill"><i class="bi bi-award-fill"></i> ${escapeHtml(titleLabel)}</span></div>`
@@ -432,7 +671,7 @@ async function initProfilePage() {
             <div class="p-3 rounded-3 bg-body-tertiary border text-start small tabular-nums mb-3">
               <div class="mb-1"><strong>Mã định danh:</strong> ${escapeHtml(u.code || 'CL-01')}</div>
               <div class="mb-1"><strong>Đơn vị:</strong> ${escapeHtml(u.department || 'ĐH Thủy Lợi')}</div>
-              <div><strong>Tích lũy:</strong> ${u.streakDays || 12} ngày · <strong class="text-primary">${Number(u.xp || 0).toLocaleString('vi-VN')} XP</strong></div>
+              <div><strong>Tích lũy:</strong> ${u.streakDays ?? 0} ngày · <strong class="text-primary">${Number(u.xp ?? 0).toLocaleString('vi-VN')} XP</strong></div>
             </div>
 
             <a href="xp-shop.html" class="btn btn-soft-primary btn-sm w-100">
@@ -443,7 +682,7 @@ async function initProfilePage() {
           <!-- Tủ đồ Khung viền & Danh hiệu đã mở khóa -->
           <div class="cl-card">
             <div class="d-flex justify-content-between align-items-center mb-2">
-              <h6 class="fw-bold mb-0"><i class="bi bi-stars text-warning me-1"></i>Khung viền &amp; Danh hiệu</h6>
+              <h2 class="h6 fw-bold mb-0"><i class="bi bi-stars text-warning me-1"></i>Khung viền &amp; Danh hiệu</h2>
               <a href="xp-shop.html" class="cl-caption text-decoration-none">+Đổi thêm</a>
             </div>
 
@@ -473,7 +712,7 @@ async function initProfilePage() {
           <section class="cl-card" id="avatar-studio">
             <div class="cl-card-header flex-wrap">
               <div>
-                <h6 class="fw-bold mb-0"><i class="bi bi-person-bounding-box text-primary me-1"></i>Tùy chỉnh Ảnh đại diện cá nhân (Avatar Studio)</h6>
+                <h2 class="h6 fw-bold mb-0"><i class="bi bi-person-bounding-box text-primary me-1"></i>Tùy chỉnh Ảnh đại diện cá nhân (Avatar Studio)</h2>
                 <span class="text-secondary cl-caption">Hỗ trợ tải ảnh từ máy (tự cắt vuông 200×200px nén Base64), 10 mẫu SVG Toán học và Chữ cái đầu</span>
               </div>
               <button type="button" class="btn btn-outline-neutral btn-sm" id="resetDefaultAvatarBtn">
@@ -507,14 +746,14 @@ async function initProfilePage() {
             </div>
 
             <!-- 3 Tab Chế độ chọn Avatar -->
-            <div class="d-flex flex-wrap gap-2 mb-3">
-              <button type="button" class="btn btn-sm ${activeStudioTab === 'upload' ? 'btn-primary' : 'btn-outline-neutral'}" data-av-tab="upload">
+            <div class="d-flex flex-wrap gap-2 mb-3" role="tablist" aria-label="Chế độ chọn ảnh đại diện">
+              <button type="button" role="tab" aria-selected="${activeStudioTab === 'upload' ? 'true' : 'false'}" class="btn btn-sm ${activeStudioTab === 'upload' ? 'btn-primary' : 'btn-outline-neutral'}" data-av-tab="upload">
                 <i class="bi bi-upload"></i> 1. Tải ảnh lên (.JPG/.PNG/.WEBP)
               </button>
-              <button type="button" class="btn btn-sm ${activeStudioTab === 'preset' ? 'btn-primary' : 'btn-outline-neutral'}" data-av-tab="preset">
+              <button type="button" role="tab" aria-selected="${activeStudioTab === 'preset' ? 'true' : 'false'}" class="btn btn-sm ${activeStudioTab === 'preset' ? 'btn-primary' : 'btn-outline-neutral'}" data-av-tab="preset">
                 <i class="bi bi-bezier2"></i> 2. Bộ SVG Toán &amp; STEM (10 mẫu)
               </button>
-              <button type="button" class="btn btn-sm ${activeStudioTab === 'initials' ? 'btn-primary' : 'btn-outline-neutral'}" data-av-tab="initials">
+              <button type="button" role="tab" aria-selected="${activeStudioTab === 'initials' ? 'true' : 'false'}" class="btn btn-sm ${activeStudioTab === 'initials' ? 'btn-primary' : 'btn-outline-neutral'}" data-av-tab="initials">
                 <i class="bi bi-fonts"></i> 3. Chữ cái đầu &amp; Màu nền
               </button>
             </div>
@@ -523,11 +762,11 @@ async function initProfilePage() {
             <div id="avTabUploadPane" ${activeStudioTab === 'upload' ? '' : 'hidden'}>
               <div class="p-4 rounded-3 border border-dashed text-center bg-body-tertiary">
                 <i class="bi bi-cloud-arrow-up-fill fs-2 text-primary d-block mb-2"></i>
-                <p class="small fw-medium mb-1">Chọn ảnh chân dung từ máy tính của bạn</p>
+                <label for="avatarFileInput" class="small fw-medium mb-1 d-block">Chọn ảnh chân dung từ máy tính của bạn</label>
                 <p class="cl-caption text-secondary mb-3">
                   Hệ thống tự động cắt vuông chính giữa <code>200×200px</code> (JPEG 0.8) sang Base64 — nhẹ dưới 25KB, không bao giờ lỗi đường dẫn trên <code>file://</code> hay Live Server.
                 </p>
-                <input type="file" id="avatarFileInput" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm mx-auto" style="max-width: 340px;" />
+                <input type="file" id="avatarFileInput" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm mx-auto" style="max-width: 340px;" aria-label="Chọn tệp ảnh đại diện từ máy tính" />
               </div>
             </div>
 
@@ -538,7 +777,7 @@ async function initProfilePage() {
                   (p) => `
                   <div class="col-6 col-sm-4 col-md-3 col-xl-2">
                     <div class="cl-preset-option ${draftType === 'preset' && draftValue === p.id ? 'active' : ''}" data-pick-preset="${p.id}">
-                      <div class="mx-auto mb-1" style="width:48px;height:48px;border-radius:50%;overflow:hidden;">${p.svg}</div>
+                      <div class="mx-auto mb-1" style="width:48px;height:48px;border-radius:50%;overflow:hidden;">${uniquifyAvatarSvg(p.svg)}</div>
                       <div class="cl-caption fw-medium text-truncate">${escapeHtml(p.name)}</div>
                     </div>
                   </div>
@@ -549,7 +788,7 @@ async function initProfilePage() {
 
             <!-- Nội dung Tab 3: Chữ cái đầu & Bảng màu -->
             <div id="avTabInitialsPane" ${activeStudioTab === 'initials' ? '' : 'hidden'}>
-              <p class="small text-secondary mb-2">Chọn màu nền chuyển sắc cho chữ cái viết tắt <strong>${escapeHtml(u.fullName.split(' ').slice(-2).map((w) => w[0]).join('').toUpperCase())}</strong>:</p>
+              <p class="small text-secondary mb-2">Chọn màu nền chuyển sắc cho chữ cái viết tắt <strong>${escapeHtml(getInitials(draftProfileForm.fullName || u.fullName))}</strong>:</p>
               <div class="d-flex flex-wrap gap-3 align-items-center py-1">
                 ${AVATAR_INITIAL_COLORS.map(
                   (c) => `
@@ -568,24 +807,25 @@ async function initProfilePage() {
           </section>
 
           <!-- Form Cập nhật thông tin cá nhân -->
-          <form id="updateProfileForm" class="cl-card">
-            <h6 class="fw-bold mb-3">Cập nhật thông tin học vụ</h6>
+          <form id="updateProfileForm" class="cl-card" novalidate>
+            <h2 class="h6 fw-bold mb-3">Cập nhật thông tin học vụ</h2>
             <div class="row g-3 mb-3">
               <div class="col-12 col-md-6">
                 <label class="form-label small fw-medium" for="pfFullName">Họ và tên <span class="text-danger">*</span></label>
-                <input type="text" id="pfFullName" class="form-control" value="${escapeHtml(u.fullName)}" required />
+                <input type="text" id="pfFullName" class="form-control" value="${escapeHtml(draftProfileForm.fullName)}" required />
+                <div class="invalid-feedback">Họ và tên cần tối thiểu 3 ký tự.</div>
               </div>
               <div class="col-12 col-md-6">
-                <label class="form-label small fw-medium">Email đăng nhập (Cố định)</label>
-                <input type="email" class="form-control" value="${escapeHtml(u.email)}" disabled />
+                <label class="form-label small fw-medium" for="pfEmailFixed">Email đăng nhập (Cố định)</label>
+                <input type="email" id="pfEmailFixed" class="form-control" value="${escapeHtml(u.email)}" disabled />
               </div>
               <div class="col-12 col-md-6">
                 <label class="form-label small fw-medium" for="pfDepartment">Khoa / Bộ môn</label>
-                <input type="text" id="pfDepartment" class="form-control" value="${escapeHtml(u.department || '')}" />
+                <input type="text" id="pfDepartment" class="form-control" value="${escapeHtml(draftProfileForm.department)}" />
               </div>
               <div class="col-12 col-md-6">
                 <label class="form-label small fw-medium" for="pfClassName">Lớp quản lý / Phụ trách</label>
-                <input type="text" id="pfClassName" class="form-control" value="${escapeHtml(u.className || '')}" />
+                <input type="text" id="pfClassName" class="form-control" value="${escapeHtml(draftProfileForm.className)}" />
               </div>
             </div>
             <div class="d-flex justify-content-end">
@@ -660,14 +900,16 @@ async function initProfilePage() {
       };
     });
 
-    document.getElementById('saveAvatarStudioBtn')?.addEventListener('click', async () => {
-      u = await updateCurrentUserProfile({
-        avatarType: draftType,
-        avatarValue: draftValue
+    document.getElementById('saveAvatarStudioBtn')?.addEventListener('click', async (e) => {
+      await withSubmitLock(e.currentTarget, async () => {
+        u = await updateCurrentUserProfile({
+          avatarType: draftType,
+          avatarValue: draftValue
+        });
+        launchFormulaConfetti(false);
+        renderProfileView();
+        showToast('Đã lưu và đồng bộ Avatar mới trên Topbar, Sidebar, Hồ sơ & Bảng xếp hạng!', 'success');
       });
-      launchFormulaConfetti(false);
-      renderProfileView();
-      showToast('Đã lưu và đồng bộ Avatar mới trên Topbar, Sidebar, Hồ sơ & Bảng xếp hạng!', 'success');
     });
 
     document.getElementById('resetDefaultAvatarBtn')?.addEventListener('click', async () => {
@@ -696,17 +938,24 @@ async function initProfilePage() {
 
     document.getElementById('updateProfileForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const fullName = document.getElementById('pfFullName').value.trim();
+      const nameEl = document.getElementById('pfFullName');
+      const fullName = nameEl.value.trim();
       const department = document.getElementById('pfDepartment').value.trim();
       const className = document.getElementById('pfClassName').value.trim();
-      if (fullName.length < 3) {
+      const nameOk = fullName.length >= 3;
+      nameEl.classList.toggle('is-invalid', !nameOk);
+      if (!nameOk) {
         showToast('Họ và tên phải có tối thiểu 3 ký tự.', 'danger');
         return;
       }
-      u = await updateCurrentUserProfile({ fullName, department, className });
-      await syncSessionUser();
-      renderProfileView();
-      showToast('Đã lưu thông tin hồ sơ cá nhân thành công!', 'success');
+      const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
+      await withSubmitLock(submitBtn, async () => {
+        u = await updateCurrentUserProfile({ fullName, department, className });
+        draftProfileForm = { fullName, department, className };
+        await syncSessionUser();
+        renderProfileView();
+        showToast('Đã lưu thông tin hồ sơ cá nhân thành công!', 'success');
+      });
     });
   }
 
@@ -720,12 +969,21 @@ async function initSettingsPage() {
 
   const host = document.getElementById('settingsPageHost');
   if (!host) return;
+  host.innerHTML = renderLoadingSkeleton(3);
 
-  const [settings, loadedRewards] = await Promise.all([
-    getCollection('settings'),
-    getCollection('rewards').catch(() => DEFAULT_REWARDS)
-  ]);
-  const rewards = Array.isArray(loadedRewards) && loadedRewards.length ? loadedRewards : DEFAULT_REWARDS;
+  let settings = {};
+  let rewards = DEFAULT_REWARDS;
+  try {
+    const [loadedSettings, loadedRewards] = await Promise.all([
+      getCollection('settings'),
+      getCollection('rewards')
+    ]);
+    settings = loadedSettings || {};
+    rewards = Array.isArray(loadedRewards) && loadedRewards.length ? loadedRewards : DEFAULT_REWARDS;
+  } catch (err) {
+    host.innerHTML = renderErrorState({ message: err.message });
+    return;
+  }
   let u = session.user;
 
   function renderSettingsView() {
@@ -740,45 +998,45 @@ async function initSettingsPage() {
       <div class="row g-4">
         <div class="col-12 col-lg-7 d-flex flex-column gap-4">
           <div class="cl-card">
-            <h6 class="fw-bold mb-3">Tùy chỉnh Giao diện Sáng/Tối &amp; Công tắc tính năng</h6>
+            <h2 class="h6 fw-bold mb-3">Tùy chỉnh Giao diện Sáng/Tối &amp; Công tắc tính năng</h2>
             <div class="d-flex flex-column gap-3">
               <div class="p-3 rounded-3 border bg-body-tertiary d-flex justify-content-between align-items-center">
                 <div>
-                  <div class="fw-bold small">Chế độ giao diện Tối (Soft Charcoal-Indigo)</div>
+                  <label for="stDarkSwitch" class="fw-bold small d-block mb-0" style="cursor:pointer;">Chế độ giao diện Tối (Soft Charcoal-Indigo)</label>
                   <div class="text-secondary cl-caption">Đồng bộ tức thì trên toàn bộ trang và đồ thị Canvas</div>
                 </div>
                 <div class="form-check form-switch m-0">
-                  <input class="form-check-input" type="checkbox" id="stDarkSwitch" ${isDark ? 'checked' : ''} />
+                  <input class="form-check-input" type="checkbox" role="switch" id="stDarkSwitch" aria-label="Bật tắt chế độ giao diện Tối" ${isDark ? 'checked' : ''} />
                 </div>
               </div>
 
               <div class="p-3 rounded-3 border bg-body-tertiary d-flex justify-content-between align-items-center">
                 <div>
-                  <div class="fw-bold small">Thông báo điểm chấm &amp; nhận xét mới</div>
+                  <label for="stEmailNotifSwitch" class="fw-bold small d-block mb-0" style="cursor:pointer;">Thông báo điểm chấm &amp; nhận xét mới</label>
                   <div class="text-secondary cl-caption">Hiển thị huy hiệu số thông báo chưa đọc trên Topbar</div>
                 </div>
                 <div class="form-check form-switch m-0">
-                  <input class="form-check-input" type="checkbox" id="stEmailNotifSwitch" ${settings.emailNotifications !== false ? 'checked' : ''} />
+                  <input class="form-check-input" type="checkbox" role="switch" id="stEmailNotifSwitch" aria-label="Thông báo điểm chấm và nhận xét mới" ${settings.emailNotifications !== false ? 'checked' : ''} />
                 </div>
               </div>
 
               <div class="p-3 rounded-3 border bg-body-tertiary d-flex justify-content-between align-items-center">
                 <div>
-                  <div class="fw-bold small">Tự động lưu nháp bài luyện tập</div>
+                  <label for="stAutoSaveSwitch" class="fw-bold small d-block mb-0" style="cursor:pointer;">Tự động lưu nháp bài luyện tập</label>
                   <div class="text-secondary cl-caption">Giữ nguyên sổ tay ghi chú và trạng thái thẻ Flashcards</div>
                 </div>
                 <div class="form-check form-switch m-0">
-                  <input class="form-check-input" type="checkbox" id="stAutoSaveSwitch" ${settings.autoSavePractice !== false ? 'checked' : ''} />
+                  <input class="form-check-input" type="checkbox" role="switch" id="stAutoSaveSwitch" aria-label="Tự động lưu nháp bài luyện tập" ${settings.autoSavePractice !== false ? 'checked' : ''} />
                 </div>
               </div>
 
               <div class="p-3 rounded-3 border bg-body-tertiary d-flex justify-content-between align-items-center">
                 <div>
-                  <div class="fw-bold small">Nhắc nhở lịch thi bấm giờ trước 30 phút</div>
+                  <label for="stExamRemindSwitch" class="fw-bold small d-block mb-0" style="cursor:pointer;">Nhắc nhở lịch thi bấm giờ trước 30 phút</label>
                   <div class="text-secondary cl-caption">Cảnh báo các đề kiểm tra sắp đóng nộp</div>
                 </div>
                 <div class="form-check form-switch m-0">
-                  <input class="form-check-input" type="checkbox" id="stExamRemindSwitch" ${settings.examReminder !== false ? 'checked' : ''} />
+                  <input class="form-check-input" type="checkbox" role="switch" id="stExamRemindSwitch" aria-label="Nhắc nhở lịch thi bấm giờ trước 30 phút" ${settings.examReminder !== false ? 'checked' : ''} />
                 </div>
               </div>
             </div>
@@ -788,7 +1046,7 @@ async function initSettingsPage() {
           <div class="cl-card" id="unlocked-skins">
             <div class="cl-card-header flex-wrap">
               <div>
-                <h6 class="fw-bold mb-0"><i class="bi bi-palette2 text-primary me-1"></i>Kho giao diện đã mở khóa (XP Shop)</h6>
+                <h2 class="h6 fw-bold mb-0"><i class="bi bi-palette2 text-primary me-1"></i>Kho giao diện đã mở khóa (XP Shop)</h2>
                 <span class="text-secondary cl-caption">Chuyển đổi nhanh giữa các gói Bảng màu, Họa tiết nền và Thẻ kính mờ bạn đã sở hữu</span>
               </div>
               <a href="xp-shop.html" class="btn btn-soft-primary btn-sm"><i class="bi bi-gem"></i> Đổi thêm vật phẩm</a>
@@ -818,25 +1076,25 @@ async function initSettingsPage() {
               </div>
 
               <div class="col-12 col-md-6">
-                <div class="p-2.5 px-3 py-2 rounded-3 border bg-body-tertiary d-flex justify-content-between align-items-center">
+                <div class="px-3 py-2 rounded-3 border bg-body-tertiary d-flex justify-content-between align-items-center">
                   <div>
-                    <div class="small fw-medium">Thẻ kính mờ Glassmorphism</div>
+                    <label for="stGlassSkinSwitch" class="small fw-medium d-block mb-0" style="cursor:pointer;">Thẻ kính mờ Glassmorphism</label>
                     <div class="cl-caption text-secondary">${hasGlassSkin ? 'Đã mở khóa' : 'Chưa mở khóa (1.500 XP)'}</div>
                   </div>
                   <div class="form-check form-switch m-0">
-                    <input class="form-check-input" type="checkbox" id="stGlassSkinSwitch" ${u.equippedSkin === 'skin-glass' ? 'checked' : ''} ${hasGlassSkin ? '' : 'disabled'} />
+                    <input class="form-check-input" type="checkbox" role="switch" id="stGlassSkinSwitch" aria-label="Bật tắt thẻ kính mờ Glassmorphism" ${u.equippedSkin === 'skin-glass' ? 'checked' : ''} ${hasGlassSkin ? '' : 'disabled'} />
                   </div>
                 </div>
               </div>
 
               <div class="col-12 col-md-6">
-                <div class="p-2.5 px-3 py-2 rounded-3 border bg-body-tertiary d-flex justify-content-between align-items-center">
+                <div class="px-3 py-2 rounded-3 border bg-body-tertiary d-flex justify-content-between align-items-center">
                   <div>
-                    <div class="small fw-medium">Pháo giấy Công thức</div>
+                    <label for="stConfettiSwitch" class="small fw-medium d-block mb-0" style="cursor:pointer;">Pháo giấy Công thức</label>
                     <div class="cl-caption text-secondary">${hasConfetti ? 'Đã mở khóa' : 'Chưa mở khóa (700 XP)'}</div>
                   </div>
                   <div class="form-check form-switch m-0">
-                    <input class="form-check-input" type="checkbox" id="stConfettiSwitch" ${u.equippedEffect === 'effect-formula-confetti' ? 'checked' : ''} ${hasConfetti ? '' : 'disabled'} />
+                    <input class="form-check-input" type="checkbox" role="switch" id="stConfettiSwitch" aria-label="Bật tắt hiệu ứng pháo giấy công thức" ${u.equippedEffect === 'effect-formula-confetti' ? 'checked' : ''} ${hasConfetti ? '' : 'disabled'} />
                   </div>
                 </div>
               </div>
@@ -844,9 +1102,51 @@ async function initSettingsPage() {
           </div>
         </div>
 
-        <div class="col-12 col-lg-5">
+        <div class="col-12 col-lg-5 d-flex flex-column gap-4">
+          <!-- Cấu hình Cổng AI Hybrid an toàn qua sessionStorage (Sạch tuyệt đối VP-01) -->
+          <div class="cl-card cl-ai-card" id="ai-gateway-settings">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h2 class="h6 fw-bold mb-0"><i class="bi bi-stars text-primary me-1"></i>Cổng AI Giải tích Hybrid (Gemini Session Key)</h2>
+              <span class="cl-badge ${hasGeminiSessionKey() ? 'cl-badge-completed' : 'cl-badge-accent'}" id="stAiModeBadge">
+                ${hasGeminiSessionKey() ? 'Gemini 2.5 Flash Live' : 'Smart Rule-Based AI'}
+              </span>
+            </div>
+            <p class="text-secondary small mb-3">
+              Dán Gemini API Key của riêng bạn để nâng cấp sang mô hình ngôn ngữ trực tuyến. Khóa chỉ lưu tạm trong <code>sessionStorage</code> (tự xóa khi đóng tab, <strong>không hardcode</strong> trong mã nguồn). Khi để trống hoặc ngoại tuyến, cả 3 tính năng AI tự động chạy bằng <strong>Smart Rule-Based Calculus AI Engine</strong> đọc dữ liệu thật từ <code>db.json</code>.
+            </p>
+            <label for="stGeminiApiKeyInput" class="form-label small fw-medium mb-1">Gemini API Key tạm thời (Tùy chọn)</label>
+            <div class="input-group input-group-sm mb-2">
+              <input
+                type="password"
+                id="stGeminiApiKeyInput"
+                class="form-control"
+                placeholder="AIzaSy... (Để trống nếu dùng Smart Rule-Based AI)"
+                value="${escapeHtml(getGeminiSessionKey())}"
+                autocomplete="off"
+              />
+              <button type="button" class="btn btn-outline-neutral" id="stToggleGeminiKeyBtn" aria-label="Hiện hoặc ẩn Gemini API Key">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="cl-caption text-secondary mb-3" id="stGeminiKeyHint">
+              ${
+                hasGeminiSessionKey()
+                  ? `Đang kích hoạt khóa phiên: <strong>${escapeHtml(getMaskedGeminiKeyPreview())}</strong>`
+                  : 'Chưa gắn API Key — hệ thống đang vận hành ổn định bằng Smart Rule-Based AI nội bộ.'
+              }
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-primary btn-sm" id="stSaveGeminiKeyBtn">
+                <i class="bi bi-key-fill"></i> Lưu vào sessionStorage
+              </button>
+              <button type="button" class="btn btn-outline-neutral btn-sm" id="stClearGeminiKeyBtn">
+                <i class="bi bi-trash3"></i> Xóa Key phiên
+              </button>
+            </div>
+          </div>
+
           <div class="cl-card">
-            <h6 class="fw-bold mb-2">Quản lý Dữ liệu Mock API (db.json)</h6>
+            <h2 class="h6 fw-bold mb-2">Quản lý Dữ liệu Mock API (db.json)</h2>
             <p class="text-secondary small mb-3">
               Nếu bạn vừa thực hiện nhiều thao tác CRUD thử nghiệm (thêm bài giảng, đổi thưởng XP, nộp đề thi) và muốn đưa toàn bộ hệ thống về dữ liệu chuẩn ban đầu để quay video OBS:
             </p>
@@ -900,6 +1200,36 @@ async function initSettingsPage() {
       showToast(e.target.checked ? 'Đã bật hiệu ứng Pháo giấy Công thức!' : 'Đã tắt hiệu ứng Pháo giấy.', 'info');
     });
 
+    document.getElementById('stToggleGeminiKeyBtn')?.addEventListener('click', () => {
+      const inp = document.getElementById('stGeminiApiKeyInput');
+      if (!inp) return;
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    document.getElementById('stSaveGeminiKeyBtn')?.addEventListener('click', () => {
+      const inp = document.getElementById('stGeminiApiKeyInput');
+      const val = (inp?.value || '').trim();
+      if (!val) {
+        clearGeminiSessionKey();
+        renderSettingsView();
+        showToast('Đã chuyển về chế độ Smart Rule-Based AI mặc định.', 'info');
+        return;
+      }
+      if (val.length < 16) {
+        showToast('Gemini API Key cần tối thiểu 16 ký tự hợp lệ (hoặc để trống để dùng Rule-Based AI).', 'warning');
+        return;
+      }
+      setGeminiSessionKey(val);
+      renderSettingsView();
+      showToast('Đã lưu tạm Gemini API Key vào sessionStorage cho phiên làm việc hiện tại!', 'success');
+    });
+
+    document.getElementById('stClearGeminiKeyBtn')?.addEventListener('click', () => {
+      clearGeminiSessionKey();
+      renderSettingsView();
+      showToast('Đã xóa Gemini API Key khỏi sessionStorage. Đang dùng Smart Rule-Based AI.', 'info');
+    });
+
     document.getElementById('resetMockDbBtn')?.addEventListener('click', async () => {
       const { confirmed } = await confirmAction({
         title: 'Khôi phục dữ liệu gốc từ db.json',
@@ -931,13 +1261,13 @@ async function initNotificationsPage() {
   let list = [];
   async function loadNotifs() {
     host.innerHTML = renderLoadingSkeleton(3);
-    const all = await getCollection('notifications');
-    list = all.filter(
-      (n) =>
-        n.status !== 'archived' &&
-        (Number(n.userId) === Number(session.user.id) || n.role === session.role)
-    );
-    renderNotifs();
+    try {
+      const all = await getCollection('notifications');
+      list = all.filter((n) => isNotificationForUser(n, session.user, session.role));
+      renderNotifs();
+    } catch (err) {
+      host.innerHTML = renderErrorState({ message: err.message });
+    }
   }
 
   function renderNotifs() {
@@ -958,25 +1288,31 @@ async function initNotificationsPage() {
       .reverse()
       .map(
         (n) => {
-          const rawLink = n.link || 'index.html';
+          const rawLink = String(n.link || 'index.html').trim();
+          const safeRelLink = /^(javascript|data|vbscript):/i.test(rawLink) ? 'index.html' : rawLink;
           const resolvedHref =
-            rawLink.startsWith('pages/') || rawLink === 'index.html'
-              ? `${root}/${rawLink}`
-              : `${root}/pages/${rawLink}`;
+            safeRelLink.startsWith('pages/') || safeRelLink === 'index.html'
+              ? `${root}/${safeRelLink}`
+              : `${root}/pages/${safeRelLink}`;
           return `
-        <div class="cl-card mb-2 ${!n.isRead ? 'border-primary' : ''}">
-          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
-            <div>
-              <div class="d-flex align-items-center gap-2 mb-1">
+        <div class="cl-card mb-3 ${!n.isRead ? 'border-primary' : ''}">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-2">
+            <div class="flex-grow-1 min-w-0">
+              <div class="d-flex align-items-center justify-content-between justify-content-md-start gap-2 mb-1">
                 ${!n.isRead ? '<span class="cl-badge cl-badge-primary">Mới</span>' : '<span class="cl-badge cl-badge-archived">Đã đọc</span>'}
-                <strong class="small">${escapeHtml(n.title)}</strong>
+                <span class="cl-caption text-secondary tabular-nums">${formatDate(n.createdAt, true)}</span>
               </div>
-              <p class="small text-secondary mb-1">${escapeHtml(n.message)}</p>
-              <span class="cl-caption text-secondary tabular-nums">${formatDate(n.createdAt, true)}</span>
+              <div class="fw-bold small mb-1">${escapeHtml(n.title)}</div>
+              <p class="small text-secondary mb-0">${escapeHtml(n.message)}</p>
             </div>
-            <div class="d-flex gap-2">
-              <a href="${resolvedHref}" class="btn btn-soft-primary btn-sm" data-read-notif="${n.id}">Xem chi tiết</a>
-              <button type="button" class="btn btn-outline-neutral btn-sm" data-archive-notif="${n.id}" title="Lưu trữ mềm"><i class="bi bi-archive"></i></button>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0 cl-notif-actions">
+              <a href="${escapeHtml(resolvedHref)}" class="btn btn-soft-primary btn-sm cl-notif-primary-btn" data-read-notif="${escapeHtml(n.id)}">Xem chi tiết</a>
+              ${
+                !n.isRead
+                  ? `<button type="button" class="btn btn-outline-neutral btn-sm" data-mark-notif-read="${escapeHtml(n.id)}" title="Đánh dấu đã đọc"><i class="bi bi-check2"></i> Đã đọc</button>`
+                  : ''
+              }
+              <button type="button" class="btn btn-outline-neutral btn-sm cl-icon-btn" data-archive-notif="${escapeHtml(n.id)}" title="Lưu trữ mềm" aria-label="Lưu trữ thông báo"><i class="bi bi-archive"></i></button>
             </div>
           </div>
         </div>
@@ -985,11 +1321,21 @@ async function initNotificationsPage() {
       )
       .join('');
 
+    host.querySelectorAll('[data-mark-notif-read]').forEach((btn) => {
+      btn.onclick = async () => {
+        await updateRecord('notifications', Number(btn.dataset.markNotifRead), { isRead: true });
+        await refreshTopbarUnreadBadge();
+        showToast('Đã đánh dấu thông báo là đã đọc.', 'success');
+        loadNotifs();
+      };
+    });
+
     host.querySelectorAll('[data-read-notif]').forEach((a) => {
       a.addEventListener('click', async (e) => {
         e.preventDefault();
         const dest = a.getAttribute('href');
         await updateRecord('notifications', Number(a.dataset.readNotif), { isRead: true });
+        await refreshTopbarUnreadBadge();
         window.location.href = dest;
       });
     });
@@ -997,6 +1343,7 @@ async function initNotificationsPage() {
     host.querySelectorAll('[data-archive-notif]').forEach((btn) => {
       btn.onclick = async () => {
         await softChangeStatus('notifications', Number(btn.dataset.archiveNotif), 'archived');
+        await refreshTopbarUnreadBadge();
         showToast('Đã lưu trữ thông báo.', 'info');
         loadNotifs();
       };
@@ -1005,11 +1352,15 @@ async function initNotificationsPage() {
 
   markAllBtn?.addEventListener('click', async () => {
     await Promise.all(list.filter((n) => !n.isRead).map((n) => updateRecord('notifications', n.id, { isRead: true })));
+    await refreshTopbarUnreadBadge();
     showToast('Đã đánh dấu đọc toàn bộ thông báo!', 'success');
     loadNotifs();
   });
 
   filterSel?.addEventListener('change', renderNotifs);
+  window.addEventListener('calculuslab:remote-sync', () => {
+    loadNotifs();
+  });
   loadNotifs();
 }
 
@@ -1030,7 +1381,7 @@ function initErrorPage() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function bootSharedPages() {
   const shared = document.body.dataset.sharedPage;
   if (!shared) return;
   if (shared === 'login') initLoginPage();
@@ -1040,4 +1391,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (shared === 'settings') initSettingsPage();
   if (shared === 'notifications') initNotificationsPage();
   if (shared === '403' || shared === '404') initErrorPage();
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootSharedPages, { once: true });
+} else {
+  bootSharedPages();
+}

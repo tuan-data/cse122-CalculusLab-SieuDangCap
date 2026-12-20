@@ -1,108 +1,94 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-bs-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CalculusLab — Luyện tập &amp; Lời giải từng bước</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="description" content="Luyện tập bài toán Giải tích tự luận điều khiển từng bước (Tiến/Lùi), trắc nghiệm phản xạ và nộp bài tập tuần." />
+  <title>Luyện tập Lời giải từng bước — CalculusLab</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" />
+  <script>
+    try {
+      const d = document.documentElement, t = localStorage.getItem('calculuslab_theme_v30'), a = JSON.parse(localStorage.getItem('calculuslab_appearance_v30') || '{}');
+      if (t === 'dark' || t === 'light') d.setAttribute('data-bs-theme', t);
+      const tm = { 'theme-teal': 'teal', 'theme-emerald': 'emerald', 'theme-rose': 'rose', 'theme-violet': 'violet' }, pm = { 'pattern-math-grid': 'math-grid', 'pattern-dot-grid': 'dot-grid' };
+      if (tm[a.equippedTheme]) d.setAttribute('data-accent', tm[a.equippedTheme]);
+      if (pm[a.equippedPattern]) d.setAttribute('data-bg-pattern', pm[a.equippedPattern]); if (a.equippedSkin === 'skin-glass') d.setAttribute('data-card-skin', 'glass');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../css/theme.css" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
-<body class="app-shell-body">
-  <div class="app-shell">
-    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
-    <aside class="cozy-sidebar" id="appSidebar" aria-label="Menu điều hướng hệ thống">
-      <a href="../index.html" class="sidebar-brand">
-        <span class="sidebar-logo-box"><img src="../assets/images/logo.png" alt="CalculusLab" width="34" height="34" class="sidebar-logo-img" /></span>
-        <span class="sidebar-brand-text">Calculus<span class="sidebar-brand-accent">Lab</span></span>
-      </a>
-      <nav class="sidebar-nav">
-        <a href="../index.html" class="sidebar-link"><img src="../assets/icons/nav-overview.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Tổng quan</span></a>
-        <a href="lesson-view.html" class="sidebar-link"><img src="../assets/icons/nav-lesson.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Học bài &amp; Đồ thị</span></a>
-        <a href="practice.html" class="sidebar-link active" aria-current="page"><img src="../assets/icons/nav-practice.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Luyện tập</span></a>
-        <a href="exam-taking.html" class="sidebar-link"><img src="../assets/icons/nav-exam.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Phòng thi ảo</span></a>
-        <a href="flashcards.html" class="sidebar-link"><img src="../assets/icons/nav-flashcards.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Flashcards</span></a>
-        <a href="courses.html" class="sidebar-link"><img src="../assets/icons/nav-courses.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Khóa học</span></a>
-        <a href="gallery.html" class="sidebar-link"><img src="../assets/icons/nav-gallery.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Gallery đồ thị</span></a>
-        <a href="my-progress.html" class="sidebar-link"><img src="../assets/icons/nav-progress.svg" alt="" width="16" height="16" class="sidebar-icon" /><span>Bảng điểm</span></a>
-      </nav>
-      <div class="sidebar-spacer"></div>
-      <div class="sidebar-streak"><span class="streak-label">Streak</span><strong class="streak-value">5 ngày</strong></div>
-    </aside>
+<body data-page="practice">
+  <div id="clAppShell"></div>
 
-    <div class="app-workspace">
-      <header class="cozy-topbar">
-        <div class="topbar-left">
-          <button type="button" class="mobile-menu-toggle app-sidebar-toggle" id="sidebarToggleBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="appSidebar">
-            <span class="hamburger-bar"></span><span class="hamburger-bar"></span><span class="hamburger-bar"></span>
-          </button>
-          <strong style="font-size:15px;">Luyện tập Giải tích có lời giải từng bước</strong>
-        </div>
-        <div class="topbar-right">
-          <button type="button" class="theme-switch" id="themeToggleBtn" aria-label="Đổi giao diện Sáng/Tối" aria-pressed="false">
-            <span class="theme-knob"><img src="../assets/icons/icon-sun.svg" alt="" width="14" height="14" /></span>
-            <span class="theme-moon"><img src="../assets/icons/icon-moon.svg" alt="" width="13" height="13" /></span>
-          </button>
-          <a href="my-progress.html" class="topbar-avatar">NC</a>
-        </div>
-      </header>
-
-      <main class="workspace-main">
-        <section class="courses-header-block">
-          <div class="courses-heading-row">
-            <div>
-              <h1 class="workspace-title">Bài tập tự luyện &amp; Lời giải tách bước</h1>
-              <p class="workspace-subtitle">Nhập đáp án để kiểm tra kết quả, hoặc bấm Trước / Sau để xem từng bước lập luận chi tiết.</p>
-            </div>
-            <div class="semester-filters" id="practiceQuestionTabs"></div>
-          </div>
-        </section>
-
-        <section class="lesson-layout" aria-label="Khung làm bài tập">
-          <div class="panel-card">
-            <span class="course-pill pill-terracotta" id="practiceDifficultyBadge">Cơ bản</span>
-            <h2 id="practiceQuestionText" class="course-title" style="margin-top:14px;">Đang tải câu hỏi...</h2>
-            <form id="practiceAnswerForm" class="enroll-form" novalidate>
-              <div class="form-field">
-                <label for="practiceAnswerInput" class="form-label">Đáp án của bạn <span class="req-star">*</span></label>
-                <input type="text" id="practiceAnswerInput" class="form-input" placeholder="Nhập kết quả (ví dụ: 4 hoặc 2)" />
-                <p class="form-error" id="practiceAnswerErr" hidden></p>
-              </div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <button type="submit" class="btn btn-course-primary" style="flex:none;">Kiểm tra đáp án</button>
-                <button type="button" class="btn btn-course-syllabus" id="toggleStepsBtn" style="flex:none;">Xem lời giải từng bước</button>
-              </div>
-            </form>
-          </div>
-
-          <div class="panel-card">
-            <div class="preview-card-header">
-              <strong style="font-size:15px;">Lời giải chi tiết từng bước</strong>
-              <span class="course-pill pill-emerald" id="stepCounterPill">Bước 1 / 3</span>
-            </div>
-            <ul class="step-list" id="practiceStepList"></ul>
-            <div style="display:flex;gap:10px;justify-content:flex-end;">
-              <button type="button" class="btn btn-course-syllabus" id="prevStepBtn" style="flex:none;">← Bước trước (Prev)</button>
-              <button type="button" class="btn btn-course-primary" id="nextStepBtn" style="flex:none;">Bước tiếp (Next) →</button>
-            </div>
-          </div>
-        </section>
-
-        <footer class="workspace-footer">
-          <div class="footer-brand">
-            <img src="../assets/images/logo.png" alt="" width="24" height="24" class="footer-logo" />
-            <span class="footer-title">CalculusLab · Giải tích 1–2 (CSE122 BTL-01)</span>
-          </div>
-          <p class="footer-credits">Nhóm thực hiện: Nguyễn Mạnh Cường, Doãn Tuấn Anh, Từ Thị Trà My · © 2026</p>
-        </footer>
-      </main>
+  <template id="clPageContent">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <span class="cl-badge cl-badge-primary mb-1">LUYỆN TẬP TỰ LUẬN &amp; TRẮC NGHIỆM</span>
+        <h1 class="h4 fw-bold mb-0">Bài tập có lời giải tách từng bước (Tiến / Lùi)</h1>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <input type="search" id="practiceSearchInput" class="form-control form-control-sm" style="min-width: 195px; max-width: 240px;" placeholder="Tìm bài tập theo từ khóa..." aria-label="Tìm bài tập theo từ khóa" />
+        <select id="practiceCourseFilter" class="form-select form-select-sm" style="min-width: 185px;" aria-label="Lọc theo học phần">
+          <option value="ALL">Tất cả học phần</option>
+        </select>
+        <select id="practiceDifficultyFilter" class="form-select form-select-sm" style="min-width: 160px;" aria-label="Lọc độ khó">
+          <option value="ALL">Mọi mức độ khó</option>
+          <option value="Cơ bản">Cơ bản</option>
+          <option value="Trung bình">Trung bình</option>
+          <option value="Vận dụng">Vận dụng</option>
+          <option value="Khó">Khó</option>
+        </select>
+      </div>
     </div>
-  </div>
-  <div class="toast-notification" id="appToast" role="status" aria-live="polite" hidden></div>
-  <script src="../js/api.js" defer></script>
-  <script src="../js/modules/shell.js" defer></script>
-  <script src="../js/modules/practice.js" defer></script>
+
+    <div class="row g-4">
+      <!-- Cột chính: Bài tập giải từng bước -->
+      <div class="col-12 col-xl-7">
+        <h2 class="h6 fw-bold mb-3"><i class="bi bi-diagram-3-fill text-primary me-1"></i>Bài tự luận Giải tích điều khiển từng bước</h2>
+        <div id="stepProblemHost"></div>
+      </div>
+
+      <!-- Cột phải: Câu hỏi phản xạ nhanh & Form nộp bài tập tuần cho Giảng viên -->
+      <div class="col-12 col-xl-5 d-flex flex-column gap-4">
+        <div class="cl-card">
+          <h2 class="h6 fw-bold mb-2"><i class="bi bi-cloud-upload-fill text-primary me-1"></i>Nộp bài tập tự luận cho Giảng viên</h2>
+          <p class="text-secondary small mb-3">Bài nộp được chuyển thẳng tới hàng đợi chấm điểm của Giảng viên phụ trách học phần.</p>
+          <form id="submitAssignmentForm" novalidate>
+            <div class="mb-2">
+              <label for="submitAssignmentSelect" class="form-label small fw-medium">Chọn bài tập đang mở <span class="text-danger">*</span></label>
+              <select id="submitAssignmentSelect" class="form-select form-select-sm" required></select>
+              <div class="invalid-feedback" id="submitAssignmentFeedback">Vui lòng chọn một bài tập đang mở nộp.</div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label for="studentEssayInput" class="form-label small fw-medium mb-0">Trình bày các bước giải của bạn <span class="text-danger">*</span></label>
+                <span id="studentEssayCharCount" class="cl-caption text-secondary tabular-nums" aria-live="polite">0 / 15+ ký tự</span>
+              </div>
+              <textarea id="studentEssayInput" class="form-control" rows="4" required minlength="15" placeholder="Nhập các bước đặt biến, đạo hàm hoặc thế cận tích phân..."></textarea>
+              <div class="invalid-feedback" id="studentEssayFeedback">Vui lòng trình bày lời giải tự luận tối thiểu 15 ký tự.</div>
+              <div class="cl-caption text-secondary mt-1" id="studentEssayDraftHint" aria-live="polite">Bản nháp bài tự luận được tự động lưu theo bài tập đã chọn.</div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm w-100" id="submitAssignmentBtn"><i class="bi bi-send-fill"></i> Gửi bài nộp cho Giảng viên</button>
+          </form>
+        </div>
+
+        <div>
+          <h2 class="h6 fw-bold mb-3"><i class="bi bi-check2-circle text-primary me-1"></i>Trắc nghiệm phản xạ nhanh</h2>
+          <div id="mcqPracticeHost"></div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="../js/modules/student.js"></script>
 </body>
 </html>
