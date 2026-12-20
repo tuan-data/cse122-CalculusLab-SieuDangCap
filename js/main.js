@@ -519,10 +519,99 @@ function initForgotPasswordPage() {
   const step2 = document.getElementById('fpStep2Form');
   const step3 = document.getElementById('fpStep3Form');
   const badge = document.getElementById('fpStepIndicator');
+  const maskedEmailEl = document.getElementById('fpMaskedEmail');
+  const otpInput = document.getElementById('fpOtpInput');
+  const otpFeedback = document.getElementById('fpOtpFeedback');
+  const resendBtn = document.getElementById('fpResendOtpBtn');
+  const changeEmailBtn = document.getElementById('fpChangeEmailBtn');
   if (!step1) return;
 
+  const OTP_TTL_MS = 5 * 60 * 1000;
+  const OTP_MAX_ATTEMPTS = 5;
+  const RESEND_COOLDOWN_SEC = 30;
+
   let targetEmail = '';
-  let generatedOtp = '246810';
+  let generatedOtp = '';
+  let otpExpiresAt = 0;
+  let otpAttempts = 0;
+  let cooldownTimer = null;
+
+  function maskEmail(email) {
+    const [local = '', domain = ''] = String(email || '').split('@');
+    if (!domain) return 'email của bạn';
+    const visible = local.length <= 2 ? local.slice(0, 1) : local.slice(0, 2);
+    return `${visible}***@${domain}`;
+  }
+
+  function generateSecureOtp() {
+    if (window.crypto?.getRandomValues) {
+      const buf = new Uint32Array(1);
+      window.crypto.getRandomValues(buf);
+      return String(buf[0] % 1000000).padStart(6, '0');
+    }
+    return String(Math.floor(100000 + Math.random() * 900000));
+  }
+
+  function startResendCooldown() {
+    if (!resendBtn) return;
+    if (cooldownTimer) clearInterval(cooldownTimer);
+    let left = RESEND_COOLDOWN_SEC;
+    resendBtn.disabled = true;
+    resendBtn.textContent = `Gửi lại sau ${left}s`;
+    cooldownTimer = setInterval(() => {
+      left -= 1;
+      if (left <= 0) {
+        clearInterval(cooldownTimer);
+        cooldownTimer = null;
+        resendBtn.disabled = false;
+        resendBtn.textContent = 'Gửi lại mã OTP';
+      } else {
+        resendBtn.textContent = `Gửi lại sau ${left}s`;
+      }
+    }, 1000);
+  }
+
+  function issueOtp() {
+    generatedOtp = generateSecureOtp();
+    otpExpiresAt = Date.now() + OTP_TTL_MS;
+    otpAttempts = 0;
+    const masked = maskEmail(targetEmail);
+    if (maskedEmailEl) maskedEmailEl.textContent = masked;
+    if (otpInput) {
+      otpInput.value = '';
+      otpInput.classList.remove('is-invalid');
+    }
+    startResendCooldown();
+    showToast(`Đã gửi mã xác thực OTP tới ${masked}. Vui lòng kiểm tra hộp thư.`, 'info');
+  }
+
+  otpInput?.addEventListener('input', () => {
+    otpInput.value = otpInput.value.replace(/\D/g, '').slice(0, 6);
+    otpInput.classList.remove('is-invalid');
+  });
+
+  resendBtn?.addEventListener('click', () => {
+    if (!targetEmail || resendBtn.disabled) return;
+    issueOtp();
+  });
+
+  changeEmailBtn?.addEventListener('click', () => {
+    if (cooldownTimer) {
+      clearInterval(cooldownTimer);
+      cooldownTimer = null;
+    }
+    targetEmail = '';
+    generatedOtp = '';
+    otpExpiresAt = 0;
+    otpAttempts = 0;
+    step2.hidden = true;
+    step1.hidden = false;
+    badge.textContent = 'Bước 1/3 · Xác minh Email';
+    if (resendBtn) {
+      resendBtn.disabled = false;
+      resendBtn.textContent = 'Gửi lại mã OTP';
+    }
+  });
 
   step1.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -547,12 +636,10 @@ function initForgotPasswordPage() {
         }
         emailEl?.classList.remove('is-invalid');
         targetEmail = email;
-        generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
         step1.hidden = true;
         step2.hidden = false;
         badge.textContent = 'Bước 2/3 · Xác thực OTP';
-        document.getElementById('fpDemoOtpHint').textContent = generatedOtp;
-        showToast(`Đã gửi mã OTP xác thực (${generatedOtp}) tới ${targetEmail}!`, 'info');
+        issueOtp();
       } catch (err) {
         showToast(err.message || 'Không thể kiểm tra email lúc này.', 'danger');
       }
@@ -561,11 +648,47 @@ function initForgotPasswordPage() {
 
   step2.addEventListener('submit', (e) => {
     e.preventDefault();
-    const code = document.getElementById('fpOtpInput').value.trim();
-    if (code !== generatedOtp) {
-      showToast('Mã OTP chưa chính xác. Hãy nhập mã hiển thị trong hộp gợi ý Demo.', 'danger');
+    const code = (otpInput?.value || '').trim();
+    if (!/^\d{6}$/.test(code)) {
+      if (otpFeedback) otpFeedback.textContent = 'Vui lòng nhập đủ 6 chữ số OTP.';
+      otpInput?.classList.add('is-invalid');
+      showToast('Vui lòng nhập đủ 6 chữ số OTP.', 'danger');
       return;
     }
+    if (!generatedOtp || Date.now() > otpExpiresAt) {
+      if (otpFeedback) otpFeedback.textContent = 'Mã OTP đã hết hạn. Vui lòng bấm Gửi lại mã OTP.';
+      otpInput?.classList.add('is-invalid');
+      showToast('Mã OTP đã hết hạn. Vui lòng gửi lại mã mới.', 'danger');
+      return;
+    }
+    if (otpAttempts >= OTP_MAX_ATTEMPTS) {
+      generatedOtp = '';
+      if (otpFeedback) otpFeedback.textContent = 'Bạn đã nhập sai quá số lần quy định. Vui lòng gửi lại mã mới.';
+      otpInput?.classList.add('is-invalid');
+      showToast('Bạn đã nhập sai quá 5 lần. Vui lòng gửi lại mã OTP mới.', 'danger');
+      return;
+    }
+    if (code !== generatedOtp) {
+      otpAttempts += 1;
+      const remain = Math.max(0, OTP_MAX_ATTEMPTS - otpAttempts);
+      if (remain === 0) {
+        generatedOtp = '';
+        if (otpFeedback) otpFeedback.textContent = 'Bạn đã nhập sai quá 5 lần. Vui lòng gửi lại mã OTP mới.';
+        showToast('Bạn đã nhập sai quá 5 lần. Vui lòng gửi lại mã OTP mới.', 'danger');
+      } else {
+        if (otpFeedback) otpFeedback.textContent = `Mã OTP chưa chính xác (còn ${remain} lần thử).`;
+        showToast(`Mã OTP chưa chính xác. Bạn còn ${remain} lần thử.`, 'danger');
+      }
+      otpInput?.classList.add('is-invalid');
+      return;
+    }
+    generatedOtp = '';
+    otpExpiresAt = 0;
+    if (cooldownTimer) {
+      clearInterval(cooldownTimer);
+      cooldownTimer = null;
+    }
+    otpInput?.classList.remove('is-invalid');
     step2.hidden = true;
     step3.hidden = false;
     badge.textContent = 'Bước 3/3 · Tạo mật khẩu mới';
