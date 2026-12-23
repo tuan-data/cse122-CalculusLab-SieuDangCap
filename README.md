@@ -53,6 +53,7 @@ Chi tiết đề cương xem tại [docs/project-proposal.md](docs/project-propo
   - Phân công nhóm: [docs/team-assignment.md](docs/team-assignment.md)
   - Minh chứng chuỗi Git – Trello – Video OBS: [docs/obs-evidence.md](docs/obs-evidence.md)
   - Báo cáo khai báo sử dụng AI: [docs/ai-usage-report.md](docs/ai-usage-report.md)
+  - Tài liệu kỹ thuật & vận hành bổ sung: [Kiến trúc Đồ thị](docs/graph-engine-guide.md) · [Lược đồ `db.json`](docs/data-schema.md) · [Ma trận RBAC](docs/rbac-matrix.md) · [Checklist QA](docs/qa-checklist.md) · [Hướng dẫn Khách/SV](docs/student-user-guide.md) · [Triển khai](docs/deployment-guide.md) · [Hệ thống Thiết kế](docs/design-system-reference.md) · [CHANGELOG](CHANGELOG.md) · [CONTRIBUTING](CONTRIBUTING.md) · [SECURITY](SECURITY.md)
 
 ---
 
