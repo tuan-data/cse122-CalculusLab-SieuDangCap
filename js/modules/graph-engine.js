@@ -47,6 +47,12 @@ const OPERATOR_META = Object.assign(Object.create(null), {
   '^': { prec: 4, assoc: 'R', unary: false }
 });
 
+/**
+ * Tách chuỗi biểu thức toán học thành danh sách token chuẩn hóa (số, biến x, hàm, toán tử, ngoặc)
+ * và tự động chèn phép nhân ẩn (ví dụ: 2x, x(x+1), (x+1)sin(x)).
+ * @param {string} expr Biểu thức toán học đầu vào
+ * @returns {Array<{ type: string, value: string|number }>}
+ */
 function tokenizeMathExpression(expr) {
   const rawTokens = [];
   let i = 0;
@@ -164,6 +170,11 @@ function tokenizeMathExpression(expr) {
   return tokens;
 }
 
+/**
+ * Chuyển danh sách token trung tố (infix) sang ký pháp Ba Lan ngược (RPN) bằng thuật toán Shunting-Yard.
+ * @param {Array<{ type: string, value: string|number }>} tokens Danh sách token đã chuẩn hóa
+ * @returns {Array<{ type: string, value: string|number }>}
+ */
 function buildRpnFromTokens(tokens) {
   const output = [];
   const opStack = [];
@@ -281,6 +292,13 @@ function buildRpnFromTokens(tokens) {
   return output;
 }
 
+/**
+ * Tính giá trị biểu thức RPN tại tọa độ x mà không sử dụng eval/Function.
+ * @param {Array<{ type: string, value: string|number }>} rpn Danh sách token RPN
+ * @param {number} x Giá trị biến số x
+ * @param {boolean} [strictCheck=false] Ném lỗi nếu RPN không hợp lệ
+ * @returns {number}
+ */
 function evaluateRpn(rpn, x, strictCheck = false) {
   const stack = [];
 
