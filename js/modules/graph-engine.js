@@ -47,6 +47,12 @@ const OPERATOR_META = Object.assign(Object.create(null), {
   '^': { prec: 4, assoc: 'R', unary: false }
 });
 
+/**
+ * Tách chuỗi biểu thức toán học thành danh sách token chuẩn hóa (số, biến x, hàm, toán tử, ngoặc)
+ * và tự động chèn phép nhân ẩn (ví dụ: 2x, x(x+1), (x+1)sin(x)).
+ * @param {string} expr Biểu thức toán học đầu vào
+ * @returns {Array<{ type: string, value: string|number }>}
+ */
 function tokenizeMathExpression(expr) {
   const rawTokens = [];
   let i = 0;
@@ -164,6 +170,11 @@ function tokenizeMathExpression(expr) {
   return tokens;
 }
 
+/**
+ * Chuyển danh sách token trung tố (infix) sang ký pháp Ba Lan ngược (RPN) bằng thuật toán Shunting-Yard.
+ * @param {Array<{ type: string, value: string|number }>} tokens Danh sách token đã chuẩn hóa
+ * @returns {Array<{ type: string, value: string|number }>}
+ */
 function buildRpnFromTokens(tokens) {
   const output = [];
   const opStack = [];
@@ -281,6 +292,13 @@ function buildRpnFromTokens(tokens) {
   return output;
 }
 
+/**
+ * Tính giá trị biểu thức RPN tại tọa độ x mà không sử dụng eval/Function.
+ * @param {Array<{ type: string, value: string|number }>} rpn Danh sách token RPN
+ * @param {number} x Giá trị biến số x
+ * @param {boolean} [strictCheck=false] Ném lỗi nếu RPN không hợp lệ
+ * @returns {number}
+ */
 function evaluateRpn(rpn, x, strictCheck = false) {
   const stack = [];
 
@@ -481,14 +499,29 @@ export class CalculusGraphEngine {
   }
 
   // Chuyển đổi hệ tọa độ Toán học (x, y) <-> Pixel trên Canvas (px, py)
+  /**
+   * Đổi hoành độ toán học x sang tọa độ pixel ngang trên Canvas.
+   * @param {number} x Hoành độ toán học
+   * @returns {number}
+   */
   mathToScreenX(x) {
     return this.width / 2 + this.state.offsetX + x * this.state.scale;
   }
 
+  /**
+   * Đổi tung độ toán học y sang tọa độ pixel dọc trên Canvas (trục y đảo chiều).
+   * @param {number} y Tung độ toán học
+   * @returns {number}
+   */
   mathToScreenY(y) {
     return this.height / 2 + this.state.offsetY - y * this.state.scale;
   }
 
+  /**
+   * Đổi tọa độ pixel ngang trên Canvas về hoành độ toán học x.
+   * @param {number} px Tọa độ pixel theo trục X
+   * @returns {number}
+   */
   screenToMathX(px) {
     return (px - this.width / 2 - this.state.offsetX) / this.state.scale;
   }
@@ -512,6 +545,11 @@ export class CalculusGraphEngine {
     };
   }
 
+  /**
+   * Cập nhật biểu thức hàm số y = f(x) và biên dịch lại qua bộ Shunting-Yard.
+   * @param {string} expr Chuỗi biểu thức toán học mới
+   * @returns {{ ok: boolean, error?: string }}
+   */
   setExpression(expr) {
     const compiled = compileMathExpression(expr);
     this.state.expression = expr;
@@ -520,6 +558,10 @@ export class CalculusGraphEngine {
     this.render();
   }
 
+  /**
+   * Chuyển đổi giữa chế độ đồ thị 2D và chế độ mặt cong 3D Wireframe.
+   * @param {string|null} [surfaceMode=null] Chế độ mặt 3D ('saddle' | 'sombrero' | null)
+   */
   setSurface3D(surfaceMode = null) {
     this.stopAnimation();
     this.state.surface3d = surfaceMode || null;
@@ -615,6 +657,10 @@ export class CalculusGraphEngine {
     this.render();
   }
 
+  /**
+   * Phóng to hoặc thu nhỏ tỷ lệ hiển thị hệ trục tọa độ theo hệ số cho trước.
+   * @param {number} factor Hệ số zoom (>1 phóng to, <1 thu nhỏ)
+   */
   zoom(factor) {
     if (this.state.surface3d) {
       this.state.zoom3d = Math.max(0.55, Math.min(2.3, this.state.zoom3d * factor));
@@ -625,6 +671,9 @@ export class CalculusGraphEngine {
     this.render();
   }
 
+  /**
+   * Khôi phục góc nhìn, tỷ lệ zoom và tâm hệ trục về trạng thái mặc định ban đầu.
+   */
   resetView() {
     if (this.state.surface3d) {
       this.state.yaw = -0.68;
@@ -809,6 +858,9 @@ export class CalculusGraphEngine {
     return this.render();
   }
 
+  /**
+   * Vẽ toàn bộ khung hình Canvas: lưới tọa độ, tổng Riemann, đường cong f(x), đạo hàm và tiếp tuyến.
+   */
   render() {
     if (!this.ctx || !this.width) return;
     const ctx = this.ctx;

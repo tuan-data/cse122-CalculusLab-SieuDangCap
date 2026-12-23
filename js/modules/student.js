@@ -46,6 +46,11 @@ import {
 } from './ai-engine.js';
 
 /* ---------- 1. TỔNG QUAN TIẾN ĐỘ SINH VIÊN (student-dashboard.html) ---------- */
+/**
+ * Khởi tạo trang Tổng quan tiến độ Sinh viên (pages/student-dashboard.html): KPI học tập, biểu đồ điểm số, XP và lộ trình AI.
+ * @param {object} session Phiên đăng nhập Sinh viên hiện tại
+ * @returns {Promise<void>}
+ */
 async function initStudentDashboard(session) {
   const host = document.getElementById('studentDashboardHost');
   if (!host) return;
@@ -402,6 +407,11 @@ async function initStudentDashboard(session) {
 }
 
 /* ---------- 2. HỌC BÀI TƯƠNG TÁC & ĐỒ THỊ ĐỘNG (lesson-view.html) ---------- */
+/**
+ * Khởi tạo trang Học bài tương tác (pages/lesson-view.html): nội dung KaTeX, đồ thị Canvas 2D động và đánh dấu hoàn thành bài học.
+ * @param {object} session Phiên đăng nhập Sinh viên hiện tại
+ * @returns {Promise<void>}
+ */
 async function initLessonView(session) {
   const lessonSelect = document.getElementById('lessonSelector');
   const theoryHost = document.getElementById('lessonTheoryHost');
@@ -777,6 +787,11 @@ async function initLessonView(session) {
 }
 
 /* ---------- 3. LUYỆN TẬP LỜI GIẢI TỪNG BƯỚC & NỘP BÀI TẬP (practice.html) ---------- */
+/**
+ * Khởi tạo trang Luyện tập lời giải từng bước & Nộp bài tập (pages/practice.html): mở từng bước highlight, lưu nháp tự luận và chấm điểm.
+ * @param {object} session Phiên đăng nhập Sinh viên hiện tại
+ * @returns {Promise<void>}
+ */
 async function initPracticePage(session) {
   const stepHost = document.getElementById('stepProblemHost');
   const mcqHost = document.getElementById('mcqPracticeHost');
@@ -1138,6 +1153,11 @@ async function initPracticePage(session) {
 }
 
 /* ---------- 4. PHÒNG THI ẢO BẤM GIỜ & GIÁM SÁT CHUYỂN TAB (exam-taking.html) ---------- */
+/**
+ * Khởi tạo Phòng thi ảo bấm giờ (pages/exam-taking.html): đồng hồ đếm ngược, cảnh báo chuyển tab và tự động chấm điểm nộp bài.
+ * @param {object} session Phiên đăng nhập Sinh viên hiện tại
+ * @returns {Promise<void>}
+ */
 async function initExamTakingPage(session) {
   const lobbyHost = document.getElementById('examLobbyHost');
   const roomHost = document.getElementById('examRoomHost');
@@ -1730,6 +1750,11 @@ async function initExamTakingPage(session) {
 }
 
 /* ---------- 5. BẢNG ĐIỂM, LỊCH SỬ & BIỂU ĐỒ TIẾN ĐỘ (my-progress.html) ---------- */
+/**
+ * Khởi tạo trang Bảng điểm, Lịch sử & Biểu đồ tiến độ (pages/my-progress.html) kèm tích hợp Trợ lý AI lập kế hoạch ôn tập.
+ * @param {object} session Phiên đăng nhập Sinh viên hiện tại
+ * @returns {Promise<void>}
+ */
 async function initMyProgressPage(session) {
   const host = document.getElementById('myProgressHost');
   if (!host) return;
@@ -2022,6 +2047,11 @@ async function initMyProgressPage(session) {
 }
 
 /* ---------- 6. FLASHCARDS 3D & TRẮC NGHIỆM NHANH (flashcards.html) ---------- */
+/**
+ * Khởi tạo trang Flashcards 3D & Trắc nghiệm nhanh (pages/flashcards.html): lật thẻ KaTeX, trộn Fisher-Yates và đồng bộ trạng thái đã thuộc.
+ * @param {object} session Phiên đăng nhập Sinh viên hiện tại
+ * @returns {Promise<void>}
+ */
 async function initFlashcardsPage(session) {
   const scene = document.getElementById('flashcardScene');
   const filterSelect = document.getElementById('flashcardFilterSelect');

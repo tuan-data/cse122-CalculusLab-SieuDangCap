@@ -481,11 +481,19 @@ function buildFileProtocolFallbackDb() {
   });
 }
 
+/**
+ * Xác định tiền tố đường dẫn gốc ('.' ở trang index.html hoặc '..' trong thư mục pages/).
+ * @returns {string}
+ */
 export function getRootPrefix() {
   const path = window.location.pathname.replace(/\\/g, '/');
   return path.includes('/pages/') ? '..' : '.';
 }
 
+/**
+ * Đọc tham số giả lập trạng thái UI từ query string (?state=loading|empty|error).
+ * @returns {string}
+ */
 export function getSimulatedUiState() {
   const params = new URLSearchParams(window.location.search);
   return params.get('state') || '';
@@ -635,6 +643,10 @@ async function withSimulatedState(fetcher) {
   return JSON.parse(JSON.stringify(result));
 }
 
+/**
+ * Lấy toàn bộ cơ sở dữ liệu hiện tại (ưu tiên JSON Server :3000, fallback sang localStorage/db.json).
+ * @returns {Promise<object>}
+ */
 export async function getFullDb() {
   return withSimulatedState(async () => {
     const isOnline = await checkJsonServer();
@@ -676,6 +688,11 @@ export async function getFullDb() {
   });
 }
 
+/**
+ * Đọc danh sách bản ghi của một bảng dữ liệu (VD: 'users', 'courses', 'lessons', 'submissions').
+ * @param {string} collectionName Tên bảng trong db.json
+ * @returns {Promise<Array<object>>}
+ */
 export async function getCollection(collectionName) {
   return withSimulatedState(async () => {
     const isOnline = await checkJsonServer();
@@ -701,11 +718,23 @@ export async function getCollection(collectionName) {
   });
 }
 
+/**
+ * Tìm một bản ghi theo khóa chính id trong bảng dữ liệu.
+ * @param {string} collectionName Tên bảng trong db.json
+ * @param {string|number} id Mã định danh bản ghi
+ * @returns {Promise<object|undefined>}
+ */
 export async function getById(collectionName, id) {
   const list = await getCollection(collectionName);
   return list.find((item) => String(item.id) === String(id)) || null;
 }
 
+/**
+ * Tạo mới một bản ghi trong bảng dữ liệu và đồng bộ đa tab qua BroadcastChannel.
+ * @param {string} collectionName Tên bảng đích
+ * @param {object} payload Dữ liệu bản ghi mới
+ * @returns {Promise<object>}
+ */
 export async function createRecord(collectionName, payload) {
   const db = await loadSeedDatabase();
   const list = Array.isArray(db[collectionName]) ? db[collectionName] : [];
@@ -741,6 +770,13 @@ export async function createRecord(collectionName, payload) {
   return newItem;
 }
 
+/**
+ * Cập nhật một phần (PATCH) bản ghi theo id trong bảng dữ liệu và đồng bộ đa tab.
+ * @param {string} collectionName Tên bảng đích
+ * @param {string|number} id Mã định danh bản ghi
+ * @param {object} patch Các trường cần cập nhật
+ * @returns {Promise<object>}
+ */
 export async function updateRecord(collectionName, id, patch) {
   const db = await loadSeedDatabase();
 
@@ -799,6 +835,14 @@ export async function updateRecord(collectionName, id, patch) {
   return list[idx];
 }
 
+/**
+ * Thực hiện CRUD mềm bằng cách chuyển trạng thái bản ghi (VD: 'archived', 'disabled', 'closed') thay vì xóa cứng.
+ * @param {string} collectionName Tên bảng đích
+ * @param {string|number} id Mã định danh bản ghi
+ * @param {string} [nextStatus='archived'] Trạng thái mới
+ * @param {object} [extraPatch={}] Dữ liệu bổ sung đi kèm (VD: lý do từ chối)
+ * @returns {Promise<object>}
+ */
 export async function softChangeStatus(collectionName, id, nextStatus = 'archived', extraPatch = {}) {
   return updateRecord(collectionName, id, {
     status: nextStatus,
@@ -878,6 +922,10 @@ export async function recalculateStudentAcademicMetrics(studentId, extraUserPatc
   });
 }
 
+/**
+ * Khôi phục toàn bộ dữ liệu localStorage về bản gốc db.json chuẩn để phục vụ kiểm thử / quay video OBS.
+ * @returns {Promise<object>}
+ */
 export async function resetDatabase() {
   localStorage.removeItem(STORAGE_KEY);
   memoryDb = null;
