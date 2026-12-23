@@ -944,6 +944,11 @@ export class CalculusGraphEngine {
     }
   }
 
+  /**
+   * Vẽ lưới tọa độ nền, trục Ox/Oy và nhãn chia độ theo tỷ lệ zoom hiện tại.
+   * @param {CanvasRenderingContext2D} ctx Ngữ cảnh vẽ 2D của Canvas
+   * @param {object} pal Bảng màu hiện tại theo Light/Dark Mode
+   */
   drawGridAndAxes(ctx, pal) {
     const stepUnit = this.state.scale >= 90 ? 0.5 : this.state.scale < 30 ? 2 : 1;
     const xMin = Math.floor(this.screenToMathX(0) / stepUnit) * stepUnit;
@@ -997,6 +1002,12 @@ export class CalculusGraphEngine {
     ctx.stroke();
   }
 
+  /**
+   * Vẽ các hình chữ nhật minh họa tổng Riemann trên đoạn tích phân [a, b].
+   * @param {CanvasRenderingContext2D} ctx Ngữ cảnh vẽ 2D của Canvas
+   * @param {object} pal Bảng màu hiện tại theo Light/Dark Mode
+   * @param {Array<{ x: number, width: number, height: number }>} rects Danh sách hình chữ nhật Riemann
+   */
   drawRiemannRects(ctx, pal, rects) {
     const zeroY = this.mathToScreenY(0);
     ctx.fillStyle = pal.riemannFill;
@@ -1014,6 +1025,11 @@ export class CalculusGraphEngine {
     }
   }
 
+  /**
+   * Vẽ đường cong hàm số chính y = f(x) kèm xử lý điểm gián đoạn tiệm cận đứng.
+   * @param {CanvasRenderingContext2D} ctx Ngữ cảnh vẽ 2D của Canvas
+   * @param {object} pal Bảng màu hiện tại theo Light/Dark Mode
+   */
   drawFunctionCurve(ctx, pal) {
     ctx.strokeStyle = pal.curve;
     ctx.lineWidth = 2.8;
@@ -1045,6 +1061,11 @@ export class CalculusGraphEngine {
     ctx.stroke();
   }
 
+  /**
+   * Vẽ đường cong đạo hàm y = f'(x) hoặc tiếp tuyến/cát tuyến tại điểm x0.
+   * @param {CanvasRenderingContext2D} ctx Ngữ cảnh vẽ 2D của Canvas
+   * @param {object} pal Bảng màu hiện tại theo Light/Dark Mode
+   */
   drawDerivativeCurve(ctx, pal) {
     ctx.save();
     ctx.strokeStyle = pal.derivative;
@@ -1306,6 +1327,15 @@ export class CalculusGraphEngine {
     ctx.restore();
   }
 
+  /**
+   * Vẽ một điểm nổi bật trên đồ thị kèm nhãn tọa độ tùy chọn.
+   * @param {CanvasRenderingContext2D} ctx Ngữ cảnh vẽ 2D của Canvas
+   * @param {number} x Hoành độ toán học
+   * @param {number} y Tung độ toán học
+   * @param {string} color Màu tô điểm
+   * @param {number} [radius=5] Bán kính điểm (px)
+   * @param {string} [label=''] Nhãn văn bản hiển thị cạnh điểm
+   */
   drawPoint(ctx, x, y, color, radius = 5, label = '') {
     const px = this.mathToScreenX(x);
     const py = this.mathToScreenY(y);

@@ -50,6 +50,10 @@ import {
 } from './modules/rewards.js';
 const GEMINI_SESSION_KEY = 'calculuslab_gemini_api_key_v30';
 
+/**
+ * Đọc khóa Gemini API tạm từ sessionStorage dùng cho trang Cài đặt.
+ * @returns {string}
+ */
 function getGeminiSessionKey() {
   try {
     return (sessionStorage.getItem(GEMINI_SESSION_KEY) || '').trim();
@@ -58,6 +62,11 @@ function getGeminiSessionKey() {
   }
 }
 
+/**
+ * Lưu khóa Gemini API tạm vào sessionStorage trong trang Cài đặt.
+ * @param {string} rawKey Chuỗi khóa API người dùng nhập
+ * @returns {boolean}
+ */
 function setGeminiSessionKey(rawKey) {
   const clean = String(rawKey || '').trim();
   if (!clean) {
@@ -215,6 +224,11 @@ export function renderLoadingSkeleton(rows = 3) {
   `;
 }
 
+/**
+ * Sinh mã HTML cho trạng thái Empty State kèm biểu tượng, mô tả và nút hành động khôi phục bộ lọc.
+ * @param {object} [options] Cấu hình hiển thị Empty State
+ * @returns {string}
+ */
 export function renderEmptyState({
   icon = 'bi-inbox',
   title = 'Không tìm thấy dữ liệu phù hợp',

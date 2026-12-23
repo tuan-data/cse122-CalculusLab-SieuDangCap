@@ -40,6 +40,11 @@ import {
 import { CalculusGraphEngine } from './graph-engine.js';
 
 /* ---------- 1. TỔNG QUAN LỚP HỌC & QUẢN LÝ ĐA LỚP HỌC PHẦN (teacher-dashboard.html) ---------- */
+/**
+ * Phân loại trạng thái học tập của sinh viên dựa trên điểm trung bình và cờ cảnh báo.
+ * @param {object} st Đối tượng sinh viên
+ * @returns {string}
+ */
 function getStudentAcademicStatus(st) {
   if (st.academicStatus) return st.academicStatus;
   if (st.weakFlag || (st.avgScore !== null && Number(st.avgScore) < 5.5)) return 'Cần hỗ trợ';
@@ -47,6 +52,11 @@ function getStudentAcademicStatus(st) {
   return 'Đạt';
 }
 
+/**
+ * Dựng huy hiệu màu ngữ nghĩa tương ứng với nhãn trạng thái học tập của sinh viên.
+ * @param {string} statusLabel Nhãn trạng thái học tập
+ * @returns {string}
+ */
 function renderAcademicStatusBadge(statusLabel) {
   if (statusLabel === 'Xuất sắc') {
     return '<span class="cl-badge cl-badge-completed"><i class="bi bi-stars"></i> Xuất sắc</span>';
@@ -57,6 +67,10 @@ function renderAcademicStatusBadge(statusLabel) {
   return '<span class="cl-badge cl-badge-primary"><i class="bi bi-check-circle-fill"></i> Đạt</span>';
 }
 
+/**
+ * Khởi tạo trang Tổng quan lớp học Giảng viên (pages/teacher-dashboard.html) và bộ lọc đa lớp học phần.
+ * @returns {Promise<void>}
+ */
 async function initTeacherDashboard() {
   const host = document.getElementById('teacherDashboardHost');
   if (!host) return;
@@ -511,6 +525,11 @@ async function initTeacherDashboard() {
 }
 
 /* ---------- 2. SOẠN BÀI GIẢNG & ĐỒ THỊ LIVE (lesson-editor.html) ---------- */
+/**
+ * Khởi tạo trình biên soạn Bài giảng KaTeX & Đồ thị Live (pages/lesson-editor.html).
+ * @param {object} session Phiên đăng nhập Giảng viên
+ * @returns {Promise<void>}
+ */
 async function initLessonEditor(session) {
   const tableHost = document.getElementById('lessonEditorTableHost');
   const form = document.getElementById('lessonEditorForm');
@@ -759,6 +778,11 @@ async function initLessonEditor(session) {
 }
 
 /* ---------- 3. QUẢN LÝ BÀI TẬP & ĐỀ KIỂM TRA (assignment-manager.html) ---------- */
+/**
+ * Khởi tạo trang Quản lý Bài tập tuần & Đề kiểm tra bấm giờ (pages/assignment-manager.html).
+ * @param {object} session Phiên đăng nhập Giảng viên
+ * @returns {Promise<void>}
+ */
 async function initAssignmentManager(session) {
   const assignHost = document.getElementById('assignmentsTableHost');
   const examHost = document.getElementById('examsTableHost');
@@ -955,6 +979,11 @@ async function initAssignmentManager(session) {
 }
 
 /* ---------- 4. CHẤM BÀI TỰ LUẬN & CẢNH BÁO SV YẾU (grading.html) ---------- */
+/**
+ * Khởi tạo trang Chấm bài tự luận, gửi nhận xét và cảnh báo sinh viên yếu (pages/grading.html).
+ * @param {object} session Phiên đăng nhập Giảng viên
+ * @returns {Promise<void>}
+ */
 async function initGradingPage(session) {
   const listHost = document.getElementById('gradingQueueHost');
   const statusFilter = document.getElementById('gradingStatusFilter');
@@ -1083,6 +1112,10 @@ async function initGradingPage(session) {
 }
 
 /* ---------- 5. THỐNG KÊ PHỔ ĐIỂM & ĐỘ KHÓ CÂU HỎI (class-stats.html) ---------- */
+/**
+ * Khởi tạo trang Thống kê phổ điểm lớp học & độ khó câu hỏi (pages/class-stats.html).
+ * @returns {Promise<void>}
+ */
 async function initClassStatsPage() {
   const host = document.getElementById('classStatsHost');
   if (!host) return;
@@ -1204,6 +1237,11 @@ async function initClassStatsPage() {
 }
 
 /* ---------- 6. NGÂN HÀNG CÂU HỎI (question-bank.html) ---------- */
+/**
+ * Khởi tạo trang Ngân hàng câu hỏi trắc nghiệm và tự luận từng bước (pages/question-bank.html).
+ * @param {object} session Phiên đăng nhập Giảng viên
+ * @returns {Promise<void>}
+ */
 async function initQuestionBankPage(session) {
   const listHost = document.getElementById('questionBankListHost');
   const form = document.getElementById('questionBankForm');

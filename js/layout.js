@@ -131,6 +131,13 @@ export function uniquifyAvatarSvg(svgHtml) {
     .replace(/url\(#av-g(\d+)\)/g, `url(#av-g$1-${uid})`);
 }
 
+/**
+ * Kiểm tra một thông báo có thuộc phạm vi hiển thị của người dùng / vai trò hiện tại hay không.
+ * @param {object} n Bản ghi thông báo
+ * @param {object|null} user Người dùng hiện tại
+ * @param {string} role Vai trò hiện tại
+ * @returns {boolean}
+ */
 export function isNotificationForUser(n, user, role) {
   if (!n || n.status === 'archived') return false;
   if (n.userId != null && n.userId !== '') {
@@ -272,6 +279,9 @@ applyUserAppearance();
 let previewTimerId = null;
 let previewIntervalId = null;
 
+/**
+ * Hủy chế độ xem thử trực tiếp vật phẩm XP và khôi phục giao diện đang trang bị của người dùng.
+ */
 export function stopLiveRewardPreview() {
   clearTimeout(previewTimerId);
   clearInterval(previewIntervalId);
@@ -281,6 +291,11 @@ export function stopLiveRewardPreview() {
   refreshShellUserWidgets(session.user);
 }
 
+/**
+ * Kích hoạt chế độ xem thử trực tiếp vật phẩm XP (bảng màu, họa tiết, skin) trong thời gian ngắn.
+ * @param {object} reward Vật phẩm cần xem thử
+ * @param {number} [durationSec=5] Thời lượng xem thử tính bằng giây
+ */
 export function startLiveRewardPreview(reward, durationSec = 5) {
   stopLiveRewardPreview();
   const session = getCurrentSession();
@@ -357,6 +372,10 @@ export function launchFormulaConfetti(force = false) {
 }
 
 /* ---------- 4. CẬP NHẬT TRỰC TIẾP AVATAR, DANH HIỆU & XP TRÊN SHELL ---------- */
+/**
+ * Cập nhật đồng bộ ảnh đại diện, danh hiệu và số điểm XP trên Topbar/Sidebar mà không cần tải lại trang.
+ * @param {object|null} [customUser=null] Đối tượng người dùng mới nhất
+ */
 export function refreshShellUserWidgets(customUser = null) {
   const user = customUser || getCurrentSession().user;
   if (!user) return;
@@ -527,6 +546,10 @@ function buildBreadcrumbHtml(role, currentFile, pageTitle, root) {
   `;
 }
 
+/**
+ * Đếm lại số thông báo chưa đọc và cập nhật chấm đỏ trên biểu tượng chuông ở thanh Topbar.
+ * @returns {Promise<void>}
+ */
 export async function refreshTopbarUnreadBadge() {
   const btn = document.getElementById('clTopbarNotifBtn');
   if (!btn) return 0;

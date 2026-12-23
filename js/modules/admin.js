@@ -39,6 +39,11 @@ import {
 } from '../main.js';
 
 /* ---------- 1. BẢNG ĐIỀU KHIỂN TỔNG QUẢN TRỊ (admin-dashboard.html) ---------- */
+/**
+ * Khởi tạo Bảng điều khiển Quản trị viên (pages/admin-dashboard.html): KPI hệ thống, biểu đồ và nhật ký kiểm toán.
+ * @param {object} session Phiên đăng nhập Quản trị viên
+ * @returns {Promise<void>}
+ */
 async function initAdminDashboard(session) {
   const host = document.getElementById('adminDashboardHost');
   if (!host) return;
@@ -283,6 +288,11 @@ async function initAdminDashboard(session) {
 }
 
 /* ---------- 2. QUẢN LÝ TÀI KHOẢN & PHÂN QUYỀN (admin-users.html) ---------- */
+/**
+ * Khởi tạo trang Quản lý tài khoản & Phân quyền RBAC (pages/admin-users.html): duyệt Giảng viên, đổi vai trò và khóa mềm.
+ * @param {object} session Phiên đăng nhập Quản trị viên
+ * @returns {Promise<void>}
+ */
 async function initAdminUsersPage(session) {
   const host = document.getElementById('adminUsersHost');
   const searchInput = document.getElementById('userSearchInput');
@@ -699,6 +709,11 @@ async function initAdminUsersPage(session) {
 }
 
 /* ---------- 3. QUẢN LÝ KHÓA HỌC, CHƯƠNG & KIỂM DUYỆT BÀI GIẢNG (admin-courses.html) ---------- */
+/**
+ * Khởi tạo trang Quản lý Khóa học, Chương & Kiểm duyệt bài giảng (pages/admin-courses.html).
+ * @param {object} session Phiên đăng nhập Quản trị viên
+ * @returns {Promise<void>}
+ */
 async function initAdminCoursesPage(session) {
   const coursesHost = document.getElementById('adminCoursesTableHost');
   const chaptersHost = document.getElementById('adminChaptersHost');
