@@ -32,6 +32,10 @@ function escapeHtml(str) {
 }
 
 /* ---------- 0. QUẢN LÝ GEMINI API KEY AN TOÀN TRONG SESSIONSTORAGE ---------- */
+/**
+ * Đọc Gemini API Key lưu tạm theo phiên từ sessionStorage (trả về chuỗi rỗng nếu chưa cấu hình).
+ * @returns {string}
+ */
 export function getGeminiSessionKey() {
   try {
     return (sessionStorage.getItem(GEMINI_SESSION_KEY) || '').trim();
@@ -40,6 +44,11 @@ export function getGeminiSessionKey() {
   }
 }
 
+/**
+ * Lưu hoặc xóa Gemini API Key tạm thời trong sessionStorage (không bao giờ lưu xuống db.json).
+ * @param {string} rawKey Khóa API người dùng nhập tại trang Cài đặt
+ * @returns {boolean} true nếu đã lưu khóa hợp lệ
+ */
 export function setGeminiSessionKey(rawKey) {
   const clean = String(rawKey || '').trim();
   if (!clean) {
@@ -50,6 +59,9 @@ export function setGeminiSessionKey(rawKey) {
   return true;
 }
 
+/**
+ * Xóa Gemini API Key khỏi sessionStorage ngay lập tức.
+ */
 export function clearGeminiSessionKey() {
   try {
     sessionStorage.removeItem(GEMINI_SESSION_KEY);
@@ -58,10 +70,18 @@ export function clearGeminiSessionKey() {
   }
 }
 
+/**
+ * Kiểm tra phiên trình duyệt hiện tại đã có Gemini API Key hay chưa.
+ * @returns {boolean}
+ */
 export function hasGeminiSessionKey() {
   return getGeminiSessionKey().length >= 16;
 }
 
+/**
+ * Trả về chuỗi hiển thị khóa API đã che bớt ký tự ở giữa để đảm bảo an toàn khi xem trên UI.
+ * @returns {string}
+ */
 export function getMaskedGeminiKeyPreview() {
   const key = getGeminiSessionKey();
   if (!key) return '';
