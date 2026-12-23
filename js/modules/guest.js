@@ -30,6 +30,12 @@ let guestTrialAllowedByAdmin = true;
 let guestTrialLimitByAdmin = GUEST_TRIAL_LIMIT;
 let lastWheelTrialApprovedAt = 0;
 
+/**
+ * Trì hoãn thực thi hàm xử lý tìm kiếm khi người dùng đang gõ liên tục.
+ * @param {Function} fn Hàm callback cần debounce
+ * @param {number} [delay=250] Thời gian trễ tính bằng mili-giây
+ * @returns {Function}
+ */
 function debounceInput(fn, delay = 250) {
   let timerId = null;
   return (...args) => {
@@ -38,6 +44,12 @@ function debounceInput(fn, delay = 250) {
   };
 }
 
+/**
+ * Theo dõi thay đổi thuộc tính giao diện (Sáng/Tối, màu chủ đạo) trên <html>
+ * để tự động vẽ lại Canvas đồ thị kịp thời.
+ * @param {CalculusGraphEngine} engine Instance đồ thị cần vẽ lại
+ * @returns {MutationObserver}
+ */
 function observeThemeRedraw(engine) {
   if (!engine || typeof MutationObserver === 'undefined') return;
   const observer = new MutationObserver(() => {
@@ -66,6 +78,11 @@ function scheduleDeferredSkeleton(hostEl, rows = 3) {
   return () => clearTimeout(timerId);
 }
 
+/**
+ * Kiểm tra và tiêu thụ lượt dùng thử của Khách (tối đa 3 lượt) trước khi tương tác công cụ.
+ * @param {string} [actionType='action'] Loại thao tác đang thực hiện
+ * @returns {boolean} true nếu được phép tiếp tục
+ */
 function checkTrialBeforeAction(actionType = 'action') {
   const session = getCurrentSession();
   if (session.isAuthenticated) return true;
@@ -92,6 +109,9 @@ function checkTrialBeforeAction(actionType = 'action') {
   return true;
 }
 
+/**
+ * Cập nhật huy hiệu hiển thị số lượt dùng thử còn lại của Khách trên giao diện.
+ */
 function updateTrialBadges() {
   const info = getGuestTrialInfo(guestTrialLimitByAdmin);
   document.querySelectorAll('[data-guest-trial-badge]').forEach((el) => {
@@ -109,6 +129,10 @@ function updateTrialBadges() {
 }
 
 /* ---------- 1. TRANG CHỦ (index.html) ---------- */
+/**
+ * Khởi tạo Trang chủ Khách (index.html): đồ thị Hero Canvas 2D tương tác, thanh trượt đạo hàm/tích phân và liên kết nhanh.
+ * @returns {Promise<void>}
+ */
 async function initHomePage() {
   const canvas = document.getElementById('heroGraphCanvas');
   const tooltip = document.getElementById('heroGraphTooltip');
@@ -253,6 +277,10 @@ async function initHomePage() {
 }
 
 /* ---------- 2. DANH SÁCH KHÓA HỌC & ĐỀ CƯƠNG (pages/courses.html) ---------- */
+/**
+ * Khởi tạo trang Danh sách Khóa học & Đề cương (pages/courses.html): lọc theo môn học, tìm kiếm có debounce và xem chi tiết chương.
+ * @returns {Promise<void>}
+ */
 async function initCoursesPage() {
   const listHost = document.getElementById('coursesGridHost');
   const searchInput = document.getElementById('courseSearchInput');
@@ -594,6 +622,10 @@ async function initCoursesPage() {
 }
 
 /* ---------- 3. GALLERY ĐỒ THỊ CÔNG KHAI 2D/3D (pages/gallery.html) ---------- */
+/**
+ * Khởi tạo trang Gallery Đồ thị 2D/3D công khai (pages/gallery.html): danh mục hàm mẫu, chip công thức nhanh và mô phỏng trực tiếp.
+ * @returns {Promise<void>}
+ */
 async function initGalleryPage() {
   const gridHost = document.getElementById('galleryCardsHost');
   const searchInput = document.getElementById('gallerySearchInput');
