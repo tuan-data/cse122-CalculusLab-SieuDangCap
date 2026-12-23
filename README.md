@@ -45,7 +45,7 @@ Chi tiết đề cương xem tại [docs/project-proposal.md](docs/project-propo
 
 - **Kho mã nguồn GitHub:** https://github.com/tuan-data/cse122-CalculusLab-SieuDangCap
 - **Bảng Trello Kanban (5 cột):** https://trello.com/b/yuAPr5m4/calculuslabsieudangcap
-- **Thiết kế Figma UI/UX v3.0:** https://www.figma.com/design/6sSAhE6WbNBbkRespnJSHX/CalculusLab-%E2%80%94-Demo-UI-UX--CSE122-BTL-01-?node-id=138-2 *(lưu tại [design/figma-link.txt](design/figma-link.txt))*
+- **Thiết kế Figma UI/UX v3.0:** https://www.figma.com/design/6sSAhE6WbNBbkRespnJSHX/CalculusLab-%E2%80%94-Demo-UI-UX--CSE122-BTL-01-?node-id=8-4&t=p8CoOwrgdtLMoYiX-1 *(lưu tại [design/figma-link.txt](design/figma-link.txt))*
 - **Thư mục ảnh xuất Mockup:** `design/mockups/`
 - **Bộ tài liệu kỹ thuật & minh chứng:**
   - Đề cương & Luồng người dùng: [docs/project-proposal.md](docs/project-proposal.md)
