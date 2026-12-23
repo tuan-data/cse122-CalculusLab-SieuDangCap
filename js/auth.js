@@ -21,6 +21,11 @@ export const APPEARANCE_CACHE_KEY = 'calculuslab_appearance_v30';
 const GUEST_TRIAL_KEY = 'calculuslab_guest_trials_v30';
 export const GUEST_TRIAL_LIMIT = 3;
 
+/**
+ * Lưu cấu hình giao diện cá nhân hóa (theme, pattern, card skin) vào localStorage
+ * để script Zero-FOUC trong <head> áp dụng ngay trước khi vẽ DOM.
+ * @param {object|null} user Đối tượng người dùng hiện tại (hoặc null để xóa cache)
+ */
 export function cacheUserAppearance(user) {
   if (!user) {
     localStorage.removeItem(APPEARANCE_CACHE_KEY);
@@ -115,6 +120,12 @@ export const ROLE_ALLOWED_PAGES = {
   guest: new Set(['index.html', 'courses.html', 'gallery.html', 'login.html', 'register.html', 'forgot-password.html'])
 };
 
+/**
+ * Kiểm tra một tệp HTML có nằm trong danh sách trang được phép của vai trò hay không.
+ * @param {string} fileName Tên tệp hoặc đường dẫn trang
+ * @param {string} role Vai trò người dùng ('guest' | 'student' | 'lecturer' | 'admin')
+ * @returns {boolean}
+ */
 export function isPageAllowedForRole(fileName, role) {
   const cleanFile = String(fileName || '')
     .split('?')[0]
@@ -127,6 +138,13 @@ export function isPageAllowedForRole(fileName, role) {
   return Boolean(allowed && allowed.has(cleanFile));
 }
 
+/**
+ * Chuẩn hóa và kiểm tra an toàn đường dẫn chuyển hướng sau đăng nhập (?next=...),
+ * ngăn chặn Open Redirect và đảm bảo trang đích phù hợp với vai trò người dùng.
+ * @param {string} rawNext Tham số next thô từ query string
+ * @param {string} role Vai trò người dùng sau khi đăng nhập
+ * @returns {string} Đường dẫn nội bộ an toàn
+ */
 export function resolveSafeNextPath(rawNext, role) {
   if (!rawNext || typeof rawNext !== 'string') {
     return getRoleHomePath(role);
@@ -163,6 +181,11 @@ export function resolveSafeNextPath(rawNext, role) {
   return `${root}/pages/${fileName}${suffix}`;
 }
 
+/**
+ * Trả về đường dẫn trang chủ mặc định tương ứng với từng vai trò.
+ * @param {string} role Vai trò người dùng
+ * @returns {string}
+ */
 export function getRoleHomePath(role) {
   const root = getRootPrefix();
   switch (role) {
@@ -177,6 +200,11 @@ export function getRoleHomePath(role) {
   }
 }
 
+/**
+ * Chuyển đổi mã vai trò hệ thống sang nhãn hiển thị tiếng Việt.
+ * @param {string} role Mã vai trò ('guest' | 'student' | 'lecturer' | 'admin')
+ * @returns {string}
+ */
 export function getRoleLabel(role) {
   const map = {
     guest: 'Khách',
@@ -416,6 +444,11 @@ export function getGuestTrialInfo(customLimit = GUEST_TRIAL_LIMIT) {
   };
 }
 
+/**
+ * Tiêu thụ 1 lượt dùng thử của Khách chưa đăng nhập nếu chưa chạm giới hạn.
+ * @param {number} [customLimit=GUEST_TRIAL_LIMIT] Giới hạn lượt dùng thử tối đa
+ * @returns {{ allowed: boolean, used?: number, remaining: number, limit: number }}
+ */
 export function consumeGuestTrial(customLimit = GUEST_TRIAL_LIMIT) {
   const info = getGuestTrialInfo(customLimit);
   if (!info.isGuest) return { allowed: true, remaining: Infinity, limit: info.limit };
