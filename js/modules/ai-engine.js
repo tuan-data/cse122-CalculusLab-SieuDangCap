@@ -22,6 +22,11 @@ import { showToast } from '../layout.js';
 
 export const GEMINI_SESSION_KEY = 'calculuslab_gemini_api_key_v30';
 
+/**
+ * Thoát ký tự HTML đặc biệt để chống XSS khi dựng thẻ kết quả AI.
+ * @param {string} str Chuỗi văn bản thô
+ * @returns {string}
+ */
 function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -93,6 +98,13 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+/**
+ * Đảm bảo trạng thái xử lý AI hiển thị đủ mượt (tối thiểu minMs) để tránh nháy giao diện.
+ * @param {number} startedAt Mốc thời gian bắt đầu (performance.now / Date.now)
+ * @param {number} [minMs=660] Thời gian tối thiểu (ms)
+ * @param {number} [maxMs=860] Thời gian tối đa (ms)
+ * @returns {Promise<void>}
+ */
 async function ensureProcessingDuration(startedAt, minMs = 660, maxMs = 860) {
   const targetMs = Math.floor(minMs + Math.random() * (maxMs - minMs + 1));
   const elapsed = Date.now() - startedAt;
@@ -171,6 +183,12 @@ async function runHybridCalculusAi({ systemInstruction, userPrompt, validatePars
 }
 
 /* ---------- UI HELPERS CHUNG CHO 6 BƯỚC AI UX ---------- */
+/**
+ * Dựng thẻ trạng thái đang phân tích AI (bước trung gian trong quy trình 6 bước AI UX).
+ * @param {string} title Tiêu đề trạng thái xử lý
+ * @param {string} detailText Mô tả ngắn tác vụ AI đang thực hiện
+ * @returns {string} Chuỗi HTML thẻ xử lý
+ */
 function renderAiProcessingCard(title, detailText) {
   return `
     <div class="cl-ai-processing-box my-2" role="status" aria-live="polite">
@@ -186,6 +204,11 @@ function renderAiProcessingCard(title, detailText) {
   `;
 }
 
+/**
+ * Dựng khối giải thích minh bạch (Explainability): độ tin cậy, nguồn engine và tiêu chí phân tích.
+ * @param {{ confidence: number, engineSource: string, criteria?: string[] }} options
+ * @returns {string} Chuỗi HTML khối giải thích
+ */
 function renderExplainabilitySection({ confidence, engineSource, criteria = [] }) {
   const safeConf = Math.max(0, Math.min(99, Math.round(Number(confidence) || 0)));
   const badgeCls =
