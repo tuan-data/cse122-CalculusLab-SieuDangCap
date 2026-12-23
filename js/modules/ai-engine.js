@@ -250,6 +250,11 @@ const STUDY_PLAN_PROMPT_CHIPS = [
   'Muốn ôn chuỗi lũy thừa Taylor-Maclaurin, đạo hàm riêng hàm hai biến để đạt 8.5+ cuối kỳ'
 ];
 
+/**
+ * Tạo kế hoạch ôn tập Giải tích 7 ngày theo luật (fallback khi không có Gemini API Key).
+ * @param {object} params Dữ liệu học tập của sinh viên (user, submissions, lessons, questions)
+ * @returns {object}
+ */
 function buildRuleBasedStudyPlan({
   user,
   mySubs,
@@ -959,6 +964,11 @@ export function mountStudentAiStudyPlanner(hostEl, context) {
    2. AI-2: AI EARLY ACADEMIC RISK DETECTOR (GIẢNG VIÊN — teacher-dashboard.html)
    ========================================================================== */
 
+/**
+ * Phân tích danh sách sinh viên có nguy cơ học vụ theo ngưỡng điểm và trạng thái nộp bài.
+ * @param {object} params Dữ liệu lớp học, sinh viên, bài nộp và ngưỡng điểm
+ * @returns {object}
+ */
 function buildRuleBasedRiskAnalysis({ scopedStudents, submissions, threshold, classLabel, variantSeed = 0 }) {
   const numThreshold = Number(threshold) || 5.5;
   const actionStyles = [
@@ -1043,6 +1053,11 @@ function buildRuleBasedRiskAnalysis({ scopedStudents, submissions, threshold, cl
   };
 }
 
+/**
+ * Gắn giao diện Trợ lý AI phát hiện sớm sinh viên cần hỗ trợ vào trang Giảng viên.
+ * @param {HTMLElement|null} hostEl Phần tử chứa widget AI
+ * @param {object} context Dữ liệu lớp học và bài nộp hiện tại
+ */
 export function mountLecturerAiRiskDetector(hostEl, context) {
   if (!hostEl) return;
   const {
@@ -1402,11 +1417,21 @@ const CALCULUS_KEYWORD_PATTERNS = [
   { label: 'Hàm số & Biểu thức Giải tích', regex: /\b(sin|cos|tan|ln|log|exp|sqrt)\b|[xyz]\s*\^\s*\d|\bf\(x\)|=/i }
 ];
 
+/**
+ * Nhận diện các từ khóa thuật ngữ Giải tích quan trọng trong bài làm tự luận của sinh viên.
+ * @param {string} text Nội dung bài tự luận
+ * @returns {string[]}
+ */
 function detectCalculusKeywords(text) {
   const clean = String(text || '');
   return CALCULUS_KEYWORD_PATTERNS.filter((item) => item.regex.test(clean)).map((item) => item.label);
 }
 
+/**
+ * Tạo gợi ý chấm điểm và nhận xét tự luận theo luật (fallback offline cho Giảng viên).
+ * @param {object} params Bài nộp, danh sách bài tập và ngân hàng câu hỏi
+ * @returns {object}
+ */
 function buildRuleBasedGradingSuggestion({ submission, assignments = [], questions = [], variantSeed = 0 }) {
   const essay = String(submission?.essayAnswer || '').trim();
   const matchedKeywords = detectCalculusKeywords(essay);
@@ -1485,6 +1510,11 @@ function buildRuleBasedGradingSuggestion({ submission, assignments = [], questio
   };
 }
 
+/**
+ * Gắn giao diện AI Grading Copilot hỗ trợ gợi ý nhận xét vào trang Chấm bài (pages/grading.html).
+ * @param {HTMLElement|null} hostEl Phần tử chứa widget AI
+ * @param {object} context Ngữ cảnh bài nộp đang chấm
+ */
 export function mountLecturerAiGradingCopilot(hostEl, context) {
   if (!hostEl) return;
   const {
