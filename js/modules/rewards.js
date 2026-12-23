@@ -194,6 +194,12 @@ function renderRewardVisualPreview(user, reward) {
 }
 
 /* ---------- KHỞI TẠO TRANG CỬA HÀNG ĐỔI THƯỞNG XP (xp-shop.html) ---------- */
+/**
+ * Khởi tạo trang Cửa hàng Đổi thưởng XP & Avatar Studio (pages/xp-shop.html):
+ * hiển thị danh mục khung/theme/họa tiết, xem thử trực tiếp, mua bằng XP và tải ảnh đại diện.
+ * @param {object} session Phiên đăng nhập hiện tại
+ * @returns {Promise<void>}
+ */
 async function initXpShopPage(session) {
   const host = document.getElementById('xpShopPageHost');
   if (!host) return;
