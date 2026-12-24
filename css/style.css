@@ -2,6 +2,37 @@
    CALCULUSLAB v3.0 — SHARED APP SHELL & COMPONENT STYLES
    ========================================================================== */
 
+/* ---------- 0. CHUYỂN TRANG MƯỢT (CROSS-DOCUMENT VIEW TRANSITIONS & ZERO-FLASH) ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 140ms;
+  animation-timing-function: ease-out;
+}
+
+@keyframes clShellReveal {
+  from {
+    opacity: 0.01;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  .cl-app-shell {
+    animation: none;
+  }
+}
+
 /* ---------- 1. NÚT BẤM, FOCUS RING A11Y & FORM INPUT CHUẨN FIGMA v3.0 ---------- */
 :is(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 3px solid var(--cl-primary);
@@ -192,6 +223,7 @@ body[data-shared-page="404"] > main {
   min-height: 100vh;
   width: 100%;
   background-color: var(--cl-bg);
+  animation: clShellReveal 120ms ease-out;
 }
 
 .cl-sidebar {
