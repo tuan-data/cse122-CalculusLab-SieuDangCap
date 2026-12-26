@@ -891,8 +891,9 @@ async function initPracticePage(session) {
 
     stepHost.innerHTML = stepQuestions
       .map((q) => {
-        const totalSteps = (q.steps || []).length;
-        const currentIdx = stepProgressMap[q.id] ?? 0;
+        const stepsList = Array.isArray(q.steps) ? q.steps : [];
+        const totalSteps = Math.max(1, stepsList.length);
+        const currentIdx = Math.min(totalSteps - 1, Math.max(0, stepProgressMap[q.id] ?? 0));
         const isLastStep = currentIdx >= totalSteps - 1;
 
         return `
