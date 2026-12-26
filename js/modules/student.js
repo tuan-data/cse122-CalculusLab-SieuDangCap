@@ -13,7 +13,6 @@ import {
   getFullDb,
   getCollection,
   createRecord,
-  updateRecord,
   pushNotification,
   recalculateStudentAcademicMetrics
 } from '../api.js';
