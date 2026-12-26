@@ -56,9 +56,9 @@
           <button type="button" class="btn btn-outline-neutral btn-sm" id="galleryBack2dBtn" hidden>
             <i class="bi bi-graph-up"></i> Về đồ thị 2D
           </button>
-          <button type="button" class="btn btn-outline-neutral btn-sm" id="galleryZoomInBtn"><i class="bi bi-zoom-in"></i> Phóng to</button>
-          <button type="button" class="btn btn-outline-neutral btn-sm" id="galleryZoomOutBtn"><i class="bi bi-zoom-out"></i> Thu nhỏ</button>
-          <button type="button" class="btn btn-outline-neutral btn-sm" id="galleryResetBtn"><i class="bi bi-arrows-fullscreen"></i> Đặt lại gốc</button>
+          <button type="button" class="btn btn-outline-neutral btn-sm" id="galleryZoomInBtn" title="Phóng to hệ trục tọa độ"><i class="bi bi-zoom-in"></i> Phóng to</button>
+          <button type="button" class="btn btn-outline-neutral btn-sm" id="galleryZoomOutBtn" title="Thu nhỏ hệ trục tọa độ"><i class="bi bi-zoom-out"></i> Thu nhỏ</button>
+          <button type="button" class="btn btn-outline-neutral btn-sm" id="galleryResetBtn" title="Khôi phục góc nhìn gốc"><i class="bi bi-arrows-fullscreen"></i> Đặt lại gốc</button>
         </div>
       </div>
 
@@ -85,7 +85,7 @@
       </div>
 
       <div class="cl-canvas-stage mb-3">
-        <canvas id="galleryInteractiveCanvas" class="cl-graph-canvas" aria-label="Sân khấu đồ thị Gallery"></canvas>
+        <canvas id="galleryInteractiveCanvas" class="cl-graph-canvas" role="img" aria-label="Sân khấu đồ thị Gallery"></canvas>
         <div id="galleryInteractiveTooltip" class="cl-graph-tooltip" hidden></div>
       </div>
 

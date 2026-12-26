@@ -355,7 +355,14 @@ function evaluateRpn(rpn, x, strictCheck = false) {
  * thành hàm tính giá trị số f(x) an toàn bằng thuật toán Shunting-Yard + RPN (chặn tuyệt đối thực thi mã động)
  */
 export function compileMathExpression(rawExpr) {
-  const cleaned = String(rawExpr ?? '').trim();
+  const cleaned = String(rawExpr ?? '')
+    .trim()
+    .replace(/[−–—]/g, '-')
+    .replace(/[×·]/g, '*')
+    .replace(/÷/g, '/')
+    .replace(/π/g, 'pi')
+    .replace(/²/g, '^2')
+    .replace(/³/g, '^3');
   if (!cleaned) {
     throw new Error('Công thức hàm số không được để trống.');
   }
@@ -390,6 +397,7 @@ export function compileMathExpression(rawExpr) {
  * Tính đạo hàm số học f'(x₀) bằng sai phân trung tâm bậc cao
  */
 export function numericalDerivative(fn, x0) {
+  if (!Number.isFinite(x0)) return NaN;
   const h = 1e-5;
   const yPlus = fn(x0 + h);
   const yMinus = fn(x0 - h);
@@ -401,14 +409,18 @@ export function numericalDerivative(fn, x0) {
  * Tính tích phân xác định gần đúng chính xác cao bằng quy tắc Simpson 1/3
  */
 export function numericalIntegralSimpson(fn, a, b, steps = 300) {
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return NaN;
   if (a === b) return 0;
   const sign = b >= a ? 1 : -1;
   const start = Math.min(a, b);
   const end = Math.max(a, b);
-  const n = steps % 2 === 0 ? steps : steps + 1;
+  const safeSteps = Math.max(2, Math.round(Number(steps) || 300));
+  const n = safeSteps % 2 === 0 ? safeSteps : safeSteps + 1;
   const h = (end - start) / n;
 
-  let sum = (fn(start) || 0) + (fn(end) || 0);
+  const yStart = fn(start);
+  const yEnd = fn(end);
+  let sum = (Number.isFinite(yStart) ? yStart : 0) + (Number.isFinite(yEnd) ? yEnd : 0);
   for (let i = 1; i < n; i++) {
     const val = fn(start + i * h);
     if (Number.isFinite(val)) {
@@ -422,7 +434,10 @@ export function numericalIntegralSimpson(fn, a, b, steps = 300) {
  * Tính tổng Riemann n hình chữ nhật trên đoạn [a, b]
  */
 export function computeRiemannSum(fn, a, b, n = 10, method = 'midpoint') {
-  const count = Math.max(1, Math.min(200, Math.round(n)));
+  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    return { sum: 0, dx: 0, rects: [] };
+  }
+  const count = Math.max(1, Math.min(200, Math.round(Number(n) || 10)));
   const start = Math.min(a, b);
   const end = Math.max(a, b);
   const dx = (end - start) / count;
@@ -548,10 +563,11 @@ export class CalculusGraphEngine {
   /**
    * Cập nhật biểu thức hàm số y = f(x) và biên dịch lại qua bộ Shunting-Yard.
    * @param {string} expr Chuỗi biểu thức toán học mới
-   * @returns {{ ok: boolean, error?: string }}
+   * @returns {void}
    */
   setExpression(expr) {
     const compiled = compileMathExpression(expr);
+    this.stopAnimation();
     this.state.expression = expr;
     this.state.surface3d = null;
     this.fn = compiled;
@@ -662,6 +678,7 @@ export class CalculusGraphEngine {
    * @param {number} factor Hệ số zoom (>1 phóng to, <1 thu nhỏ)
    */
   zoom(factor) {
+    if (!Number.isFinite(factor) || factor <= 0) return;
     if (this.state.surface3d) {
       this.state.zoom3d = Math.max(0.55, Math.min(2.3, this.state.zoom3d * factor));
       this.render();
@@ -702,7 +719,8 @@ export class CalculusGraphEngine {
 
   bindEvents() {
     this.canvas.style.touchAction = 'none';
-    window.addEventListener('resize', () => this.resize());
+    this._onWindowResize = () => this.resize();
+    window.addEventListener('resize', this._onWindowResize);
 
     let pinchStartDist = 0;
 
@@ -819,12 +837,32 @@ export class CalculusGraphEngine {
   }
 
   observeTheme() {
-    const observer = new MutationObserver(() => this.render());
-    observer.observe(document.documentElement, {
+    this._themeObserver = new MutationObserver(() => this.render());
+    this._themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-bs-theme', 'data-accent', 'data-card-skin', 'data-bg-pattern']
     });
-    window.addEventListener('calculuslab:theme-changed', () => this.render());
+    this._onThemeChanged = () => this.render();
+    window.addEventListener('calculuslab:theme-changed', this._onThemeChanged);
+  }
+
+  /**
+   * Hủy vòng lặp animation, MutationObserver và sự kiện window khi tháo dỡ đồ thị.
+   */
+  destroy() {
+    this.stopAnimation();
+    if (this._themeObserver) {
+      this._themeObserver.disconnect();
+      this._themeObserver = null;
+    }
+    if (this._onWindowResize) {
+      window.removeEventListener('resize', this._onWindowResize);
+      this._onWindowResize = null;
+    }
+    if (this._onThemeChanged) {
+      window.removeEventListener('calculuslab:theme-changed', this._onThemeChanged);
+      this._onThemeChanged = null;
+    }
   }
 
   updateTooltip(px) {
@@ -848,8 +886,10 @@ export class CalculusGraphEngine {
     } else {
       this.tooltipEl.textContent = `(x = ${x.toFixed(2)}, f(x) = ${y.toFixed(3)})`;
     }
-    const clampedLeft = Math.min(this.width - 210, Math.max(8, px + 12));
-    const clampedTop = Math.min(this.height - 36, Math.max(8, py - 34));
+    const maxLeft = Math.max(8, this.width - 210);
+    const maxTop = Math.max(8, this.height - 36);
+    const clampedLeft = Math.max(8, Math.min(maxLeft, px + 12));
+    const clampedTop = Math.max(8, Math.min(maxTop, py - 34));
     this.tooltipEl.style.left = `${clampedLeft}px`;
     this.tooltipEl.style.top = `${clampedTop}px`;
   }
@@ -1311,10 +1351,12 @@ export class CalculusGraphEngine {
   }
 
   drawLineThroughPoint(ctx, x0, y0, slope, color, dash = [], width = 2) {
+    if (!Number.isFinite(x0) || !Number.isFinite(y0) || !Number.isFinite(slope)) return;
     const xLeft = this.screenToMathX(0);
     const xRight = this.screenToMathX(this.width);
     const yLeft = y0 + slope * (xLeft - x0);
     const yRight = y0 + slope * (xRight - x0);
+    if (!Number.isFinite(yLeft) || !Number.isFinite(yRight)) return;
 
     ctx.save();
     ctx.strokeStyle = color;

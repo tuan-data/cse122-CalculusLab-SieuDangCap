@@ -22,7 +22,8 @@ import {
   formatDate,
   renderLoadingSkeleton,
   renderEmptyState,
-  renderErrorState
+  renderErrorState,
+  withSubmitLock
 } from '../main.js';
 
 /**
@@ -58,6 +59,10 @@ export function cropAndCompressAvatarImage(file) {
         canvas.width = size;
         canvas.height = size;
         const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('Trình duyệt không hỗ trợ xử lý ảnh Canvas 2D.'));
+          return;
+        }
 
         // Tô nền trắng dự phòng cho ảnh PNG trong suốt trước khi xuất JPEG 0.8
         ctx.fillStyle = '#FFFFFF';
@@ -85,7 +90,7 @@ export function isRewardEquipped(user, reward) {
   if (reward.category === 'frame') return (user.equippedFrame || 'frame-default') === reward.id;
   if (reward.category === 'theme') return (user.equippedTheme || 'theme-indigo') === reward.id;
   if (reward.category === 'canvas') {
-    if (reward.subtype === 'skin') return user.equippedSkin === reward.id;
+    if (reward.subtype === 'skin') return (user.equippedSkin || 'skin-default') === reward.id;
     return (user.equippedPattern || 'pattern-clean') === reward.id;
   }
   if (reward.category === 'title') {
@@ -319,7 +324,7 @@ async function initXpShopPage(session) {
                   const missingXp = Math.max(0, Number(item.cost) - xpBalance);
                   const canRemove =
                     equipped &&
-                    !['frame-default', 'theme-indigo', 'pattern-clean'].includes(item.id);
+                    !['frame-default', 'theme-indigo', 'pattern-clean', 'skin-default'].includes(item.id);
 
                   let actionButtonsHtml = '';
                   if (isOwned) {
@@ -471,11 +476,17 @@ async function initXpShopPage(session) {
         stopLiveRewardPreview();
         const reward = rewards.find((r) => r.id === btn.dataset.equipReward);
         if (!reward) return;
-        const patch = buildEquipPatch(currentUser, reward, false);
-        currentUser = await updateCurrentUserProfile(patch);
-        if (reward.subtype === 'effect') launchFormulaConfetti(true);
-        showToast(`Đã trang bị "${reward.name}" trên toàn hệ thống!`, 'success');
-        renderShop();
+        await withSubmitLock(btn, async () => {
+          try {
+            const patch = buildEquipPatch(currentUser, reward, false);
+            currentUser = await updateCurrentUserProfile(patch);
+            if (reward.subtype === 'effect') launchFormulaConfetti(true);
+            showToast(`Đã trang bị "${reward.name}" trên toàn hệ thống!`, 'success');
+            renderShop();
+          } catch (err) {
+            showToast(err?.message || 'Không thể trang bị vật phẩm lúc này.', 'danger');
+          }
+        });
       };
     });
 
@@ -484,10 +495,16 @@ async function initXpShopPage(session) {
         stopLiveRewardPreview();
         const reward = rewards.find((r) => r.id === btn.dataset.unequipReward);
         if (!reward) return;
-        const patch = buildEquipPatch(currentUser, reward, true);
-        currentUser = await updateCurrentUserProfile(patch);
-        showToast(`Đã tháo gỡ "${reward.name}" về mặc định.`, 'info');
-        renderShop();
+        await withSubmitLock(btn, async () => {
+          try {
+            const patch = buildEquipPatch(currentUser, reward, true);
+            currentUser = await updateCurrentUserProfile(patch);
+            showToast(`Đã tháo gỡ "${reward.name}" về mặc định.`, 'info');
+            renderShop();
+          } catch (err) {
+            showToast(err?.message || 'Không thể tháo gỡ vật phẩm lúc này.', 'danger');
+          }
+        });
       };
     });
 
@@ -513,37 +530,43 @@ async function initXpShopPage(session) {
         });
         if (!confirmed) return;
 
-        const nextOwned = Array.from(new Set([...(currentUser.ownedRewards || []), reward.id]));
-        const nextHistory = [
-          ...(Array.isArray(currentUser.xpHistory) ? currentUser.xpHistory : []),
-          {
-            id: Date.now(),
-            title: `Đổi thưởng: ${reward.name}`,
-            delta: -cost,
-            balanceAfter: remainingXp,
-            type: 'spend',
-            createdAt: new Date().toISOString()
+        await withSubmitLock(btn, async () => {
+          try {
+            const nextOwned = Array.from(new Set([...(currentUser.ownedRewards || []), reward.id]));
+            const nextHistory = [
+              ...(Array.isArray(currentUser.xpHistory) ? currentUser.xpHistory : []),
+              {
+                id: Date.now(),
+                title: `Đổi thưởng: ${reward.name}`,
+                delta: -cost,
+                balanceAfter: remainingXp,
+                type: 'spend',
+                createdAt: new Date().toISOString()
+              }
+            ];
+
+            const equipPatch = buildEquipPatch(currentUser, reward, false);
+            currentUser = await updateCurrentUserProfile({
+              xp: remainingXp,
+              ownedRewards: nextOwned,
+              xpHistory: nextHistory,
+              ...equipPatch
+            });
+
+            await logAudit({
+              actorName: currentUser.fullName,
+              actorRole: currentUser.role,
+              action: `Đổi thưởng XP (-${cost} XP)`,
+              target: reward.name
+            });
+
+            launchFormulaConfetti(true);
+            showToast(`Đổi thưởng thành công "${reward.name}"! Số dư còn ${remainingXp.toLocaleString('vi-VN')} XP.`, 'success');
+            renderShop();
+          } catch (err) {
+            showToast(err?.message || 'Giao dịch đổi thưởng XP gặp sự cố. Vui lòng thử lại.', 'danger');
           }
-        ];
-
-        const equipPatch = buildEquipPatch(currentUser, reward, false);
-        currentUser = await updateCurrentUserProfile({
-          xp: remainingXp,
-          ownedRewards: nextOwned,
-          xpHistory: nextHistory,
-          ...equipPatch
         });
-
-        await logAudit({
-          actorName: currentUser.fullName,
-          actorRole: currentUser.role,
-          action: `Đổi thưởng XP (-${cost} XP)`,
-          target: reward.name
-        });
-
-        launchFormulaConfetti(true);
-        showToast(`Đổi thưởng thành công "${reward.name}"! Số dư còn ${remainingXp.toLocaleString('vi-VN')} XP.`, 'success');
-        renderShop();
       };
     });
   }

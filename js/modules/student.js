@@ -13,7 +13,6 @@ import {
   getFullDb,
   getCollection,
   createRecord,
-  updateRecord,
   pushNotification,
   recalculateStudentAcademicMetrics
 } from '../api.js';
@@ -370,6 +369,9 @@ async function initStudentDashboard(session) {
     const chartCanvas = document.getElementById('studentTrendChart');
     if (chartCanvas && window.Chart && sortedGradedSubs.length > 0) {
       window.Chart.getChart?.(chartCanvas)?.destroy();
+      const rootStyles = getComputedStyle(document.documentElement);
+      const primaryColor = rootStyles.getPropertyValue('--cl-primary').trim() || '#4F46E5';
+      const primaryRgb = rootStyles.getPropertyValue('--cl-primary-rgb').trim() || '79, 70, 229';
       const labels = sortedGradedSubs.map((s, i) => {
         const title = String(s.targetTitle || `Bài ${i + 1}`);
         return title.length > 24 ? `${title.slice(0, 24)}…` : title;
@@ -384,8 +386,9 @@ async function initStudentDashboard(session) {
             {
               label: 'Điểm đánh giá thực tế (Thang 10)',
               data: scores,
-              borderColor: '#4F46E5',
-              backgroundColor: 'rgba(79, 70, 229, 0.14)',
+              borderColor: primaryColor,
+              backgroundColor: `rgba(${primaryRgb}, 0.14)`,
+
               fill: true,
               tension: 0.35,
               pointRadius: 4
@@ -537,7 +540,11 @@ async function initLessonView(session) {
     }
 
     if (noteArea) {
-      noteArea.value = localStorage.getItem(`calculuslab_note_${session.user.id}_${lesson.id}`) || '';
+      try {
+        noteArea.value = localStorage.getItem(`calculuslab_note_${session.user.id}_${lesson.id}`) || '';
+      } catch {
+        noteArea.value = '';
+      }
     }
 
     engine.stopAnimation();
@@ -616,18 +623,20 @@ async function initLessonView(session) {
         engine.stopAnimation();
       }
       let nextVal = Number(el.value);
+      const minVal = el.min !== '' ? Number(el.min) : -Infinity;
+      const maxVal = el.max !== '' ? Number(el.max) : Infinity;
       if (paramKey === 'a') {
         const bEl = document.getElementById('sliderB');
         const curB = bEl ? Number(bEl.value) : 2.2;
         if (nextVal >= curB - 0.1) {
-          nextVal = Number((curB - 0.2).toFixed(1));
+          nextVal = Math.max(minVal, Number((curB - 0.2).toFixed(1)));
           el.value = String(nextVal);
         }
       } else if (paramKey === 'b') {
         const aEl = document.getElementById('sliderA');
         const curA = aEl ? Number(aEl.value) : -1.5;
         if (nextVal <= curA + 0.1) {
-          nextVal = Number((curA + 0.2).toFixed(1));
+          nextVal = Math.min(maxVal, Number((curA + 0.2).toFixed(1)));
           el.value = String(nextVal);
         }
       }
@@ -709,42 +718,51 @@ async function initLessonView(session) {
   markDoneBtn?.addEventListener('click', async () => {
     if (!currentLesson) return;
     await withSubmitLock(markDoneBtn, async () => {
-      const doneSet = new Set(session.user.completedLessonIds || []);
-      doneSet.add(Number(currentLesson.id));
-      const updatedList = Array.from(doneSet);
-      const nextXp = Number(session.user.xp ?? 0) + 40;
-      const nextHistory = [
-        ...(Array.isArray(session.user.xpHistory) ? session.user.xpHistory : []),
-        {
-          id: Date.now(),
-          title: `Hoàn thành bài giảng: ${currentLesson.title}`,
-          delta: 40,
-          balanceAfter: nextXp,
-          type: 'earn',
-          createdAt: new Date().toISOString()
-        }
-      ];
-      await recalculateStudentAcademicMetrics(session.user.id, {
-        completedLessonIds: updatedList,
-        xp: nextXp,
-        xpHistory: nextHistory
-      });
-      const updatedUser = await updateCurrentUserProfile({
-        completedLessonIds: updatedList,
-        xp: nextXp,
-        xpHistory: nextHistory
-      });
-      session.user = updatedUser;
-      launchFormulaConfetti(false);
-      renderLessonDetails(currentLesson);
-      showToast('Chúc mừng! Bạn đã hoàn thành bài giảng và nhận +40 XP.', 'success');
+      try {
+        const doneSet = new Set(session.user.completedLessonIds || []);
+        doneSet.add(Number(currentLesson.id));
+        const updatedList = Array.from(doneSet);
+        const nextXp = Number(session.user.xp ?? 0) + 40;
+        const nextHistory = [
+          ...(Array.isArray(session.user.xpHistory) ? session.user.xpHistory : []),
+          {
+            id: Date.now(),
+            title: `Hoàn thành bài giảng: ${currentLesson.title}`,
+            delta: 40,
+            balanceAfter: nextXp,
+            type: 'earn',
+            createdAt: new Date().toISOString()
+          }
+        ];
+        await recalculateStudentAcademicMetrics(session.user.id, {
+          completedLessonIds: updatedList,
+          xp: nextXp,
+          xpHistory: nextHistory
+        });
+        const updatedUser = await updateCurrentUserProfile({
+          completedLessonIds: updatedList,
+          xp: nextXp,
+          xpHistory: nextHistory
+        });
+        session.user = updatedUser;
+        launchFormulaConfetti(false);
+        renderLessonDetails(currentLesson);
+        showToast('Chúc mừng! Bạn đã hoàn thành bài giảng và nhận +40 XP.', 'success');
+      } catch (err) {
+        showToast(err?.message || 'Không thể lưu tiến độ hoàn thành bài giảng.', 'danger');
+      }
     });
   });
 
   const noteStatusEl = document.getElementById('lessonNoteStatus');
   const persistCurrentNote = (silent = false) => {
     if (!noteArea || !currentLesson) return;
-    localStorage.setItem(`calculuslab_note_${session.user.id}_${currentLesson.id}`, noteArea.value);
+    try {
+      localStorage.setItem(`calculuslab_note_${session.user.id}_${currentLesson.id}`, noteArea.value);
+    } catch {
+      if (!silent) showToast('Không thể lưu ghi chú do bộ nhớ cục bộ trình duyệt bị giới hạn.', 'warning');
+      return;
+    }
     const timeStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
     if (noteStatusEl) {
       noteStatusEl.textContent = silent ? `Đã tự động lưu nháp lúc ${timeStr}.` : `Đã lưu ghi chú lúc ${timeStr}.`;
@@ -873,8 +891,9 @@ async function initPracticePage(session) {
 
     stepHost.innerHTML = stepQuestions
       .map((q) => {
-        const totalSteps = (q.steps || []).length;
-        const currentIdx = stepProgressMap[q.id] ?? 0;
+        const stepsList = Array.isArray(q.steps) ? q.steps : [];
+        const totalSteps = Math.max(1, stepsList.length);
+        const currentIdx = Math.min(totalSteps - 1, Math.max(0, stepProgressMap[q.id] ?? 0));
         const isLastStep = currentIdx >= totalSteps - 1;
 
         return `
@@ -1009,6 +1028,15 @@ async function initPracticePage(session) {
         if (!q || !fb) return;
 
         const isRight = chosen === Number(q.correctIndex);
+        const cardEl = btn.closest('[data-mcq-box]');
+        cardEl?.querySelectorAll('[data-mcq-choice]').forEach((choiceBtn) => {
+          choiceBtn.classList.remove('btn-primary', 'btn-outline-danger', 'btn-outline-success');
+          choiceBtn.classList.add('btn-outline-neutral');
+          choiceBtn.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.remove('btn-outline-neutral');
+        btn.classList.add(isRight ? 'btn-outline-success' : 'btn-outline-danger');
+        btn.setAttribute('aria-pressed', 'true');
         fb.hidden = false;
         fb.className = `px-3 py-2 rounded-3 small mt-2 ${isRight ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'}`;
         fb.innerHTML = `<strong>${isRight ? 'Chính xác!' : 'Chưa đúng.'}</strong> ${escapeHtml(q.explanation || '')}`;
@@ -1042,7 +1070,14 @@ async function initPracticePage(session) {
   const restoreEssayDraft = () => {
     if (!essayInputEl) return;
     const key = getDraftKey();
-    const saved = key ? localStorage.getItem(key) || '' : '';
+    let saved = '';
+    if (key) {
+      try {
+        saved = localStorage.getItem(key) || '';
+      } catch {
+        saved = '';
+      }
+    }
     essayInputEl.value = saved;
     updateEssayCharCount();
     if (draftHintEl) {
@@ -1101,44 +1136,54 @@ async function initPracticePage(session) {
 
     const submitBtn = document.getElementById('submitAssignmentBtn') || essayForm.querySelector('[type="submit"]');
     await withSubmitLock(submitBtn, async () => {
-      const targetAssign = assignments.find((a) => Number(a.id) === assignmentId);
-      const targetCourse = courses.find((c) => Number(c.id) === Number(targetAssign?.courseId));
-      await createRecord('submissions', {
-        studentId: session.user.id,
-        studentName: session.user.fullName,
-        studentEmail: session.user.email,
-        courseId: targetAssign?.courseId || 1,
-        targetType: 'assignment',
-        targetId: assignmentId,
-        targetTitle: targetAssign?.title || 'Bài tập tự luận',
-        submittedAt: new Date().toISOString(),
-        score: null,
-        maxScore: targetAssign?.maxScore || 10,
-        tabSwitches: 0,
-        essayAnswer: answerText,
-        feedback: '',
-        weakWarning: false,
-        status: 'pending'
-      });
+      try {
+        const targetAssign = assignments.find((a) => Number(a.id) === assignmentId);
+        const targetCourse = courses.find((c) => Number(c.id) === Number(targetAssign?.courseId));
+        await createRecord('submissions', {
+          studentId: session.user.id,
+          studentName: session.user.fullName,
+          studentEmail: session.user.email,
+          courseId: targetAssign?.courseId || 1,
+          targetType: 'assignment',
+          targetId: assignmentId,
+          targetTitle: targetAssign?.title || 'Bài tập tự luận',
+          submittedAt: new Date().toISOString(),
+          score: null,
+          maxScore: targetAssign?.maxScore || 10,
+          tabSwitches: 0,
+          essayAnswer: answerText,
+          feedback: '',
+          weakWarning: false,
+          status: 'pending'
+        });
 
-      await pushNotification({
-        userId: targetCourse?.lecturerId || 3,
-        role: 'lecturer',
-        type: 'submission',
-        title: `Bài nộp mới từ ${session.user.fullName}`,
-        message: `${session.user.fullName} vừa nộp lời giải cho "${targetAssign?.title}".`,
-        link: 'pages/grading.html'
-      });
+        await pushNotification({
+          userId: targetCourse?.lecturerId || 3,
+          role: 'lecturer',
+          type: 'submission',
+          title: `Bài nộp mới từ ${session.user.fullName}`,
+          message: `${session.user.fullName} vừa nộp lời giải cho "${targetAssign?.title}".`,
+          link: 'pages/grading.html'
+        });
 
-      if (essayInputEl) {
-        const draftKey = getDraftKey();
-        if (draftKey) localStorage.removeItem(draftKey);
-        essayInputEl.value = '';
-        essayInputEl.classList.remove('is-invalid');
-        updateEssayCharCount();
-        if (draftHintEl) draftHintEl.textContent = 'Bài đã được gửi và bản nháp đã được dọn sạch.';
+        if (essayInputEl) {
+          const draftKey = getDraftKey();
+          if (draftKey) {
+            try {
+              localStorage.removeItem(draftKey);
+            } catch {
+              // Bỏ qua nếu bộ nhớ bị hạn chế
+            }
+          }
+          essayInputEl.value = '';
+          essayInputEl.classList.remove('is-invalid');
+          updateEssayCharCount();
+          if (draftHintEl) draftHintEl.textContent = 'Bài đã được gửi và bản nháp đã được dọn sạch.';
+        }
+        showToast('Đã nộp bài tự luận thành công! Giảng viên sẽ chấm điểm trong mục Chấm bài.', 'success');
+      } catch (err) {
+        showToast(err?.message || 'Không thể gửi bài nộp lúc này. Bản nháp của bạn vẫn được giữ nguyên.', 'danger');
       }
-      showToast('Đã nộp bài tự luận thành công! Giảng viên sẽ chấm điểm trong mục Chấm bài.', 'success');
     });
   });
 
@@ -1268,6 +1313,13 @@ async function initExamTakingPage(session) {
       }
     }
   }
+
+  // Cảnh báo trình duyệt nếu thí sinh đóng/tải lại trang khi đang làm bài thi
+  window.addEventListener('beforeunload', (e) => {
+    if (!isExamRunning) return;
+    e.preventDefault();
+    e.returnValue = '';
+  });
 
   // Giám sát chuyển tab bằng Page Visibility API
   document.addEventListener('visibilitychange', () => {
@@ -1436,6 +1488,8 @@ async function initExamTakingPage(session) {
       const isAnswered = q && answers[q.id] !== undefined;
       btn.classList.toggle('is-answered', Boolean(isAnswered));
       btn.classList.toggle('is-current', idx === currentQuestionIdx);
+      if (idx === currentQuestionIdx) btn.setAttribute('aria-current', 'step');
+      else btn.removeAttribute('aria-current');
     });
 
     roomHost.querySelectorAll('.cl-exam-question-card').forEach((card, idx) => {
@@ -1726,6 +1780,10 @@ async function initExamTakingPage(session) {
           .map((q, idx) => {
             const userAns = answers[q.id];
             const isOk = userAns === Number(q.correctIndex);
+            const pickedLabel =
+              userAns !== undefined && q.options?.[userAns] !== undefined
+                ? escapeHtml(q.options[userAns])
+                : '<span class="text-secondary fst-italic">Chưa chọn đáp án</span>';
             return `
               <div class="cl-card">
                 <div class="d-flex justify-content-between mb-1">
@@ -1733,7 +1791,8 @@ async function initExamTakingPage(session) {
                   ${renderStatusBadge(isOk ? 'completed' : 'rejected', isOk ? 'Đúng' : 'Sai / Chưa chọn')}
                 </div>
                 <p class="small mb-2">${escapeHtml(q.prompt)}</p>
-                <div class="small mb-1">Đáp án đúng: <strong class="text-success">${escapeHtml(q.options[q.correctIndex])}</strong></div>
+                <div class="small mb-1">Bạn chọn: <strong class="${isOk ? 'text-success' : 'text-danger'}">${pickedLabel}</strong></div>
+                <div class="small mb-1">Đáp án đúng: <strong class="text-success">${escapeHtml(q.options?.[q.correctIndex] ?? '—')}</strong></div>
                 <div class="small text-secondary">${escapeHtml(q.explanation || '')}</div>
               </div>
             `;
@@ -1887,7 +1946,9 @@ async function initMyProgressPage(session) {
     `;
 
     const renderTable = (filterVal = 'ALL') => {
-      const list = mySubs.filter((s) => filterVal === 'ALL' || s.status === filterVal);
+      const list = mySubs
+        .filter((s) => filterVal === 'ALL' || s.status === filterVal)
+        .sort((a, b) => new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0));
       const wrap = document.getElementById('progressTableWrap');
       if (!wrap) return;
       if (list.length === 0) {
@@ -1997,6 +2058,7 @@ async function initMyProgressPage(session) {
       const histCtx = document.getElementById('progressHistoryChart');
       if (histCtx && sortedGraded.length > 0) {
         window.Chart.getChart?.(histCtx)?.destroy();
+        const barPrimary = getComputedStyle(document.documentElement).getPropertyValue('--cl-primary').trim() || '#4F46E5';
         new window.Chart(histCtx, {
           type: 'bar',
           data: {
@@ -2008,7 +2070,7 @@ async function initMyProgressPage(session) {
               {
                 label: 'Điểm đạt được',
                 data: sortedGraded.map((g) => Number(g.score)),
-                backgroundColor: '#4F46E5',
+                backgroundColor: barPrimary,
                 borderRadius: 6
               }
             ]
@@ -2108,7 +2170,7 @@ async function initFlashcardsPage(session) {
         actionId: 'resetFlashcardFilterBtn'
       });
       document.getElementById('resetFlashcardFilterBtn')?.addEventListener('click', () => {
-        filterSelect.value = 'ALL';
+        if (filterSelect) filterSelect.value = 'ALL';
         currentIndex = 0;
         renderCurrentCard();
       });
@@ -2204,13 +2266,21 @@ async function initFlashcardsPage(session) {
     const list = getFilteredCards();
     if (!list.length) return;
     const card = list[currentIndex];
-    if (mastered) masteredSet.add(Number(card.id));
-    else masteredSet.delete(Number(card.id));
+    const cardId = Number(card.id);
+    const hadBefore = masteredSet.has(cardId);
+    if (mastered) masteredSet.add(cardId);
+    else masteredSet.delete(cardId);
 
-    const arr = Array.from(masteredSet);
-    session.user = await updateCurrentUserProfile({ masteredFlashcardIds: arr });
-    showToast(mastered ? 'Đã đánh dấu Đã thuộc thẻ công thức!' : 'Đã đưa thẻ vào danh sách Cần ôn lại.', 'info');
-    renderCurrentCard();
+    try {
+      const arr = Array.from(masteredSet);
+      session.user = await updateCurrentUserProfile({ masteredFlashcardIds: arr });
+      showToast(mastered ? 'Đã đánh dấu Đã thuộc thẻ công thức!' : 'Đã đưa thẻ vào danh sách Cần ôn lại.', 'info');
+      renderCurrentCard();
+    } catch (err) {
+      if (hadBefore) masteredSet.add(cardId);
+      else masteredSet.delete(cardId);
+      showToast(err?.message || 'Không thể cập nhật trạng thái thẻ Flashcard.', 'danger');
+    }
   }
 
   document.getElementById('markMasteredBtn')?.addEventListener('click', () => saveMastery(true));
@@ -2308,27 +2378,31 @@ async function initFlashcardsPage(session) {
           }
           const quizSubmitBtn = document.getElementById('miniQuizSubmitBtn');
           await withSubmitLock(quizSubmitBtn, async () => {
-            miniQuizXpClaimed = true;
             try {
-              sessionStorage.setItem(miniQuizClaimKey, '1');
-            } catch {
-              // Bỏ qua nếu sessionStorage bị hạn chế
-            }
-            const nextXp = Number(session.user.xp ?? 0) + 25;
-            const nextHistory = [
-              ...(Array.isArray(session.user.xpHistory) ? session.user.xpHistory : []),
-              {
-                id: Date.now(),
-                title: `Hoàn thành xuất sắc Mini Quiz Flashcards (${right}/${quizPool.length})`,
-                delta: 25,
-                balanceAfter: nextXp,
-                type: 'earn',
-                createdAt: new Date().toISOString()
+              const nextXp = Number(session.user.xp ?? 0) + 25;
+              const nextHistory = [
+                ...(Array.isArray(session.user.xpHistory) ? session.user.xpHistory : []),
+                {
+                  id: Date.now(),
+                  title: `Hoàn thành xuất sắc Mini Quiz Flashcards (${right}/${quizPool.length})`,
+                  delta: 25,
+                  balanceAfter: nextXp,
+                  type: 'earn',
+                  createdAt: new Date().toISOString()
+                }
+              ];
+              session.user = await updateCurrentUserProfile({ xp: nextXp, xpHistory: nextHistory });
+              miniQuizXpClaimed = true;
+              try {
+                sessionStorage.setItem(miniQuizClaimKey, '1');
+              } catch {
+                // Bỏ qua nếu sessionStorage bị hạn chế
               }
-            ];
-            session.user = await updateCurrentUserProfile({ xp: nextXp, xpHistory: nextHistory });
-            launchFormulaConfetti(false);
-            showToast(`Xuất sắc! Bạn đạt ${right}/${quizPool.length} câu và nhận +25 XP thưởng!`, 'success');
+              launchFormulaConfetti(false);
+              showToast(`Xuất sắc! Bạn đạt ${right}/${quizPool.length} câu và nhận +25 XP thưởng!`, 'success');
+            } catch (err) {
+              showToast(err?.message || 'Không thể cộng thưởng XP lúc này. Vui lòng thử lại.', 'danger');
+            }
           });
         } else {
           showToast(`Bạn đạt ${right}/${quizPool.length} câu trong bài trắc nghiệm ôn tập nhanh!`, 'info');

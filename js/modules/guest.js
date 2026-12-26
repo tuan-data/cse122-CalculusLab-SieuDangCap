@@ -45,20 +45,13 @@ function debounceInput(fn, delay = 250) {
 }
 
 /**
- * Theo dõi thay đổi thuộc tính giao diện (Sáng/Tối, màu chủ đạo) trên <html>
- * để tự động vẽ lại Canvas đồ thị kịp thời.
+ * Trì hoãn vẽ lại Canvas một khung hình khi có yêu cầu cập nhật giao diện thủ công.
+ * (CalculusGraphEngine đã tự đăng ký MutationObserver cho thuộc tính theme).
  * @param {CalculusGraphEngine} engine Instance đồ thị cần vẽ lại
- * @returns {MutationObserver}
  */
 function observeThemeRedraw(engine) {
-  if (!engine || typeof MutationObserver === 'undefined') return;
-  const observer = new MutationObserver(() => {
-    requestAnimationFrame(() => engine.draw());
-  });
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-bs-theme', 'data-accent', 'data-card-skin']
-  });
+  if (!engine || typeof engine.draw !== 'function') return;
+  requestAnimationFrame(() => engine.draw());
 }
 
 /**
@@ -163,19 +156,25 @@ async function initHomePage() {
 
     if (x0Slider) {
       x0Slider.addEventListener('input', () => {
-        document.getElementById('heroX0Label').textContent = Number(x0Slider.value).toFixed(2);
+        const x0Lbl = document.getElementById('heroX0Label');
+        if (x0Lbl) x0Lbl.textContent = Number(x0Slider.value).toFixed(2);
         engine.updateParams({ x0: Number(x0Slider.value) });
       });
     }
     if (nSlider) {
       nSlider.addEventListener('input', () => {
-        document.getElementById('heroNLabel').textContent = nSlider.value;
+        const nLbl = document.getElementById('heroNLabel');
+        if (nLbl) nLbl.textContent = nSlider.value;
         engine.updateParams({ n: Number(nSlider.value) });
       });
     }
     if (presetSelect) {
       presetSelect.addEventListener('change', () => {
-        engine.setExpression(presetSelect.value);
+        try {
+          engine.setExpression(presetSelect.value);
+        } catch (err) {
+          showToast(err.message || 'Không thể nạp hàm số mẫu.', 'danger');
+        }
       });
     }
     document.getElementById('heroResetViewBtn')?.addEventListener('click', () => {
@@ -338,9 +337,9 @@ async function initCoursesPage() {
       const resetBtn = document.getElementById('resetCourseFiltersBtn');
       if (resetBtn) {
         resetBtn.onclick = () => {
-          searchInput.value = '';
-          semesterSelect.value = 'ALL';
-          statusSelect.value = 'ALL';
+          if (searchInput) searchInput.value = '';
+          if (semesterSelect) semesterSelect.value = 'ALL';
+          if (statusSelect) statusSelect.value = 'ALL';
           renderFilteredCourses();
         };
       }
@@ -364,7 +363,7 @@ async function initCoursesPage() {
             ? `${root}/pages/lesson-editor.html`
             : session.role === 'admin'
             ? `${root}/pages/admin-courses.html`
-            : `${root}/pages/lesson-view.html?courseId=${c.id}`;
+            : `${root}/pages/lesson-view.html?courseId=${encodeURIComponent(c.id)}`;
         const lessonLinkText =
           session.role === 'lecturer'
             ? 'Quản lý bài giảng'
@@ -436,8 +435,10 @@ async function initCoursesPage() {
     );
     const lessons = allLessons.filter((l) => Number(l.courseId) === courseId && l.status === 'completed');
 
-    document.getElementById('syllabusModalTitle').textContent = `${course.code} — ${course.title}`;
+    const titleEl = document.getElementById('syllabusModalTitle');
     const body = document.getElementById('syllabusModalBody');
+    if (!body) return;
+    if (titleEl) titleEl.textContent = `${course.code} — ${course.title}`;
     body.innerHTML = `
       <p class="text-secondary small mb-3">${escapeHtml(course.summary)}</p>
       <h3 class="h6 fw-bold mb-2">Kế hoạch giảng dạy theo tuần</h3>
@@ -558,28 +559,32 @@ async function initCoursesPage() {
 
       const submitBtn = document.getElementById('enrollSubmitBtn') || enrollForm.querySelector('[type="submit"]');
       await withSubmitLock(submitBtn, async () => {
-        const session = getCurrentSession();
-        const userId = session.isAuthenticated && session.user ? Number(session.user.id) : null;
-        const createdEnrollment = await createRecord('enrollments', {
-          courseId,
-          userId,
-          fullName,
-          email: cleanEmail,
-          targetScore,
-          status: 'active'
-        });
-        allEnrollments.push(createdEnrollment);
+        try {
+          const session = getCurrentSession();
+          const userId = session.isAuthenticated && session.user ? Number(session.user.id) : null;
+          const createdEnrollment = await createRecord('enrollments', {
+            courseId,
+            userId,
+            fullName,
+            email: cleanEmail,
+            targetScore,
+            status: 'active'
+          });
+          allEnrollments.push(createdEnrollment);
 
-        const targetCourse = allCourses.find((c) => Number(c.id) === courseId);
-        if (targetCourse) {
-          const nextStudentsCount = Number(targetCourse.studentsCount ?? 0) + 1;
-          await updateRecord('courses', courseId, { studentsCount: nextStudentsCount });
-          targetCourse.studentsCount = nextStudentsCount;
-          renderFilteredCourses();
+          const targetCourse = allCourses.find((c) => Number(c.id) === courseId);
+          if (targetCourse) {
+            const nextStudentsCount = Number(targetCourse.studentsCount ?? 0) + 1;
+            await updateRecord('courses', courseId, { studentsCount: nextStudentsCount });
+            targetCourse.studentsCount = nextStudentsCount;
+            renderFilteredCourses();
+          }
+
+          window.bootstrap.Modal.getOrCreateInstance(document.getElementById('courseEnrollModal')).hide();
+          showToast(`Đăng ký học phần thành công cho ${fullName}!`, 'success');
+        } catch (err) {
+          showToast(err?.message || 'Không thể lưu đăng ký học phần lúc này. Vui lòng thử lại.', 'danger');
         }
-
-        window.bootstrap.Modal.getOrCreateInstance(document.getElementById('courseEnrollModal')).hide();
-        showToast(`Đăng ký học phần thành công cho ${fullName}!`, 'success');
       });
     });
   }
@@ -736,10 +741,23 @@ async function initGalleryPage() {
     saddle3dBtn?.addEventListener('click', () => activate3dSurface('saddle'));
     sombrero3dBtn?.addEventListener('click', () => activate3dSurface('sombrero'));
     back2dBtn?.addEventListener('click', () => {
-      const expr = (document.getElementById('galleryFormulaInput')?.value || '0.25*x^3 - x + 1.5').trim();
-      stageEngine.setExpression(expr);
+      const fallbackExpr = '0.25*x^3 - x + 1.5';
+      const inputEl = document.getElementById('galleryFormulaInput');
+      const rawExpr = (inputEl?.value || fallbackExpr).trim() || fallbackExpr;
+      let exprToDraw = rawExpr;
+      try {
+        compileMathExpression(rawExpr);
+      } catch {
+        exprToDraw = fallbackExpr;
+        if (inputEl) {
+          inputEl.value = fallbackExpr;
+          inputEl.classList.remove('is-invalid');
+        }
+      }
+      stageEngine.setExpression(exprToDraw);
       sync3dToolbarButtons(null);
-      document.getElementById('galleryActiveTitle').textContent = `Lát cắt đồ thị 2D: y = ${expr}`;
+      const titleEl = document.getElementById('galleryActiveTitle');
+      if (titleEl) titleEl.textContent = `Lát cắt đồ thị 2D: y = ${exprToDraw}`;
     });
 
     document.getElementById('galleryZoomInBtn')?.addEventListener('click', () => {
@@ -803,8 +821,13 @@ async function initGalleryPage() {
   function loadGraphToStage(g, countTrial = true) {
     if (countTrial && !checkTrialBeforeAction()) return;
     if (!stageEngine || !g) return;
-    document.getElementById('galleryActiveTitle').textContent = `${g.title} (${g.dimension})`;
-    document.getElementById('galleryFormulaInput').value = g.formula;
+    const activeTitleEl = document.getElementById('galleryActiveTitle');
+    const formulaInpEl = document.getElementById('galleryFormulaInput');
+    if (activeTitleEl) activeTitleEl.textContent = `${g.title} (${g.dimension})`;
+    if (formulaInpEl) {
+      formulaInpEl.value = g.formula;
+      formulaInpEl.classList.remove('is-invalid');
+    }
 
     const surface3dMode = detect3dSurfaceFromGraph(g);
     if (surface3dMode) {
