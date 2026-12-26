@@ -1070,7 +1070,14 @@ async function initPracticePage(session) {
   const restoreEssayDraft = () => {
     if (!essayInputEl) return;
     const key = getDraftKey();
-    const saved = key ? localStorage.getItem(key) || '' : '';
+    let saved = '';
+    if (key) {
+      try {
+        saved = localStorage.getItem(key) || '';
+      } catch {
+        saved = '';
+      }
+    }
     essayInputEl.value = saved;
     updateEssayCharCount();
     if (draftHintEl) {
