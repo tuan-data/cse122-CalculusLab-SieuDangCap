@@ -1330,10 +1330,12 @@ export class CalculusGraphEngine {
   }
 
   drawLineThroughPoint(ctx, x0, y0, slope, color, dash = [], width = 2) {
+    if (!Number.isFinite(x0) || !Number.isFinite(y0) || !Number.isFinite(slope)) return;
     const xLeft = this.screenToMathX(0);
     const xRight = this.screenToMathX(this.width);
     const yLeft = y0 + slope * (xLeft - x0);
     const yRight = y0 + slope * (xRight - x0);
+    if (!Number.isFinite(yLeft) || !Number.isFinite(yRight)) return;
 
     ctx.save();
     ctx.strokeStyle = color;
