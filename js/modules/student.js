@@ -1136,44 +1136,54 @@ async function initPracticePage(session) {
 
     const submitBtn = document.getElementById('submitAssignmentBtn') || essayForm.querySelector('[type="submit"]');
     await withSubmitLock(submitBtn, async () => {
-      const targetAssign = assignments.find((a) => Number(a.id) === assignmentId);
-      const targetCourse = courses.find((c) => Number(c.id) === Number(targetAssign?.courseId));
-      await createRecord('submissions', {
-        studentId: session.user.id,
-        studentName: session.user.fullName,
-        studentEmail: session.user.email,
-        courseId: targetAssign?.courseId || 1,
-        targetType: 'assignment',
-        targetId: assignmentId,
-        targetTitle: targetAssign?.title || 'Bài tập tự luận',
-        submittedAt: new Date().toISOString(),
-        score: null,
-        maxScore: targetAssign?.maxScore || 10,
-        tabSwitches: 0,
-        essayAnswer: answerText,
-        feedback: '',
-        weakWarning: false,
-        status: 'pending'
-      });
+      try {
+        const targetAssign = assignments.find((a) => Number(a.id) === assignmentId);
+        const targetCourse = courses.find((c) => Number(c.id) === Number(targetAssign?.courseId));
+        await createRecord('submissions', {
+          studentId: session.user.id,
+          studentName: session.user.fullName,
+          studentEmail: session.user.email,
+          courseId: targetAssign?.courseId || 1,
+          targetType: 'assignment',
+          targetId: assignmentId,
+          targetTitle: targetAssign?.title || 'Bài tập tự luận',
+          submittedAt: new Date().toISOString(),
+          score: null,
+          maxScore: targetAssign?.maxScore || 10,
+          tabSwitches: 0,
+          essayAnswer: answerText,
+          feedback: '',
+          weakWarning: false,
+          status: 'pending'
+        });
 
-      await pushNotification({
-        userId: targetCourse?.lecturerId || 3,
-        role: 'lecturer',
-        type: 'submission',
-        title: `Bài nộp mới từ ${session.user.fullName}`,
-        message: `${session.user.fullName} vừa nộp lời giải cho "${targetAssign?.title}".`,
-        link: 'pages/grading.html'
-      });
+        await pushNotification({
+          userId: targetCourse?.lecturerId || 3,
+          role: 'lecturer',
+          type: 'submission',
+          title: `Bài nộp mới từ ${session.user.fullName}`,
+          message: `${session.user.fullName} vừa nộp lời giải cho "${targetAssign?.title}".`,
+          link: 'pages/grading.html'
+        });
 
-      if (essayInputEl) {
-        const draftKey = getDraftKey();
-        if (draftKey) localStorage.removeItem(draftKey);
-        essayInputEl.value = '';
-        essayInputEl.classList.remove('is-invalid');
-        updateEssayCharCount();
-        if (draftHintEl) draftHintEl.textContent = 'Bài đã được gửi và bản nháp đã được dọn sạch.';
+        if (essayInputEl) {
+          const draftKey = getDraftKey();
+          if (draftKey) {
+            try {
+              localStorage.removeItem(draftKey);
+            } catch {
+              // Bỏ qua nếu bộ nhớ bị hạn chế
+            }
+          }
+          essayInputEl.value = '';
+          essayInputEl.classList.remove('is-invalid');
+          updateEssayCharCount();
+          if (draftHintEl) draftHintEl.textContent = 'Bài đã được gửi và bản nháp đã được dọn sạch.';
+        }
+        showToast('Đã nộp bài tự luận thành công! Giảng viên sẽ chấm điểm trong mục Chấm bài.', 'success');
+      } catch (err) {
+        showToast(err?.message || 'Không thể gửi bài nộp lúc này. Bản nháp của bạn vẫn được giữ nguyên.', 'danger');
       }
-      showToast('Đã nộp bài tự luận thành công! Giảng viên sẽ chấm điểm trong mục Chấm bài.', 'success');
     });
   });
 
