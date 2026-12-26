@@ -156,19 +156,25 @@ async function initHomePage() {
 
     if (x0Slider) {
       x0Slider.addEventListener('input', () => {
-        document.getElementById('heroX0Label').textContent = Number(x0Slider.value).toFixed(2);
+        const x0Lbl = document.getElementById('heroX0Label');
+        if (x0Lbl) x0Lbl.textContent = Number(x0Slider.value).toFixed(2);
         engine.updateParams({ x0: Number(x0Slider.value) });
       });
     }
     if (nSlider) {
       nSlider.addEventListener('input', () => {
-        document.getElementById('heroNLabel').textContent = nSlider.value;
+        const nLbl = document.getElementById('heroNLabel');
+        if (nLbl) nLbl.textContent = nSlider.value;
         engine.updateParams({ n: Number(nSlider.value) });
       });
     }
     if (presetSelect) {
       presetSelect.addEventListener('change', () => {
-        engine.setExpression(presetSelect.value);
+        try {
+          engine.setExpression(presetSelect.value);
+        } catch (err) {
+          showToast(err.message || 'Không thể nạp hàm số mẫu.', 'danger');
+        }
       });
     }
     document.getElementById('heroResetViewBtn')?.addEventListener('click', () => {
