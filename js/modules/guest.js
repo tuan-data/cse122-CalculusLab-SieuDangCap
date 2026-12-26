@@ -741,10 +741,23 @@ async function initGalleryPage() {
     saddle3dBtn?.addEventListener('click', () => activate3dSurface('saddle'));
     sombrero3dBtn?.addEventListener('click', () => activate3dSurface('sombrero'));
     back2dBtn?.addEventListener('click', () => {
-      const expr = (document.getElementById('galleryFormulaInput')?.value || '0.25*x^3 - x + 1.5').trim();
-      stageEngine.setExpression(expr);
+      const fallbackExpr = '0.25*x^3 - x + 1.5';
+      const inputEl = document.getElementById('galleryFormulaInput');
+      const rawExpr = (inputEl?.value || fallbackExpr).trim() || fallbackExpr;
+      let exprToDraw = rawExpr;
+      try {
+        compileMathExpression(rawExpr);
+      } catch {
+        exprToDraw = fallbackExpr;
+        if (inputEl) {
+          inputEl.value = fallbackExpr;
+          inputEl.classList.remove('is-invalid');
+        }
+      }
+      stageEngine.setExpression(exprToDraw);
       sync3dToolbarButtons(null);
-      document.getElementById('galleryActiveTitle').textContent = `Lát cắt đồ thị 2D: y = ${expr}`;
+      const titleEl = document.getElementById('galleryActiveTitle');
+      if (titleEl) titleEl.textContent = `Lát cắt đồ thị 2D: y = ${exprToDraw}`;
     });
 
     document.getElementById('galleryZoomInBtn')?.addEventListener('click', () => {
