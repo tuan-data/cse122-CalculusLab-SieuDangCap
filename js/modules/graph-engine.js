@@ -563,10 +563,11 @@ export class CalculusGraphEngine {
   /**
    * Cập nhật biểu thức hàm số y = f(x) và biên dịch lại qua bộ Shunting-Yard.
    * @param {string} expr Chuỗi biểu thức toán học mới
-   * @returns {{ ok: boolean, error?: string }}
+   * @returns {void}
    */
   setExpression(expr) {
     const compiled = compileMathExpression(expr);
+    this.stopAnimation();
     this.state.expression = expr;
     this.state.surface3d = null;
     this.fn = compiled;
