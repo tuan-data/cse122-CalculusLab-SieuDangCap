@@ -540,7 +540,11 @@ async function initLessonView(session) {
     }
 
     if (noteArea) {
-      noteArea.value = localStorage.getItem(`calculuslab_note_${session.user.id}_${lesson.id}`) || '';
+      try {
+        noteArea.value = localStorage.getItem(`calculuslab_note_${session.user.id}_${lesson.id}`) || '';
+      } catch {
+        noteArea.value = '';
+      }
     }
 
     engine.stopAnimation();
