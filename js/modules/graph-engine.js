@@ -409,14 +409,18 @@ export function numericalDerivative(fn, x0) {
  * Tính tích phân xác định gần đúng chính xác cao bằng quy tắc Simpson 1/3
  */
 export function numericalIntegralSimpson(fn, a, b, steps = 300) {
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return NaN;
   if (a === b) return 0;
   const sign = b >= a ? 1 : -1;
   const start = Math.min(a, b);
   const end = Math.max(a, b);
-  const n = steps % 2 === 0 ? steps : steps + 1;
+  const safeSteps = Math.max(2, Math.round(Number(steps) || 300));
+  const n = safeSteps % 2 === 0 ? safeSteps : safeSteps + 1;
   const h = (end - start) / n;
 
-  let sum = (fn(start) || 0) + (fn(end) || 0);
+  const yStart = fn(start);
+  const yEnd = fn(end);
+  let sum = (Number.isFinite(yStart) ? yStart : 0) + (Number.isFinite(yEnd) ? yEnd : 0);
   for (let i = 1; i < n; i++) {
     const val = fn(start + i * h);
     if (Number.isFinite(val)) {
