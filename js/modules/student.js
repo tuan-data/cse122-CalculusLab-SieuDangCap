@@ -1488,6 +1488,8 @@ async function initExamTakingPage(session) {
       const isAnswered = q && answers[q.id] !== undefined;
       btn.classList.toggle('is-answered', Boolean(isAnswered));
       btn.classList.toggle('is-current', idx === currentQuestionIdx);
+      if (idx === currentQuestionIdx) btn.setAttribute('aria-current', 'step');
+      else btn.removeAttribute('aria-current');
     });
 
     roomHost.querySelectorAll('.cl-exam-question-card').forEach((card, idx) => {
