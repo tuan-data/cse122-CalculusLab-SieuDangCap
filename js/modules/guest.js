@@ -337,9 +337,9 @@ async function initCoursesPage() {
       const resetBtn = document.getElementById('resetCourseFiltersBtn');
       if (resetBtn) {
         resetBtn.onclick = () => {
-          searchInput.value = '';
-          semesterSelect.value = 'ALL';
-          statusSelect.value = 'ALL';
+          if (searchInput) searchInput.value = '';
+          if (semesterSelect) semesterSelect.value = 'ALL';
+          if (statusSelect) statusSelect.value = 'ALL';
           renderFilteredCourses();
         };
       }
