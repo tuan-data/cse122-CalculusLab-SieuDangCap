@@ -757,7 +757,12 @@ async function initLessonView(session) {
   const noteStatusEl = document.getElementById('lessonNoteStatus');
   const persistCurrentNote = (silent = false) => {
     if (!noteArea || !currentLesson) return;
-    localStorage.setItem(`calculuslab_note_${session.user.id}_${currentLesson.id}`, noteArea.value);
+    try {
+      localStorage.setItem(`calculuslab_note_${session.user.id}_${currentLesson.id}`, noteArea.value);
+    } catch {
+      if (!silent) showToast('Không thể lưu ghi chú do bộ nhớ cục bộ trình duyệt bị giới hạn.', 'warning');
+      return;
+    }
     const timeStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
     if (noteStatusEl) {
       noteStatusEl.textContent = silent ? `Đã tự động lưu nháp lúc ${timeStr}.` : `Đã lưu ghi chú lúc ${timeStr}.`;
