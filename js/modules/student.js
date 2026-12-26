@@ -1946,7 +1946,9 @@ async function initMyProgressPage(session) {
     `;
 
     const renderTable = (filterVal = 'ALL') => {
-      const list = mySubs.filter((s) => filterVal === 'ALL' || s.status === filterVal);
+      const list = mySubs
+        .filter((s) => filterVal === 'ALL' || s.status === filterVal)
+        .sort((a, b) => new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0));
       const wrap = document.getElementById('progressTableWrap');
       if (!wrap) return;
       if (list.length === 0) {
