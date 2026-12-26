@@ -821,8 +821,13 @@ async function initGalleryPage() {
   function loadGraphToStage(g, countTrial = true) {
     if (countTrial && !checkTrialBeforeAction()) return;
     if (!stageEngine || !g) return;
-    document.getElementById('galleryActiveTitle').textContent = `${g.title} (${g.dimension})`;
-    document.getElementById('galleryFormulaInput').value = g.formula;
+    const activeTitleEl = document.getElementById('galleryActiveTitle');
+    const formulaInpEl = document.getElementById('galleryFormulaInput');
+    if (activeTitleEl) activeTitleEl.textContent = `${g.title} (${g.dimension})`;
+    if (formulaInpEl) {
+      formulaInpEl.value = g.formula;
+      formulaInpEl.classList.remove('is-invalid');
+    }
 
     const surface3dMode = detect3dSurfaceFromGraph(g);
     if (surface3dMode) {
