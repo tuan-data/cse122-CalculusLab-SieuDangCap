@@ -22,7 +22,8 @@ import {
   formatDate,
   renderLoadingSkeleton,
   renderEmptyState,
-  renderErrorState
+  renderErrorState,
+  withSubmitLock
 } from '../main.js';
 
 /**
