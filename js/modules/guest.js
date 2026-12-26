@@ -363,7 +363,7 @@ async function initCoursesPage() {
             ? `${root}/pages/lesson-editor.html`
             : session.role === 'admin'
             ? `${root}/pages/admin-courses.html`
-            : `${root}/pages/lesson-view.html?courseId=${c.id}`;
+            : `${root}/pages/lesson-view.html?courseId=${encodeURIComponent(c.id)}`;
         const lessonLinkText =
           session.role === 'lecturer'
             ? 'Quản lý bài giảng'
