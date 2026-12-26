@@ -1780,6 +1780,10 @@ async function initExamTakingPage(session) {
           .map((q, idx) => {
             const userAns = answers[q.id];
             const isOk = userAns === Number(q.correctIndex);
+            const pickedLabel =
+              userAns !== undefined && q.options?.[userAns] !== undefined
+                ? escapeHtml(q.options[userAns])
+                : '<span class="text-secondary fst-italic">Chưa chọn đáp án</span>';
             return `
               <div class="cl-card">
                 <div class="d-flex justify-content-between mb-1">
@@ -1787,7 +1791,8 @@ async function initExamTakingPage(session) {
                   ${renderStatusBadge(isOk ? 'completed' : 'rejected', isOk ? 'Đúng' : 'Sai / Chưa chọn')}
                 </div>
                 <p class="small mb-2">${escapeHtml(q.prompt)}</p>
-                <div class="small mb-1">Đáp án đúng: <strong class="text-success">${escapeHtml(q.options[q.correctIndex])}</strong></div>
+                <div class="small mb-1">Bạn chọn: <strong class="${isOk ? 'text-success' : 'text-danger'}">${pickedLabel}</strong></div>
+                <div class="small mb-1">Đáp án đúng: <strong class="text-success">${escapeHtml(q.options?.[q.correctIndex] ?? '—')}</strong></div>
                 <div class="small text-secondary">${escapeHtml(q.explanation || '')}</div>
               </div>
             `;
