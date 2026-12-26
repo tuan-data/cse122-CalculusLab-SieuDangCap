@@ -434,7 +434,10 @@ export function numericalIntegralSimpson(fn, a, b, steps = 300) {
  * Tính tổng Riemann n hình chữ nhật trên đoạn [a, b]
  */
 export function computeRiemannSum(fn, a, b, n = 10, method = 'midpoint') {
-  const count = Math.max(1, Math.min(200, Math.round(n)));
+  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    return { sum: 0, dx: 0, rects: [] };
+  }
+  const count = Math.max(1, Math.min(200, Math.round(Number(n) || 10)));
   const start = Math.min(a, b);
   const end = Math.max(a, b);
   const dx = (end - start) / count;
