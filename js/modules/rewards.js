@@ -476,11 +476,17 @@ async function initXpShopPage(session) {
         stopLiveRewardPreview();
         const reward = rewards.find((r) => r.id === btn.dataset.equipReward);
         if (!reward) return;
-        const patch = buildEquipPatch(currentUser, reward, false);
-        currentUser = await updateCurrentUserProfile(patch);
-        if (reward.subtype === 'effect') launchFormulaConfetti(true);
-        showToast(`Đã trang bị "${reward.name}" trên toàn hệ thống!`, 'success');
-        renderShop();
+        await withSubmitLock(btn, async () => {
+          try {
+            const patch = buildEquipPatch(currentUser, reward, false);
+            currentUser = await updateCurrentUserProfile(patch);
+            if (reward.subtype === 'effect') launchFormulaConfetti(true);
+            showToast(`Đã trang bị "${reward.name}" trên toàn hệ thống!`, 'success');
+            renderShop();
+          } catch (err) {
+            showToast(err?.message || 'Không thể trang bị vật phẩm lúc này.', 'danger');
+          }
+        });
       };
     });
 
@@ -489,10 +495,16 @@ async function initXpShopPage(session) {
         stopLiveRewardPreview();
         const reward = rewards.find((r) => r.id === btn.dataset.unequipReward);
         if (!reward) return;
-        const patch = buildEquipPatch(currentUser, reward, true);
-        currentUser = await updateCurrentUserProfile(patch);
-        showToast(`Đã tháo gỡ "${reward.name}" về mặc định.`, 'info');
-        renderShop();
+        await withSubmitLock(btn, async () => {
+          try {
+            const patch = buildEquipPatch(currentUser, reward, true);
+            currentUser = await updateCurrentUserProfile(patch);
+            showToast(`Đã tháo gỡ "${reward.name}" về mặc định.`, 'info');
+            renderShop();
+          } catch (err) {
+            showToast(err?.message || 'Không thể tháo gỡ vật phẩm lúc này.', 'danger');
+          }
+        });
       };
     });
 
@@ -518,37 +530,43 @@ async function initXpShopPage(session) {
         });
         if (!confirmed) return;
 
-        const nextOwned = Array.from(new Set([...(currentUser.ownedRewards || []), reward.id]));
-        const nextHistory = [
-          ...(Array.isArray(currentUser.xpHistory) ? currentUser.xpHistory : []),
-          {
-            id: Date.now(),
-            title: `Đổi thưởng: ${reward.name}`,
-            delta: -cost,
-            balanceAfter: remainingXp,
-            type: 'spend',
-            createdAt: new Date().toISOString()
+        await withSubmitLock(btn, async () => {
+          try {
+            const nextOwned = Array.from(new Set([...(currentUser.ownedRewards || []), reward.id]));
+            const nextHistory = [
+              ...(Array.isArray(currentUser.xpHistory) ? currentUser.xpHistory : []),
+              {
+                id: Date.now(),
+                title: `Đổi thưởng: ${reward.name}`,
+                delta: -cost,
+                balanceAfter: remainingXp,
+                type: 'spend',
+                createdAt: new Date().toISOString()
+              }
+            ];
+
+            const equipPatch = buildEquipPatch(currentUser, reward, false);
+            currentUser = await updateCurrentUserProfile({
+              xp: remainingXp,
+              ownedRewards: nextOwned,
+              xpHistory: nextHistory,
+              ...equipPatch
+            });
+
+            await logAudit({
+              actorName: currentUser.fullName,
+              actorRole: currentUser.role,
+              action: `Đổi thưởng XP (-${cost} XP)`,
+              target: reward.name
+            });
+
+            launchFormulaConfetti(true);
+            showToast(`Đổi thưởng thành công "${reward.name}"! Số dư còn ${remainingXp.toLocaleString('vi-VN')} XP.`, 'success');
+            renderShop();
+          } catch (err) {
+            showToast(err?.message || 'Giao dịch đổi thưởng XP gặp sự cố. Vui lòng thử lại.', 'danger');
           }
-        ];
-
-        const equipPatch = buildEquipPatch(currentUser, reward, false);
-        currentUser = await updateCurrentUserProfile({
-          xp: remainingXp,
-          ownedRewards: nextOwned,
-          xpHistory: nextHistory,
-          ...equipPatch
         });
-
-        await logAudit({
-          actorName: currentUser.fullName,
-          actorRole: currentUser.role,
-          action: `Đổi thưởng XP (-${cost} XP)`,
-          target: reward.name
-        });
-
-        launchFormulaConfetti(true);
-        showToast(`Đổi thưởng thành công "${reward.name}"! Số dư còn ${remainingXp.toLocaleString('vi-VN')} XP.`, 'success');
-        renderShop();
       };
     });
   }
