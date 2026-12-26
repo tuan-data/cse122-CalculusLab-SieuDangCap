@@ -435,8 +435,10 @@ async function initCoursesPage() {
     );
     const lessons = allLessons.filter((l) => Number(l.courseId) === courseId && l.status === 'completed');
 
-    document.getElementById('syllabusModalTitle').textContent = `${course.code} — ${course.title}`;
+    const titleEl = document.getElementById('syllabusModalTitle');
     const body = document.getElementById('syllabusModalBody');
+    if (!body) return;
+    if (titleEl) titleEl.textContent = `${course.code} — ${course.title}`;
     body.innerHTML = `
       <p class="text-secondary small mb-3">${escapeHtml(course.summary)}</p>
       <h3 class="h6 fw-bold mb-2">Kế hoạch giảng dạy theo tuần</h3>
