@@ -865,8 +865,10 @@ export class CalculusGraphEngine {
     } else {
       this.tooltipEl.textContent = `(x = ${x.toFixed(2)}, f(x) = ${y.toFixed(3)})`;
     }
-    const clampedLeft = Math.min(this.width - 210, Math.max(8, px + 12));
-    const clampedTop = Math.min(this.height - 36, Math.max(8, py - 34));
+    const maxLeft = Math.max(8, this.width - 210);
+    const maxTop = Math.max(8, this.height - 36);
+    const clampedLeft = Math.max(8, Math.min(maxLeft, px + 12));
+    const clampedTop = Math.max(8, Math.min(maxTop, py - 34));
     this.tooltipEl.style.left = `${clampedLeft}px`;
     this.tooltipEl.style.top = `${clampedTop}px`;
   }
