@@ -355,7 +355,14 @@ function evaluateRpn(rpn, x, strictCheck = false) {
  * thành hàm tính giá trị số f(x) an toàn bằng thuật toán Shunting-Yard + RPN (chặn tuyệt đối thực thi mã động)
  */
 export function compileMathExpression(rawExpr) {
-  const cleaned = String(rawExpr ?? '').trim();
+  const cleaned = String(rawExpr ?? '')
+    .trim()
+    .replace(/[−–—]/g, '-')
+    .replace(/[×·]/g, '*')
+    .replace(/÷/g, '/')
+    .replace(/π/g, 'pi')
+    .replace(/²/g, '^2')
+    .replace(/³/g, '^3');
   if (!cleaned) {
     throw new Error('Công thức hàm số không được để trống.');
   }
