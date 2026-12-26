@@ -559,28 +559,32 @@ async function initCoursesPage() {
 
       const submitBtn = document.getElementById('enrollSubmitBtn') || enrollForm.querySelector('[type="submit"]');
       await withSubmitLock(submitBtn, async () => {
-        const session = getCurrentSession();
-        const userId = session.isAuthenticated && session.user ? Number(session.user.id) : null;
-        const createdEnrollment = await createRecord('enrollments', {
-          courseId,
-          userId,
-          fullName,
-          email: cleanEmail,
-          targetScore,
-          status: 'active'
-        });
-        allEnrollments.push(createdEnrollment);
+        try {
+          const session = getCurrentSession();
+          const userId = session.isAuthenticated && session.user ? Number(session.user.id) : null;
+          const createdEnrollment = await createRecord('enrollments', {
+            courseId,
+            userId,
+            fullName,
+            email: cleanEmail,
+            targetScore,
+            status: 'active'
+          });
+          allEnrollments.push(createdEnrollment);
 
-        const targetCourse = allCourses.find((c) => Number(c.id) === courseId);
-        if (targetCourse) {
-          const nextStudentsCount = Number(targetCourse.studentsCount ?? 0) + 1;
-          await updateRecord('courses', courseId, { studentsCount: nextStudentsCount });
-          targetCourse.studentsCount = nextStudentsCount;
-          renderFilteredCourses();
+          const targetCourse = allCourses.find((c) => Number(c.id) === courseId);
+          if (targetCourse) {
+            const nextStudentsCount = Number(targetCourse.studentsCount ?? 0) + 1;
+            await updateRecord('courses', courseId, { studentsCount: nextStudentsCount });
+            targetCourse.studentsCount = nextStudentsCount;
+            renderFilteredCourses();
+          }
+
+          window.bootstrap.Modal.getOrCreateInstance(document.getElementById('courseEnrollModal')).hide();
+          showToast(`Đăng ký học phần thành công cho ${fullName}!`, 'success');
+        } catch (err) {
+          showToast(err?.message || 'Không thể lưu đăng ký học phần lúc này. Vui lòng thử lại.', 'danger');
         }
-
-        window.bootstrap.Modal.getOrCreateInstance(document.getElementById('courseEnrollModal')).hide();
-        showToast(`Đăng ký học phần thành công cho ${fullName}!`, 'success');
       });
     });
   }
