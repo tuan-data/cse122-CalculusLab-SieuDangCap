@@ -2170,7 +2170,7 @@ async function initFlashcardsPage(session) {
         actionId: 'resetFlashcardFilterBtn'
       });
       document.getElementById('resetFlashcardFilterBtn')?.addEventListener('click', () => {
-        filterSelect.value = 'ALL';
+        if (filterSelect) filterSelect.value = 'ALL';
         currentIndex = 0;
         renderCurrentCard();
       });
