@@ -45,20 +45,13 @@ function debounceInput(fn, delay = 250) {
 }
 
 /**
- * Theo dõi thay đổi thuộc tính giao diện (Sáng/Tối, màu chủ đạo) trên <html>
- * để tự động vẽ lại Canvas đồ thị kịp thời.
+ * Trì hoãn vẽ lại Canvas một khung hình khi có yêu cầu cập nhật giao diện thủ công.
+ * (CalculusGraphEngine đã tự đăng ký MutationObserver cho thuộc tính theme).
  * @param {CalculusGraphEngine} engine Instance đồ thị cần vẽ lại
- * @returns {MutationObserver}
  */
 function observeThemeRedraw(engine) {
-  if (!engine || typeof MutationObserver === 'undefined') return;
-  const observer = new MutationObserver(() => {
-    requestAnimationFrame(() => engine.draw());
-  });
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-bs-theme', 'data-accent', 'data-card-skin']
-  });
+  if (!engine || typeof engine.draw !== 'function') return;
+  requestAnimationFrame(() => engine.draw());
 }
 
 /**
