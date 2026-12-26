@@ -323,7 +323,7 @@ async function initXpShopPage(session) {
                   const missingXp = Math.max(0, Number(item.cost) - xpBalance);
                   const canRemove =
                     equipped &&
-                    !['frame-default', 'theme-indigo', 'pattern-clean'].includes(item.id);
+                    !['frame-default', 'theme-indigo', 'pattern-clean', 'skin-default'].includes(item.id);
 
                   let actionButtonsHtml = '';
                   if (isOwned) {
