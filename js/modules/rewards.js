@@ -89,7 +89,7 @@ export function isRewardEquipped(user, reward) {
   if (reward.category === 'frame') return (user.equippedFrame || 'frame-default') === reward.id;
   if (reward.category === 'theme') return (user.equippedTheme || 'theme-indigo') === reward.id;
   if (reward.category === 'canvas') {
-    if (reward.subtype === 'skin') return user.equippedSkin === reward.id;
+    if (reward.subtype === 'skin') return (user.equippedSkin || 'skin-default') === reward.id;
     return (user.equippedPattern || 'pattern-clean') === reward.id;
   }
   if (reward.category === 'title') {
