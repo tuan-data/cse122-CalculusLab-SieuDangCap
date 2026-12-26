@@ -678,6 +678,7 @@ export class CalculusGraphEngine {
    * @param {number} factor Hệ số zoom (>1 phóng to, <1 thu nhỏ)
    */
   zoom(factor) {
+    if (!Number.isFinite(factor) || factor <= 0) return;
     if (this.state.surface3d) {
       this.state.zoom3d = Math.max(0.55, Math.min(2.3, this.state.zoom3d * factor));
       this.render();
