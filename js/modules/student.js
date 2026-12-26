@@ -1028,6 +1028,15 @@ async function initPracticePage(session) {
         if (!q || !fb) return;
 
         const isRight = chosen === Number(q.correctIndex);
+        const cardEl = btn.closest('[data-mcq-box]');
+        cardEl?.querySelectorAll('[data-mcq-choice]').forEach((choiceBtn) => {
+          choiceBtn.classList.remove('btn-primary', 'btn-outline-danger', 'btn-outline-success');
+          choiceBtn.classList.add('btn-outline-neutral');
+          choiceBtn.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.remove('btn-outline-neutral');
+        btn.classList.add(isRight ? 'btn-outline-success' : 'btn-outline-danger');
+        btn.setAttribute('aria-pressed', 'true');
         fb.hidden = false;
         fb.className = `px-3 py-2 rounded-3 small mt-2 ${isRight ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'}`;
         fb.innerHTML = `<strong>${isRight ? 'Chính xác!' : 'Chưa đúng.'}</strong> ${escapeHtml(q.explanation || '')}`;
