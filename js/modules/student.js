@@ -369,6 +369,9 @@ async function initStudentDashboard(session) {
     const chartCanvas = document.getElementById('studentTrendChart');
     if (chartCanvas && window.Chart && sortedGradedSubs.length > 0) {
       window.Chart.getChart?.(chartCanvas)?.destroy();
+      const rootStyles = getComputedStyle(document.documentElement);
+      const primaryColor = rootStyles.getPropertyValue('--cl-primary').trim() || '#4F46E5';
+      const primaryRgb = rootStyles.getPropertyValue('--cl-primary-rgb').trim() || '79, 70, 229';
       const labels = sortedGradedSubs.map((s, i) => {
         const title = String(s.targetTitle || `Bài ${i + 1}`);
         return title.length > 24 ? `${title.slice(0, 24)}…` : title;
@@ -383,8 +386,9 @@ async function initStudentDashboard(session) {
             {
               label: 'Điểm đánh giá thực tế (Thang 10)',
               data: scores,
-              borderColor: '#4F46E5',
-              backgroundColor: 'rgba(79, 70, 229, 0.14)',
+              borderColor: primaryColor,
+              backgroundColor: `rgba(${primaryRgb}, 0.14)`,
+
               fill: true,
               tension: 0.35,
               pointRadius: 4
