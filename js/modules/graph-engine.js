@@ -837,12 +837,32 @@ export class CalculusGraphEngine {
   }
 
   observeTheme() {
-    const observer = new MutationObserver(() => this.render());
-    observer.observe(document.documentElement, {
+    this._themeObserver = new MutationObserver(() => this.render());
+    this._themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-bs-theme', 'data-accent', 'data-card-skin', 'data-bg-pattern']
     });
-    window.addEventListener('calculuslab:theme-changed', () => this.render());
+    this._onThemeChanged = () => this.render();
+    window.addEventListener('calculuslab:theme-changed', this._onThemeChanged);
+  }
+
+  /**
+   * Hủy vòng lặp animation, MutationObserver và sự kiện window khi tháo dỡ đồ thị.
+   */
+  destroy() {
+    this.stopAnimation();
+    if (this._themeObserver) {
+      this._themeObserver.disconnect();
+      this._themeObserver = null;
+    }
+    if (this._onWindowResize) {
+      window.removeEventListener('resize', this._onWindowResize);
+      this._onWindowResize = null;
+    }
+    if (this._onThemeChanged) {
+      window.removeEventListener('calculuslab:theme-changed', this._onThemeChanged);
+      this._onThemeChanged = null;
+    }
   }
 
   updateTooltip(px) {
