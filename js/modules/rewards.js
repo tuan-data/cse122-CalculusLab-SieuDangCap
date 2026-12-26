@@ -58,6 +58,10 @@ export function cropAndCompressAvatarImage(file) {
         canvas.width = size;
         canvas.height = size;
         const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('Trình duyệt không hỗ trợ xử lý ảnh Canvas 2D.'));
+          return;
+        }
 
         // Tô nền trắng dự phòng cho ảnh PNG trong suốt trước khi xuất JPEG 0.8
         ctx.fillStyle = '#FFFFFF';
