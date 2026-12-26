@@ -2370,27 +2370,31 @@ async function initFlashcardsPage(session) {
           }
           const quizSubmitBtn = document.getElementById('miniQuizSubmitBtn');
           await withSubmitLock(quizSubmitBtn, async () => {
-            miniQuizXpClaimed = true;
             try {
-              sessionStorage.setItem(miniQuizClaimKey, '1');
-            } catch {
-              // Bỏ qua nếu sessionStorage bị hạn chế
-            }
-            const nextXp = Number(session.user.xp ?? 0) + 25;
-            const nextHistory = [
-              ...(Array.isArray(session.user.xpHistory) ? session.user.xpHistory : []),
-              {
-                id: Date.now(),
-                title: `Hoàn thành xuất sắc Mini Quiz Flashcards (${right}/${quizPool.length})`,
-                delta: 25,
-                balanceAfter: nextXp,
-                type: 'earn',
-                createdAt: new Date().toISOString()
+              const nextXp = Number(session.user.xp ?? 0) + 25;
+              const nextHistory = [
+                ...(Array.isArray(session.user.xpHistory) ? session.user.xpHistory : []),
+                {
+                  id: Date.now(),
+                  title: `Hoàn thành xuất sắc Mini Quiz Flashcards (${right}/${quizPool.length})`,
+                  delta: 25,
+                  balanceAfter: nextXp,
+                  type: 'earn',
+                  createdAt: new Date().toISOString()
+                }
+              ];
+              session.user = await updateCurrentUserProfile({ xp: nextXp, xpHistory: nextHistory });
+              miniQuizXpClaimed = true;
+              try {
+                sessionStorage.setItem(miniQuizClaimKey, '1');
+              } catch {
+                // Bỏ qua nếu sessionStorage bị hạn chế
               }
-            ];
-            session.user = await updateCurrentUserProfile({ xp: nextXp, xpHistory: nextHistory });
-            launchFormulaConfetti(false);
-            showToast(`Xuất sắc! Bạn đạt ${right}/${quizPool.length} câu và nhận +25 XP thưởng!`, 'success');
+              launchFormulaConfetti(false);
+              showToast(`Xuất sắc! Bạn đạt ${right}/${quizPool.length} câu và nhận +25 XP thưởng!`, 'success');
+            } catch (err) {
+              showToast(err?.message || 'Không thể cộng thưởng XP lúc này. Vui lòng thử lại.', 'danger');
+            }
           });
         } else {
           showToast(`Bạn đạt ${right}/${quizPool.length} câu trong bài trắc nghiệm ôn tập nhanh!`, 'info');
