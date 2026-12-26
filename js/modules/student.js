@@ -1314,6 +1314,13 @@ async function initExamTakingPage(session) {
     }
   }
 
+  // Cảnh báo trình duyệt nếu thí sinh đóng/tải lại trang khi đang làm bài thi
+  window.addEventListener('beforeunload', (e) => {
+    if (!isExamRunning) return;
+    e.preventDefault();
+    e.returnValue = '';
+  });
+
   // Giám sát chuyển tab bằng Page Visibility API
   document.addEventListener('visibilitychange', () => {
     if (!isExamRunning || document.visibilityState !== 'hidden') return;
