@@ -2266,13 +2266,21 @@ async function initFlashcardsPage(session) {
     const list = getFilteredCards();
     if (!list.length) return;
     const card = list[currentIndex];
-    if (mastered) masteredSet.add(Number(card.id));
-    else masteredSet.delete(Number(card.id));
+    const cardId = Number(card.id);
+    const hadBefore = masteredSet.has(cardId);
+    if (mastered) masteredSet.add(cardId);
+    else masteredSet.delete(cardId);
 
-    const arr = Array.from(masteredSet);
-    session.user = await updateCurrentUserProfile({ masteredFlashcardIds: arr });
-    showToast(mastered ? 'Đã đánh dấu Đã thuộc thẻ công thức!' : 'Đã đưa thẻ vào danh sách Cần ôn lại.', 'info');
-    renderCurrentCard();
+    try {
+      const arr = Array.from(masteredSet);
+      session.user = await updateCurrentUserProfile({ masteredFlashcardIds: arr });
+      showToast(mastered ? 'Đã đánh dấu Đã thuộc thẻ công thức!' : 'Đã đưa thẻ vào danh sách Cần ôn lại.', 'info');
+      renderCurrentCard();
+    } catch (err) {
+      if (hadBefore) masteredSet.add(cardId);
+      else masteredSet.delete(cardId);
+      showToast(err?.message || 'Không thể cập nhật trạng thái thẻ Flashcard.', 'danger');
+    }
   }
 
   document.getElementById('markMasteredBtn')?.addEventListener('click', () => saveMastery(true));
