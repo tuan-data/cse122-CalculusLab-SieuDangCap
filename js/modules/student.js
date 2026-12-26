@@ -623,18 +623,20 @@ async function initLessonView(session) {
         engine.stopAnimation();
       }
       let nextVal = Number(el.value);
+      const minVal = el.min !== '' ? Number(el.min) : -Infinity;
+      const maxVal = el.max !== '' ? Number(el.max) : Infinity;
       if (paramKey === 'a') {
         const bEl = document.getElementById('sliderB');
         const curB = bEl ? Number(bEl.value) : 2.2;
         if (nextVal >= curB - 0.1) {
-          nextVal = Number((curB - 0.2).toFixed(1));
+          nextVal = Math.max(minVal, Number((curB - 0.2).toFixed(1)));
           el.value = String(nextVal);
         }
       } else if (paramKey === 'b') {
         const aEl = document.getElementById('sliderA');
         const curA = aEl ? Number(aEl.value) : -1.5;
         if (nextVal <= curA + 0.1) {
-          nextVal = Number((curA + 0.2).toFixed(1));
+          nextVal = Math.min(maxVal, Number((curA + 0.2).toFixed(1)));
           el.value = String(nextVal);
         }
       }
