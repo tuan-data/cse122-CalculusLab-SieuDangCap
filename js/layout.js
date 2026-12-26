@@ -745,15 +745,8 @@ export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khi�
   const titleLabel = getUserTitleLabel(user.equippedTitle);
 
   const simState = (new URLSearchParams(window.location.search).get('state') || '').toLowerCase();
-  let unreadCount = 0;
-  if (simState !== 'empty' && simState !== 'error' && simState !== 'loading') {
-    try {
-      const notifications = await getCollection('notifications');
-      unreadCount = notifications.filter((n) => !n.isRead && isNotificationForUser(n, user, role)).length;
-    } catch {
-      unreadCount = 0;
-    }
-  }
+  const shouldLoadUnreadBadge = simState !== 'empty' && simState !== 'error' && simState !== 'loading';
+  const unreadCount = 0;
 
   const shellHost = document.getElementById('clAppShell');
   const mainTemplate = document.getElementById('clPageContent');
@@ -945,6 +938,10 @@ export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khi�
   applyTheme(getSavedTheme());
   applyUserAppearance(user);
   renderStaticPageMath();
+
+  if (shouldLoadUnreadBadge) {
+    refreshTopbarUnreadBadge().catch(() => {});
+  }
 }
 
 function renderStaticPageMath() {
