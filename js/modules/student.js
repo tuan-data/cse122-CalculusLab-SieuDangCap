@@ -718,35 +718,39 @@ async function initLessonView(session) {
   markDoneBtn?.addEventListener('click', async () => {
     if (!currentLesson) return;
     await withSubmitLock(markDoneBtn, async () => {
-      const doneSet = new Set(session.user.completedLessonIds || []);
-      doneSet.add(Number(currentLesson.id));
-      const updatedList = Array.from(doneSet);
-      const nextXp = Number(session.user.xp ?? 0) + 40;
-      const nextHistory = [
-        ...(Array.isArray(session.user.xpHistory) ? session.user.xpHistory : []),
-        {
-          id: Date.now(),
-          title: `Hoàn thành bài giảng: ${currentLesson.title}`,
-          delta: 40,
-          balanceAfter: nextXp,
-          type: 'earn',
-          createdAt: new Date().toISOString()
-        }
-      ];
-      await recalculateStudentAcademicMetrics(session.user.id, {
-        completedLessonIds: updatedList,
-        xp: nextXp,
-        xpHistory: nextHistory
-      });
-      const updatedUser = await updateCurrentUserProfile({
-        completedLessonIds: updatedList,
-        xp: nextXp,
-        xpHistory: nextHistory
-      });
-      session.user = updatedUser;
-      launchFormulaConfetti(false);
-      renderLessonDetails(currentLesson);
-      showToast('Chúc mừng! Bạn đã hoàn thành bài giảng và nhận +40 XP.', 'success');
+      try {
+        const doneSet = new Set(session.user.completedLessonIds || []);
+        doneSet.add(Number(currentLesson.id));
+        const updatedList = Array.from(doneSet);
+        const nextXp = Number(session.user.xp ?? 0) + 40;
+        const nextHistory = [
+          ...(Array.isArray(session.user.xpHistory) ? session.user.xpHistory : []),
+          {
+            id: Date.now(),
+            title: `Hoàn thành bài giảng: ${currentLesson.title}`,
+            delta: 40,
+            balanceAfter: nextXp,
+            type: 'earn',
+            createdAt: new Date().toISOString()
+          }
+        ];
+        await recalculateStudentAcademicMetrics(session.user.id, {
+          completedLessonIds: updatedList,
+          xp: nextXp,
+          xpHistory: nextHistory
+        });
+        const updatedUser = await updateCurrentUserProfile({
+          completedLessonIds: updatedList,
+          xp: nextXp,
+          xpHistory: nextHistory
+        });
+        session.user = updatedUser;
+        launchFormulaConfetti(false);
+        renderLessonDetails(currentLesson);
+        showToast('Chúc mừng! Bạn đã hoàn thành bài giảng và nhận +40 XP.', 'success');
+      } catch (err) {
+        showToast(err?.message || 'Không thể lưu tiến độ hoàn thành bài giảng.', 'danger');
+      }
     });
   });
 
