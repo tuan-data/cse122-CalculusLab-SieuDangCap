@@ -2058,6 +2058,7 @@ async function initMyProgressPage(session) {
       const histCtx = document.getElementById('progressHistoryChart');
       if (histCtx && sortedGraded.length > 0) {
         window.Chart.getChart?.(histCtx)?.destroy();
+        const barPrimary = getComputedStyle(document.documentElement).getPropertyValue('--cl-primary').trim() || '#4F46E5';
         new window.Chart(histCtx, {
           type: 'bar',
           data: {
@@ -2069,7 +2070,7 @@ async function initMyProgressPage(session) {
               {
                 label: 'Điểm đạt được',
                 data: sortedGraded.map((g) => Number(g.score)),
-                backgroundColor: '#4F46E5',
+                backgroundColor: barPrimary,
                 borderRadius: 6
               }
             ]
