@@ -719,7 +719,8 @@ export class CalculusGraphEngine {
 
   bindEvents() {
     this.canvas.style.touchAction = 'none';
-    window.addEventListener('resize', () => this.resize());
+    this._onWindowResize = () => this.resize();
+    window.addEventListener('resize', this._onWindowResize);
 
     let pinchStartDist = 0;
 
