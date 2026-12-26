@@ -397,6 +397,7 @@ export function compileMathExpression(rawExpr) {
  * Tính đạo hàm số học f'(x₀) bằng sai phân trung tâm bậc cao
  */
 export function numericalDerivative(fn, x0) {
+  if (!Number.isFinite(x0)) return NaN;
   const h = 1e-5;
   const yPlus = fn(x0 + h);
   const yMinus = fn(x0 - h);
