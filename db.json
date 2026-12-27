@@ -311,11 +311,23 @@
         21,
         22,
         23,
-        24
+        24,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
       ],
       "status": "active",
       "scheduledAt": "2026-12-18T08:00:00Z",
-      "description": "Bài thi trắc nghiệm khách quan 18 câu bao phủ Giới hạn, Đạo hàm, Vi phân, Tích phân xác định và Ứng dụng hình học. Bắt buộc toàn màn hình & giám sát chuyển tab."
+      "description": "Bài thi tổng hợp 30 câu (18 Trắc nghiệm · 6 Đúng/Sai · 6 Trả lời ngắn dạng số/phân số) bao phủ Giới hạn, Đạo hàm, Vi phân và Tích phân xác định. Bắt buộc toàn màn hình & giám sát chuyển tab."
     },
     {
       "id": 2,
@@ -1088,6 +1100,198 @@
       "correctIndex": 0,
       "explanation": "Vì $e^{-t^2} = 1 - t^2 + o(t^3)$, lấy tích phân từ $0$ đến $x$ thu được $x - \\frac{x^3}{3} + o(x^4)$.",
       "correctRate": 56,
+      "status": "active"
+    },
+    {
+      "id": 35,
+      "courseId": 1,
+      "chapterId": 1,
+      "type": "true_false",
+      "difficulty": "Cơ bản",
+      "topic": "Tính liên tục & Khả vi",
+      "prompt": "Nhận định Đúng hay Sai: Nếu hàm số $f(x)$ khả vi tại điểm $x_0$ thì $f(x)$ chắc chắn liên tục tại $x_0$.",
+      "options": [
+        "Đúng",
+        "Sai"
+      ],
+      "correctIndex": 0,
+      "explanation": "Đúng. Tính khả vi tại $x_0$ kéo theo $\\lim_{x \\to x_0} [f(x) - f(x_0)] = f'(x_0) \\cdot 0 = 0$, do đó $f$ liên tục tại $x_0$.",
+      "correctRate": 84,
+      "status": "active"
+    },
+    {
+      "id": 36,
+      "courseId": 1,
+      "chapterId": 2,
+      "type": "true_false",
+      "difficulty": "Cơ bản",
+      "topic": "Tính liên tục & Khả vi",
+      "prompt": "Nhận định Đúng hay Sai: Mọi hàm số liên tục tại điểm $x_0$ đều có đạo hàm hữu hạn tại $x_0$.",
+      "options": [
+        "Đúng",
+        "Sai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sai. Phản ví dụ kinh điển là $f(x) = |x|$ liên tục tại $x_0 = 0$ nhưng không có đạo hàm tại $0$ vì $f'_+(0) = 1 \\ne f'_-(0) = -1$.",
+      "correctRate": 76,
+      "status": "active"
+    },
+    {
+      "id": 37,
+      "courseId": 1,
+      "chapterId": 2,
+      "type": "true_false",
+      "difficulty": "Trung bình",
+      "topic": "Điều kiện cực trị",
+      "prompt": "Nhận định Đúng hay Sai: Nếu $f'(x_0) = 0$ thì $x_0$ chắc chắn là điểm cực trị địa phương của hàm số $f(x)$.",
+      "options": [
+        "Đúng",
+        "Sai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sai. $f'(x_0) = 0$ chỉ là điều kiện cần (định lý Fermat). Ví dụ $f(x) = x^3$ có $f'(0) = 0$ nhưng $0$ là điểm uốn, không phải cực trị.",
+      "correctRate": 72,
+      "status": "active"
+    },
+    {
+      "id": 38,
+      "courseId": 1,
+      "chapterId": 3,
+      "type": "true_false",
+      "difficulty": "Cơ bản",
+      "topic": "Công thức Newton–Leibniz",
+      "prompt": "Nhận định Đúng hay Sai: Nếu $f(x)$ liên tục trên $[a, b]$ và $F'(x) = f(x)$ trên $[a, b]$ thì $\\int_{a}^{b} f(x)\\,dx = F(b) - F(a)$.",
+      "options": [
+        "Đúng",
+        "Sai"
+      ],
+      "correctIndex": 0,
+      "explanation": "Đúng. Đây chính là nội dung Định lý cơ bản của Giải tích (công thức Newton–Leibniz).",
+      "correctRate": 91,
+      "status": "active"
+    },
+    {
+      "id": 39,
+      "courseId": 1,
+      "chapterId": 2,
+      "type": "true_false",
+      "difficulty": "Trung bình",
+      "topic": "Đạo hàm hàm hợp",
+      "prompt": "Nhận định Đúng hay Sai: Đạo hàm của hàm hợp $y = \\sin(x^2)$ trên $\\mathbb{R}$ là $y' = \\cos(x^2)$.",
+      "options": [
+        "Đúng",
+        "Sai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sai. Áp dụng quy tắc đạo hàm hàm hợp (Chain Rule), ta có $y' = \\cos(x^2) \\cdot (x^2)' = 2x\\cos(x^2)$.",
+      "correctRate": 81,
+      "status": "active"
+    },
+    {
+      "id": 40,
+      "courseId": 1,
+      "chapterId": 3,
+      "type": "true_false",
+      "difficulty": "Cơ bản",
+      "topic": "Tính chất tích phân xác định",
+      "prompt": "Nhận định Đúng hay Sai: Với mọi $a < b$, nếu hàm số $f(x) \\ge 0$ và liên tục trên $[a, b]$ thì $\\int_{a}^{b} f(x)\\,dx \\ge 0$.",
+      "options": [
+        "Đúng",
+        "Sai"
+      ],
+      "correctIndex": 0,
+      "explanation": "Đúng. Theo tính chất bảo toàn thứ tự của tích phân xác định trên đoạn $[a, b]$ ($a < b$), hàm không âm luôn có tích phân không âm.",
+      "correctRate": 89,
+      "status": "active"
+    },
+    {
+      "id": 41,
+      "courseId": 1,
+      "chapterId": 1,
+      "type": "short_answer",
+      "difficulty": "Cơ bản",
+      "topic": "Giới hạn dạng 0/0",
+      "prompt": "Tính giá trị giới hạn $L = \\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2}$. (Nhập số nguyên hoặc phân số tối giản)",
+      "expectedValue": 4,
+      "answerDisplay": "4",
+      "tolerance": 0.01,
+      "explanation": "Phân tích tử số: $\\frac{x^2 - 4}{x - 2} = x + 2$ với $x \\ne 2$, suy ra $L = 2 + 2 = 4$.",
+      "correctRate": 88,
+      "status": "active"
+    },
+    {
+      "id": 42,
+      "courseId": 1,
+      "chapterId": 2,
+      "type": "short_answer",
+      "difficulty": "Cơ bản",
+      "topic": "Đạo hàm tại một điểm",
+      "prompt": "Cho hàm số $f(x) = x^3 - 4x^2 + 2x - 1$. Tính giá trị $f'(1)$. (Nhập số nguyên, VD: -3)",
+      "expectedValue": -3,
+      "answerDisplay": "-3",
+      "tolerance": 0.01,
+      "explanation": "Ta có $f'(x) = 3x^2 - 8x + 2$, thay $x = 1$ thu được $f'(1) = 3 - 8 + 2 = -3$.",
+      "correctRate": 82,
+      "status": "active"
+    },
+    {
+      "id": 43,
+      "courseId": 1,
+      "chapterId": 3,
+      "type": "short_answer",
+      "difficulty": "Cơ bản",
+      "topic": "Tích phân xác định",
+      "prompt": "Tính tích phân xác định $I = \\int_{0}^{1} x^2\\,dx$. (Nhập phân số dạng a/b hoặc số thập phân làm tròn 2 chữ số)",
+      "expectedValue": 0.333333,
+      "answerDisplay": "1/3",
+      "tolerance": 0.01,
+      "explanation": "Nguyên hàm của $x^2$ là $\\frac{x^3}{3}$, nên $I = \\left.\\frac{x^3}{3}\\right|_0^1 = \\frac{1}{3} \\approx 0.33$.",
+      "correctRate": 85,
+      "status": "active"
+    },
+    {
+      "id": 44,
+      "courseId": 1,
+      "chapterId": 1,
+      "type": "short_answer",
+      "difficulty": "Trung bình",
+      "topic": "Giới hạn lượng giác",
+      "prompt": "Tính giới hạn $L = \\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}$. (Nhập phân số dạng a/b hoặc số thập phân)",
+      "expectedValue": 0.5,
+      "answerDisplay": "1/2",
+      "tolerance": 0.01,
+      "explanation": "Dùng tương đương $1 - \\cos x \\sim \\frac{x^2}{2}$ khi $x \\to 0$ (hoặc L'Hôpital 2 lần), suy ra $L = \\frac{1}{2} = 0.5$.",
+      "correctRate": 74,
+      "status": "active"
+    },
+    {
+      "id": 45,
+      "courseId": 1,
+      "chapterId": 3,
+      "type": "short_answer",
+      "difficulty": "Cơ bản",
+      "topic": "Tích phân xác định",
+      "prompt": "Tính giá trị tích phân $I = \\int_{0}^{2} (x - 2)\\,dx$. (Nhập số nguyên, chú ý dấu âm)",
+      "expectedValue": -2,
+      "answerDisplay": "-2",
+      "tolerance": 0.01,
+      "explanation": "Ta có $I = \\left[\\frac{x^2}{2} - 2x\\right]_0^2 = (2 - 4) - 0 = -2$.",
+      "correctRate": 79,
+      "status": "active"
+    },
+    {
+      "id": 46,
+      "courseId": 1,
+      "chapterId": 2,
+      "type": "short_answer",
+      "difficulty": "Trung bình",
+      "topic": "Hệ số góc tiếp tuyến",
+      "prompt": "Tìm hệ số góc tiếp tuyến $k = y'(2)$ của đồ thị hàm số $y = \\frac{1}{x}$ tại điểm có hoành độ $x_0 = 2$. (Nhập dạng -a/b hoặc số thập phân)",
+      "expectedValue": -0.25,
+      "answerDisplay": "-1/4",
+      "tolerance": 0.01,
+      "explanation": "Đạo hàm $y' = -\\frac{1}{x^2}$, thay $x_0 = 2$ thu được $k = -\\frac{1}{4} = -0.25$.",
+      "correctRate": 77,
       "status": "active"
     }
   ],
@@ -3913,7 +4117,7 @@
       "description": "Danh hiệu cao quý dành cho chiến binh chinh phục tổng Riemann và chuỗi Taylor."
     }
   ],
-  "_schemaVersion": "3.3",
+  "_schemaVersion": "3.4",
   "lecturerClasses": [
     {
       "id": "66CNTT1",

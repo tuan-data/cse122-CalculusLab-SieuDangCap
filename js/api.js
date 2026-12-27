@@ -523,7 +523,7 @@ async function checkJsonServer() {
 
 function mergeUpgradeToV33(oldDb, freshDb) {
   const merged = JSON.parse(JSON.stringify(freshDb));
-  merged._schemaVersion = '3.3';
+  merged._schemaVersion = '3.4';
 
   // Giữ lại các tùy chỉnh cá nhân của người dùng cũ (Avatar, XP, Kho vật phẩm, Tiến độ)
   if (Array.isArray(oldDb.users) && Array.isArray(merged.users)) {
@@ -596,7 +596,7 @@ async function loadSeedDatabase() {
     try {
       const parsed = JSON.parse(cached);
       if (parsed && Array.isArray(parsed.courses) && Array.isArray(parsed.users)) {
-        if (parsed._schemaVersion === '3.3') {
+        if (parsed._schemaVersion === '3.4') {
           memoryDb = migrateDatabaseSchema(parsed);
           return memoryDb;
         }
