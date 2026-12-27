@@ -1345,9 +1345,71 @@ async function initExamTakingPage(session) {
   document.addEventListener('fullscreenchange', onFullscreenChange);
   document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 
-  function countValidMcqQuestions(ex) {
-    const matched = questions.filter((q) => (ex.questionIds || []).includes(Number(q.id)) && q.type === 'mcq');
+  const EXAM_QUESTION_TYPES = new Set(['mcq', 'true_false', 'short_answer']);
+
+  /**
+   * Phân tích đáp án trả lời ngắn dạng số nguyên (a, -a), phân số (a/b, -a/b) hoặc số thập phân làm tròn.
+   * Không chấp nhận chữ cái / hằng số ký tự.
+   * @param {string|number} raw Chuỗi đáp án sinh viên nhập
+   * @returns {number|null}
+   */
+  function parseNumericShortAnswer(raw) {
+    const cleaned = String(raw ?? '').trim().replace(/\s+/g, '').replace(/,/g, '.');
+    if (!cleaned) return null;
+    if (/^[+-]?\d+(?:\.\d+)?$/.test(cleaned)) {
+      const val = Number(cleaned);
+      return Number.isFinite(val) ? val : null;
+    }
+    const fracMatch = cleaned.match(/^([+-]?\d+)\/([+-]?\d+)$/);
+    if (fracMatch) {
+      const num = Number(fracMatch[1]);
+      const den = Number(fracMatch[2]);
+      if (!Number.isFinite(num) || !Number.isFinite(den) || den === 0) return null;
+      return num / den;
+    }
+    return null;
+  }
+
+  function isQuestionAnswered(q, val) {
+    if (!q) return false;
+    if (q.type === 'short_answer') {
+      return typeof val === 'string' && val.trim().length > 0;
+    }
+    return val !== undefined && val !== null && val !== '';
+  }
+
+  function isExamAnswerCorrect(q, userAns) {
+    if (!q || !isQuestionAnswered(q, userAns)) return false;
+    if (q.type === 'short_answer') {
+      const parsed = parseNumericShortAnswer(userAns);
+      const expected = Number(q.expectedValue);
+      const tol = Number.isFinite(Number(q.tolerance)) ? Number(q.tolerance) : 0.01;
+      if (parsed === null || !Number.isFinite(expected)) return false;
+      return Math.abs(parsed - expected) <= tol;
+    }
+    return Number(userAns) === Number(q.correctIndex);
+  }
+
+  function getExamQuestionTypeBadge(type) {
+    if (type === 'true_false') return { label: 'Phần II · Đúng / Sai', cls: 'cl-badge-warning' };
+    if (type === 'short_answer') return { label: 'Phần III · Trả lời ngắn', cls: 'cl-badge-primary' };
+    return { label: 'Phần I · Trắc nghiệm', cls: 'cl-badge-accent' };
+  }
+
+  function countValidExamQuestions(ex) {
+    const matched = questions.filter((q) => (ex.questionIds || []).includes(Number(q.id)) && EXAM_QUESTION_TYPES.has(q.type));
     return matched.length || (ex.questionIds || []).length;
+  }
+
+  function formatExamCompositionLabel(ex) {
+    const matched = questions.filter((q) => (ex.questionIds || []).includes(Number(q.id)) && EXAM_QUESTION_TYPES.has(q.type));
+    const mcq = matched.filter((q) => q.type === 'mcq').length;
+    const tf = matched.filter((q) => q.type === 'true_false').length;
+    const sa = matched.filter((q) => q.type === 'short_answer').length;
+    if (tf > 0 || sa > 0) {
+      return `${matched.length} câu (${mcq} TN · ${tf} Đ/S · ${sa} TLN)`;
+    }
+    return `${countValidExamQuestions(ex)} câu trắc nghiệm`;
   }
 
   function renderLobby() {
@@ -1383,7 +1445,7 @@ async function initExamTakingPage(session) {
         ${exams
           .map((ex) => {
             const isAvailable = ex.status === 'active' && !inMaintenance;
-            const realQuestionCount = countValidMcqQuestions(ex);
+            const compositionLabel = formatExamCompositionLabel(ex);
             const maxAllowed = getEffectiveMaxTabSwitches(ex);
             const isTarget = Number(ex.id) === requestedExamId;
             return `
@@ -1398,7 +1460,7 @@ async function initExamTakingPage(session) {
                   <div class="small text-secondary mb-3 tabular-nums">
                     <div><i class="bi bi-stopwatch me-1"></i>Thời gian: <strong>${escapeHtml(ex.durationMin)} phút</strong></div>
                     <div><i class="bi bi-shield-exclamation me-1"></i>Giới hạn vi phạm: <strong>${escapeHtml(maxAllowed)} lần</strong></div>
-                    <div><i class="bi bi-list-ol me-1"></i>Số lượng: <strong>${realQuestionCount} câu trắc nghiệm</strong></div>
+                    <div><i class="bi bi-list-ol me-1"></i>Cấu trúc: <strong>${escapeHtml(compositionLabel)}</strong></div>
                   </div>
                   <button
                     type="button"
@@ -1428,9 +1490,12 @@ async function initExamTakingPage(session) {
   async function startExam(examId) {
     activeExam = exams.find((e) => Number(e.id) === examId);
     if (!activeExam) return;
-    examQuestions = questions.filter((q) => (activeExam.questionIds || []).includes(Number(q.id)) && q.type === 'mcq');
+    const byId = new Map(questions.map((q) => [Number(q.id), q]));
+    examQuestions = (activeExam.questionIds || [])
+      .map((id) => byId.get(Number(id)))
+      .filter((q) => q && EXAM_QUESTION_TYPES.has(q.type));
     if (examQuestions.length === 0) {
-      examQuestions = questions.filter((q) => q.type === 'mcq').slice(0, 10);
+      examQuestions = questions.filter((q) => EXAM_QUESTION_TYPES.has(q.type)).slice(0, 10);
     }
 
     answers = {};
@@ -1471,7 +1536,7 @@ async function initExamTakingPage(session) {
 
   function updatePaletteAndProgress() {
     const total = examQuestions.length;
-    const answeredCount = Object.keys(answers).length;
+    const answeredCount = examQuestions.filter((q) => isQuestionAnswered(q, answers[q.id])).length;
     const unansweredCount = Math.max(0, total - answeredCount);
     const pct = Math.round((answeredCount / Math.max(1, total)) * 100);
 
@@ -1485,7 +1550,7 @@ async function initExamTakingPage(session) {
     roomHost.querySelectorAll('[data-palette-idx]').forEach((btn) => {
       const idx = Number(btn.dataset.paletteIdx);
       const q = examQuestions[idx];
-      const isAnswered = q && answers[q.id] !== undefined;
+      const isAnswered = isQuestionAnswered(q, answers[q?.id]);
       btn.classList.toggle('is-answered', Boolean(isAnswered));
       btn.classList.toggle('is-current', idx === currentQuestionIdx);
       if (idx === currentQuestionIdx) btn.setAttribute('aria-current', 'step');
@@ -1531,34 +1596,85 @@ async function initExamTakingPage(session) {
           <div class="col-12 col-lg-8 col-xl-9">
             <div class="d-flex flex-column gap-3">
               ${examQuestions
-                .map(
-                  (q, idx) => `
+                .map((q, idx) => {
+                  const typeMeta = getExamQuestionTypeBadge(q.type);
+                  let inputAreaHtml = '';
+                  if (q.type === 'short_answer') {
+                    inputAreaHtml = `
+                      <div class="mt-2">
+                        <label for="examShortInput_${q.id}" class="form-label small text-secondary mb-1">
+                          Đáp số (chỉ nhập số nguyên <code>a</code>, <code>-a</code>, phân số <code>a/b</code>, <code>-a/b</code> hoặc số thập phân làm tròn):
+                        </label>
+                        <input
+                          type="text"
+                          id="examShortInput_${q.id}"
+                          class="form-control tabular-nums"
+                          style="max-width: 320px;"
+                          inputmode="decimal"
+                          autocomplete="off"
+                          data-short-qid="${q.id}"
+                          data-q-idx="${idx}"
+                          placeholder="VD: 4, -3, 1/3, -1/4 hoặc 0.5"
+                        />
+                        <div class="invalid-feedback" id="examShortFeedback_${q.id}">
+                          Chỉ chấp nhận số nguyên, phân số (a/b, -a/b) hoặc số thập phân — không nhập chữ cái.
+                        </div>
+                      </div>
+                    `;
+                  } else if (q.type === 'true_false') {
+                    const tfOpts = Array.isArray(q.options) && q.options.length === 2 ? q.options : ['Đúng', 'Sai'];
+                    inputAreaHtml = `
+                      <div class="row g-2">
+                        ${tfOpts
+                          .map(
+                            (opt, optIdx) => `
+                            <div class="col-6 col-sm-4">
+                              <label class="cl-exam-option-label px-3 py-2 border rounded-3 d-flex align-items-center justify-content-center gap-2 w-100 fw-medium" data-opt-label="${q.id}_${optIdx}">
+                                <input type="radio" class="form-check-input m-0" name="exam_q_${q.id}" data-q-idx="${idx}" value="${optIdx}" />
+                                <span><i class="bi ${optIdx === 0 ? 'bi-check-circle text-success' : 'bi-x-circle text-danger'} me-1"></i>${escapeHtml(opt)}</span>
+                              </label>
+                            </div>
+                          `
+                          )
+                          .join('')}
+                      </div>
+                    `;
+                  } else {
+                    inputAreaHtml = `
+                      <div class="row g-2">
+                        ${(q.options || [])
+                          .map(
+                            (opt, optIdx) => `
+                            <div class="col-12 col-md-6">
+                              <label class="cl-exam-option-label px-3 py-2 border rounded-3 d-flex align-items-center gap-2 w-100" data-opt-label="${q.id}_${optIdx}">
+                                <input type="radio" class="form-check-input m-0" name="exam_q_${q.id}" data-q-idx="${idx}" value="${optIdx}" />
+                                <span><strong>${String.fromCharCode(65 + optIdx)}.</strong> ${escapeHtml(opt)}</span>
+                              </label>
+                            </div>
+                          `
+                          )
+                          .join('')}
+                      </div>
+                    `;
+                  }
+
+                  return `
                   <article class="cl-card cl-exam-question-card ${idx === 0 ? 'is-current' : ''}" id="examQuestionCard_${idx}" data-qcard-idx="${idx}">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                      <span class="fw-bold text-primary tabular-nums">Câu ${idx + 1} / ${examQuestions.length}</span>
+                      <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="fw-bold text-primary tabular-nums">Câu ${idx + 1} / ${examQuestions.length}</span>
+                        <span class="cl-badge ${typeMeta.cls}">${typeMeta.label}</span>
+                      </div>
                       <div class="d-flex gap-2 align-items-center">
                         <span class="cl-badge cl-badge-accent">${escapeHtml(q.topic)}</span>
                         <span class="cl-caption text-secondary">${escapeHtml(q.difficulty || 'Chuẩn')}</span>
                       </div>
                     </div>
                     <p class="fw-medium mb-3">${escapeHtml(q.prompt)}</p>
-                    <div class="row g-2">
-                      ${(q.options || [])
-                        .map(
-                          (opt, optIdx) => `
-                          <div class="col-12 col-md-6">
-                            <label class="cl-exam-option-label px-3 py-2 border rounded-3 d-flex align-items-center gap-2 w-100" data-opt-label="${q.id}_${optIdx}">
-                              <input type="radio" class="form-check-input m-0" name="exam_q_${q.id}" data-q-idx="${idx}" value="${optIdx}" />
-                              <span><strong>${String.fromCharCode(65 + optIdx)}.</strong> ${escapeHtml(opt)}</span>
-                            </label>
-                          </div>
-                        `
-                        )
-                        .join('')}
-                    </div>
+                    ${inputAreaHtml}
                   </article>
-                `
-                )
+                `;
+                })
                 .join('')}
             </div>
           </div>
@@ -1648,6 +1764,23 @@ async function initExamTakingPage(session) {
       });
     });
 
+    roomHost.querySelectorAll('input[data-short-qid]').forEach((inp) => {
+      inp.addEventListener('input', () => {
+        const qId = Number(inp.dataset.shortQid);
+        const val = inp.value;
+        currentQuestionIdx = Number(inp.dataset.qIdx || 0);
+        if (val.trim()) {
+          answers[qId] = val.trim();
+          const parsed = parseNumericShortAnswer(val);
+          inp.classList.toggle('is-invalid', parsed === null);
+        } else {
+          delete answers[qId];
+          inp.classList.remove('is-invalid');
+        }
+        updatePaletteAndProgress();
+      });
+    });
+
     roomHost.querySelectorAll('[data-palette-idx]').forEach((btn) => {
       btn.onclick = () => {
         const idx = Number(btn.dataset.paletteIdx);
@@ -1664,7 +1797,7 @@ async function initExamTakingPage(session) {
     });
 
     const promptSubmitExam = async () => {
-      const answeredCount = Object.keys(answers).length;
+      const answeredCount = examQuestions.filter((q) => isQuestionAnswered(q, answers[q.id])).length;
       suppressFullscreenPenalty = true;
       let confirmed = false;
       try {
@@ -1706,7 +1839,7 @@ async function initExamTakingPage(session) {
 
     let correct = 0;
     examQuestions.forEach((q) => {
-      if (answers[q.id] === Number(q.correctIndex)) correct += 1;
+      if (isExamAnswerCorrect(q, answers[q.id])) correct += 1;
     });
 
     const score = Number(((correct / Math.max(1, examQuestions.length)) * 10).toFixed(1));
@@ -1724,8 +1857,8 @@ async function initExamTakingPage(session) {
       score,
       maxScore: 10,
       tabSwitches,
-      essayAnswer: `Đạt ${correct}/${examQuestions.length} câu trắc nghiệm (${autoSubmitted ? 'Tự động thu bài' : 'Nộp chủ động'}).`,
-      feedback: passed ? 'Hoàn thành tốt bài kiểm tra trắc nghiệm.' : 'Điểm dưới ngưỡng đạt, cần ôn tập lại công thức chương.',
+      essayAnswer: `Đạt ${correct}/${examQuestions.length} câu (${autoSubmitted ? 'Tự động thu bài' : 'Nộp chủ động'}).`,
+      feedback: passed ? 'Hoàn thành tốt bài kiểm tra bấm giờ.' : 'Điểm dưới ngưỡng đạt, cần ôn tập lại công thức chương.',
       weakWarning: !passed,
       status: 'completed'
     });
@@ -1779,20 +1912,33 @@ async function initExamTakingPage(session) {
         ${examQuestions
           .map((q, idx) => {
             const userAns = answers[q.id];
-            const isOk = userAns === Number(q.correctIndex);
-            const pickedLabel =
-              userAns !== undefined && q.options?.[userAns] !== undefined
-                ? escapeHtml(q.options[userAns])
-                : '<span class="text-secondary fst-italic">Chưa chọn đáp án</span>';
+            const isOk = isExamAnswerCorrect(q, userAns);
+            const typeMeta = getExamQuestionTypeBadge(q.type);
+            let pickedLabel = '<span class="text-secondary fst-italic">Chưa trả lời</span>';
+            let correctLabel = '—';
+            if (q.type === 'short_answer') {
+              if (isQuestionAnswered(q, userAns)) {
+                pickedLabel = escapeHtml(String(userAns));
+              }
+              correctLabel = escapeHtml(String(q.answerDisplay ?? q.expectedValue ?? '—'));
+            } else {
+              if (userAns !== undefined && q.options?.[userAns] !== undefined) {
+                pickedLabel = escapeHtml(q.options[userAns]);
+              }
+              correctLabel = escapeHtml(q.options?.[q.correctIndex] ?? '—');
+            }
             return `
               <div class="cl-card">
-                <div class="d-flex justify-content-between mb-1">
-                  <strong>Câu ${idx + 1}: ${escapeHtml(q.topic)}</strong>
-                  ${renderStatusBadge(isOk ? 'completed' : 'rejected', isOk ? 'Đúng' : 'Sai / Chưa chọn')}
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <strong>Câu ${idx + 1}: ${escapeHtml(q.topic)}</strong>
+                    <span class="cl-badge ${typeMeta.cls}">${typeMeta.label}</span>
+                  </div>
+                  ${renderStatusBadge(isOk ? 'completed' : 'rejected', isOk ? 'Đúng' : 'Sai / Chưa trả lời')}
                 </div>
                 <p class="small mb-2">${escapeHtml(q.prompt)}</p>
-                <div class="small mb-1">Bạn chọn: <strong class="${isOk ? 'text-success' : 'text-danger'}">${pickedLabel}</strong></div>
-                <div class="small mb-1">Đáp án đúng: <strong class="text-success">${escapeHtml(q.options?.[q.correctIndex] ?? '—')}</strong></div>
+                <div class="small mb-1">Bạn trả lời: <strong class="${isOk ? 'text-success' : 'text-danger'}">${pickedLabel}</strong></div>
+                <div class="small mb-1">Đáp án đúng: <strong class="text-success">${correctLabel}</strong></div>
                 <div class="small text-secondary">${escapeHtml(q.explanation || '')}</div>
               </div>
             `;
