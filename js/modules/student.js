@@ -2333,12 +2333,10 @@ async function initFlashcardsPage(session) {
             `
             )
             .join('')}
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <div id="miniQuizScoreBanner" class="fw-bold tabular-nums" aria-live="polite"></div>
-            <div class="d-flex gap-2">
-              <button type="button" class="btn btn-outline-neutral btn-sm" id="miniQuizResetBtn"><i class="bi bi-arrow-counterclockwise"></i> Làm lại</button>
-              <button type="submit" class="btn btn-primary btn-sm" id="miniQuizSubmitBtn"><i class="bi bi-check2-all"></i> Chấm điểm Mini Quiz</button>
-            </div>
+          <div id="miniQuizScoreBanner" class="d-none" aria-live="polite"></div>
+          <div class="d-flex flex-wrap justify-content-end align-items-center gap-2">
+            <button type="button" class="btn btn-outline-neutral btn-sm" id="miniQuizResetBtn"><i class="bi bi-arrow-counterclockwise"></i> Làm lại</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="miniQuizSubmitBtn"><i class="bi bi-check2-all"></i> Chấm điểm Mini Quiz</button>
           </div>
         </form>
       `;
@@ -2349,8 +2347,8 @@ async function initFlashcardsPage(session) {
         miniQuizForm?.reset();
         const banner = document.getElementById('miniQuizScoreBanner');
         if (banner) {
-          banner.textContent = '';
-          banner.className = 'fw-bold tabular-nums';
+          banner.innerHTML = '';
+          banner.className = 'd-none';
         }
       });
       miniQuizForm?.addEventListener('submit', async (e) => {
@@ -2365,10 +2363,26 @@ async function initFlashcardsPage(session) {
 
         const passThreshold = Math.max(1, Math.ceil(quizPool.length * 0.75));
         const score10 = ((right / quizPool.length) * 10).toFixed(1);
+        const passed = right >= passThreshold;
         const banner = document.getElementById('miniQuizScoreBanner');
         if (banner) {
-          banner.className = `fw-bold tabular-nums ${right >= passThreshold ? 'text-success' : 'text-warning'}`;
-          banner.textContent = `Kết quả Mini Quiz: Đúng ${right}/${quizPool.length} câu (${score10}/10 điểm)`;
+          banner.className = `p-3 rounded-3 border d-flex flex-wrap justify-content-between align-items-center gap-2 tabular-nums ${
+            passed
+              ? 'bg-success-subtle border-success text-success-emphasis'
+              : 'bg-warning-subtle border-warning text-warning-emphasis'
+          }`;
+          banner.innerHTML = `
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi ${passed ? 'bi-trophy-fill text-success' : 'bi-exclamation-circle-fill text-warning'} fs-3"></i>
+              <div>
+                <div class="fw-bold fs-5 lh-sm">Kết quả Mini Quiz: Đúng ${right}/${quizPool.length} câu</div>
+                <div class="small opacity-75">${passed ? 'Xuất sắc! Bạn đã vượt qua mức đạt chuẩn ôn tập.' : 'Hãy ôn lại thẻ công thức và thử lại nhé!'}</div>
+              </div>
+            </div>
+            <div class="fs-3 fw-bold px-3 py-1 rounded-3 border bg-body ${passed ? 'text-success border-success' : 'text-warning border-warning'}">
+              ${score10}/10 điểm
+            </div>
+          `;
         }
 
         if (right >= passThreshold) {
