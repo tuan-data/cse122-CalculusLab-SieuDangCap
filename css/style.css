@@ -431,6 +431,7 @@ body[data-shared-page="404"] > main {
 /* ---------- 4. CARDS, KPI, BADGES 9 TRẠNG THÁI & BẢNG ---------- */
 .cl-card {
   background-color: var(--cl-card-bg);
+  color: var(--cl-text);
   border: 1px solid var(--cl-border);
   border-radius: var(--cl-radius-md);
   box-shadow: var(--cl-shadow-sm);

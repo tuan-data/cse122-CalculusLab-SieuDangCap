@@ -427,7 +427,7 @@ function initLoginPage() {
             <span class="cl-badge ${acc.badgeClass}">${escapeHtml(acc.label)}</span>
             <i class="bi bi-arrow-right-circle text-primary"></i>
           </div>
-          <div class="fw-bold small">${escapeHtml(acc.fullName)}</div>
+          <div class="fw-bold small text-body">${escapeHtml(acc.fullName)}</div>
           <div class="text-secondary cl-caption">${escapeHtml(acc.email)}</div>
         </button>
       </div>
