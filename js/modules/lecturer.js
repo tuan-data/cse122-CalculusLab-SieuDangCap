@@ -1419,17 +1419,9 @@ async function initClassStatsPage() {
       ].join('');
     }
 
-    const graded = submissions.filter((s) => s.score !== null && s.score !== undefined);
-    const buckets = [0, 0, 0, 0]; // <5, 5-6.4, 6.5-7.9, 8-10
-    graded.forEach((s) => {
-      const sc = Number(s.score);
-      if (sc < 5) buckets[0] += 1;
-      else if (sc < 6.5) buckets[1] += 1;
-      else if (sc < 8) buckets[2] += 1;
-      else buckets[3] += 1;
-    });
-
+    const graded = submissions.filter((s) => s.score !== null && s.score !== undefined && s.score !== '');
     const mcqList = questions.filter((q) => q.type === 'mcq');
+    let scoreDistChartInstance = null;
 
     host.innerHTML = `
       <div class="row g-3 mb-4" id="classStatsKpiRow"></div>
@@ -1465,6 +1457,20 @@ async function initClassStatsPage() {
           ? allStudents
           : allStudents.filter((st) => (st.className || '66CNTT1') === selectedClass);
 
+      const studentIds = new Set(students.map((st) => Number(st.id)));
+      const scopedGraded =
+        selectedClass === 'ALL'
+          ? graded
+          : graded.filter((s) => studentIds.has(Number(s.studentId)));
+      const scopedBuckets = [0, 0, 0, 0]; // <5, 5-6.4, 6.5-7.9, 8-10
+      scopedGraded.forEach((s) => {
+        const sc = Number(s.score);
+        if (sc < 5) scopedBuckets[0] += 1;
+        else if (sc < 6.5) scopedBuckets[1] += 1;
+        else if (sc < 8) scopedBuckets[2] += 1;
+        else scopedBuckets[3] += 1;
+      });
+
       const totalCount = students.length;
       const avgScore = totalCount
         ? (students.reduce((sum, st) => sum + Number(st.avgScore || 0), 0) / totalCount).toFixed(2)
@@ -1486,7 +1492,7 @@ async function initClassStatsPage() {
             <div class="cl-kpi-card">
               <span class="cl-kpi-label">Điểm TB tích lũy</span>
               <div class="cl-kpi-value tabular-nums">${avgScore} / 10</div>
-              <span class="cl-badge cl-badge-accent tabular-nums">${graded.length} bài đã chấm</span>
+              <span class="cl-badge cl-badge-accent tabular-nums">${scopedGraded.length} bài đã chấm</span>
             </div>
           </div>
           <div class="col-6 col-xl-3">
@@ -1548,28 +1554,40 @@ async function initClassStatsPage() {
           </table>
         </div>
       `;
+      if (window.Chart) {
+        const distCanvas = document.getElementById('scoreDistChart');
+        if (scoreDistChartInstance) {
+          scoreDistChartInstance.destroy();
+          scoreDistChartInstance = null;
+        }
+        if (distCanvas) {
+          scoreDistChartInstance = new window.Chart(distCanvas, {
+            type: 'bar',
+            data: {
+              labels: ['Yếu (< 5.0)', 'Trung bình (5.0–6.4)', 'Khá (6.5–7.9)', 'Giỏi (8.0–10)'],
+              datasets: [
+                {
+                  label: `Số bài nộp (${selectedClass === 'ALL' ? 'Toàn khóa' : selectedClass})`,
+                  data: scopedBuckets,
+                  backgroundColor: ['#EF4444', '#F59E0B', '#06B6D4', '#4F46E5'],
+                  borderRadius: 6
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+            }
+          });
+        }
+      }
     }
 
     classFilter?.addEventListener('change', renderScopedSummary);
     renderScopedSummary();
 
     if (window.Chart) {
-      new window.Chart(document.getElementById('scoreDistChart'), {
-        type: 'bar',
-        data: {
-          labels: ['Yếu (< 5.0)', 'Trung bình (5.0–6.4)', 'Khá (6.5–7.9)', 'Giỏi (8.0–10)'],
-          datasets: [
-            {
-              label: 'Số bài nộp',
-              data: buckets.some((b) => b > 0) ? buckets : [1, 2, 4, 6],
-              backgroundColor: ['#EF4444', '#F59E0B', '#06B6D4', '#4F46E5'],
-              borderRadius: 6
-            }
-          ]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
-      });
-
       const topHardestMcq = [...mcqList]
         .sort((a, b) => Number(a.correctRate || 75) - Number(b.correctRate || 75))
         .slice(0, 10);
