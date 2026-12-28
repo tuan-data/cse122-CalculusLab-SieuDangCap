@@ -269,7 +269,7 @@ async function initTeacherDashboard(session) {
             ${weakList
               .map(
                 (st) => `
-                <div class="p-2.5 px-3 py-2 rounded-3 border bg-body-tertiary d-flex justify-content-between align-items-center gap-2">
+                <div class="px-3 py-2 rounded-3 border bg-body-tertiary d-flex justify-content-between align-items-center gap-2">
                   <div class="d-flex align-items-center gap-2">
                     ${renderUserAvatar(st, { size: 34 })}
                     <div>
@@ -400,7 +400,7 @@ async function initTeacherDashboard(session) {
                           <div>
                             <div class="fw-bold small">${escapeHtml(st.fullName)}</div>
                             <div class="text-secondary cl-caption">${escapeHtml(st.email)}</div>
-                            ${stTitle ? `<span class="cl-user-title-pill mt-0.5">${escapeHtml(stTitle)}</span>` : ''}
+                            ${stTitle ? `<span class="cl-user-title-pill mt-1">${escapeHtml(stTitle)}</span>` : ''}
                           </div>
                         </div>
                       </td>
