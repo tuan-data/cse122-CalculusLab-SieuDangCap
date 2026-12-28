@@ -939,16 +939,48 @@ async function initAssignmentManager(session) {
   const assignHost = document.getElementById('assignmentsTableHost');
   const examHost = document.getElementById('examsTableHost');
   const createForm = document.getElementById('createAssessmentForm');
+  const kindSelect = document.getElementById('asKind');
+  const durationLabel = document.getElementById('asDurationLabel');
+  const durationInput = document.getElementById('asDuration');
+  const courseSelect = document.getElementById('asCourseId');
   if (!assignHost || !examHost) return;
+
+  function syncKindFields() {
+    const isExam = kindSelect?.value === 'exam';
+    if (durationLabel) {
+      durationLabel.textContent = isExam ? 'Thời gian (phút)' : 'Hạn nộp (số ngày)';
+    }
+    if (durationInput) {
+      durationInput.min = isExam ? '10' : '1';
+      durationInput.max = isExam ? '180' : '60';
+      durationInput.value = isExam ? '30' : '7';
+    }
+  }
+  kindSelect?.addEventListener('change', syncKindFields);
+  syncKindFields();
 
   async function renderAll() {
     assignHost.innerHTML = renderLoadingSkeleton(2);
     try {
-      const [assignments, exams, questions] = await Promise.all([
+      const [assignments, exams, questions, courses] = await Promise.all([
         getCollection('assignments'),
         getCollection('exams'),
-        getCollection('questions')
+        getCollection('questions'),
+        getCollection('courses')
       ]);
+
+      if (courseSelect && Array.isArray(courses) && courses.length) {
+        const activeCourses = courses.filter((c) => c.status !== 'archived');
+        if (activeCourses.length) {
+          const prevVal = courseSelect.value;
+          courseSelect.innerHTML = activeCourses
+            .map((c) => `<option value="${c.id}">${escapeHtml(c.code)} — ${escapeHtml(c.title)}</option>`)
+            .join('');
+          if (activeCourses.some((c) => String(c.id) === String(prevVal))) {
+            courseSelect.value = prevVal;
+          }
+        }
+      }
 
       assignHost.innerHTML = `
         <div class="table-responsive">
@@ -1078,7 +1110,7 @@ async function initAssignmentManager(session) {
     const kind = document.getElementById('asKind').value;
     const courseId = Number(document.getElementById('asCourseId').value);
     const title = document.getElementById('asTitle').value.trim();
-    const durationOrDue = Number(document.getElementById('asDuration').value || 30);
+    const durationOrDue = Number(document.getElementById('asDuration').value || (kind === 'exam' ? 30 : 7));
     const pickedIds = Array.from(createForm.querySelectorAll('input[name="picked_q"]:checked')).map((el) => Number(el.value));
 
     if (title.length < 5 || pickedIds.length === 0) {
@@ -1091,7 +1123,7 @@ async function initAssignmentManager(session) {
         courseId,
         code: `EX-${Math.floor(100 + Math.random() * 899)}`,
         title,
-        durationMin: durationOrDue,
+        durationMin: Math.max(10, durationOrDue),
         maxTabSwitches: 3,
         passScore: 5.0,
         questionIds: pickedIds,
@@ -1100,7 +1132,8 @@ async function initAssignmentManager(session) {
         description: `Đề kiểm tra gồm ${pickedIds.length} câu hỏi do ${session.user.fullName} phát hành.`
       });
     } else {
-      const due = new Date(Date.now() + 7 * 86400000).toISOString();
+      const dueDays = Math.max(1, durationOrDue);
+      const due = new Date(Date.now() + dueDays * 86400000).toISOString();
       await createRecord('assignments', {
         courseId,
         chapterId: 2,
@@ -1111,7 +1144,7 @@ async function initAssignmentManager(session) {
         questionIds: pickedIds,
         submissionsCount: 0,
         status: 'active',
-        description: `Bài tập gồm ${pickedIds.length} câu hỏi luyện tập.`
+        description: `Bài tập gồm ${pickedIds.length} câu hỏi luyện tập (hạn nộp ${dueDays} ngày).`
       });
     }
 
@@ -1123,6 +1156,7 @@ async function initAssignmentManager(session) {
     });
 
     createForm.reset();
+    syncKindFields();
     showToast('Đã phát hành thành công! Sinh viên có thể thấy ngay trên Dashboard.', 'success');
     renderAll();
   });
