@@ -870,13 +870,18 @@ export async function recalculateStudentAcademicMetrics(studentId, extraUserPatc
     : Number(user.progressPercent || 70);
   const progressPercent = Math.min(100, Math.max(Number(user.progressPercent || 0), lessonRatio));
 
+  const hasScore =
+    gradedSubs.length > 0 ||
+    (user.avgScore !== null && user.avgScore !== undefined && user.avgScore !== '');
+  const isLowScore = hasScore && avgScore < 5.5;
+
   const weakFlag =
     extraUserPatch.weakFlag !== undefined
       ? Boolean(extraUserPatch.weakFlag)
-      : avgScore > 0 && avgScore < 5.5;
+      : isLowScore;
 
   const academicStatus =
-    weakFlag || (avgScore > 0 && avgScore < 5.5)
+    weakFlag || isLowScore
       ? 'Cần hỗ trợ'
       : avgScore >= 8.5 && progressPercent >= 80
       ? 'Xuất sắc'
