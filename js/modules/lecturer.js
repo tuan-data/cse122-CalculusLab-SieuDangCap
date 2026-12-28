@@ -57,10 +57,11 @@ function renderAcademicStatusBadge(statusLabel) {
   return '<span class="cl-badge cl-badge-primary"><i class="bi bi-check-circle-fill"></i> Đạt</span>';
 }
 
-async function initTeacherDashboard() {
+async function initTeacherDashboard(session) {
   const host = document.getElementById('teacherDashboardHost');
   if (!host) return;
   host.innerHTML = renderLoadingSkeleton(3);
+  const lecturerName = session?.user?.fullName || 'TS. Doãn Tuấn Anh';
 
   try {
     const db = await getFullDb();
@@ -99,7 +100,7 @@ async function initTeacherDashboard() {
       <div class="cl-card p-3 mb-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
           <div>
-            <div class="cl-caption text-secondary fw-bold text-uppercase">Giảng viên phụ trách: TS. Doãn Tuấn Anh</div>
+            <div class="cl-caption text-secondary fw-bold text-uppercase">Giảng viên phụ trách: ${escapeHtml(lecturerName)}</div>
             <div class="d-flex flex-wrap gap-2 mt-2" id="lecturerClassTabs" role="tablist" aria-label="Chọn lớp học phần">
               <button type="button" class="btn btn-primary btn-sm" data-class-tab="ALL">
                 Tất cả lớp (${lecturerClasses.length})
@@ -276,7 +277,7 @@ async function initTeacherDashboard() {
                       <div class="text-secondary cl-caption tabular-nums">${escapeHtml(st.className)} · ĐTB: ${formatScore(st.avgScore)} · Tiến độ: ${st.progressPercent}%</div>
                     </div>
                   </div>
-                  <a href="grading.html" class="btn btn-soft-primary btn-sm">Hỗ trợ</a>
+                  <a href="grading.html?studentId=${encodeURIComponent(st.id)}" class="btn btn-soft-primary btn-sm">Hỗ trợ</a>
                 </div>
               `
               )
