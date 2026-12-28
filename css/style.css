@@ -2,6 +2,37 @@
    CALCULUSLAB v3.0 — SHARED APP SHELL & COMPONENT STYLES
    ========================================================================== */
 
+/* ---------- 0. CHUYỂN TRANG MƯỢT (CROSS-DOCUMENT VIEW TRANSITIONS & ZERO-FLASH) ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 140ms;
+  animation-timing-function: ease-out;
+}
+
+@keyframes clShellReveal {
+  from {
+    opacity: 0.01;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  .cl-app-shell {
+    animation: none;
+  }
+}
+
 /* ---------- 1. NÚT BẤM, FOCUS RING A11Y & FORM INPUT CHUẨN FIGMA v3.0 ---------- */
 :is(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 3px solid var(--cl-primary);
@@ -239,9 +270,14 @@ body[data-shared-page="404"] > main {
   justify-content: center;
   color: var(--cl-text-muted);
   font-weight: 500;
-  padding: 0.55rem 0.9rem !important;
+  padding: 0.5rem 0.95rem !important;
+  border-radius: var(--cl-radius-sm);
   text-decoration: none;
-  transition: color 0.15s ease;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .cl-guest-nav-link::before {
@@ -254,8 +290,33 @@ body[data-shared-page="404"] > main {
   pointer-events: none;
 }
 
-.cl-guest-nav-link:hover {
-  color: var(--cl-text);
+.cl-guest-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: -12.5px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background-color: var(--cl-primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.cl-guest-nav-link:hover,
+.cl-guest-nav-link:focus-visible {
+  color: var(--cl-link);
+  background-color: var(--cl-primary-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(var(--cl-primary-rgb), 0.14);
+}
+
+.cl-guest-nav-link:hover::after,
+.cl-guest-nav-link:focus-visible::after {
+  transform: scaleX(0.75);
+  opacity: 0.8;
 }
 
 .cl-guest-nav-link.active {
@@ -264,14 +325,8 @@ body[data-shared-page="404"] > main {
 }
 
 .cl-guest-nav-link.active::after {
-  content: '';
-  position: absolute;
-  left: 0.9rem;
-  right: 0.9rem;
-  bottom: -12.5px;
-  height: 3px;
-  border-radius: 3px 3px 0 0;
-  background-color: var(--cl-primary);
+  transform: scaleX(1);
+  opacity: 1;
 }
 
 /* ---------- 3. SHARED APP SHELL (SIDEBAR TRÁI CỐ ĐỊNH + TOPBAR + MAIN) ---------- */
@@ -280,6 +335,7 @@ body[data-shared-page="404"] > main {
   min-height: 100vh;
   width: 100%;
   background-color: var(--cl-bg);
+  animation: clShellReveal 120ms ease-out;
 }
 
 .cl-sidebar {
@@ -329,12 +385,18 @@ body[data-shared-page="404"] > main {
   text-decoration: none;
   font-weight: 500;
   font-size: 0.94rem;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .cl-nav-item:hover {
-  background-color: rgba(var(--cl-primary-rgb), 0.07);
-  color: var(--cl-text);
+  background-color: var(--cl-primary-soft);
+  color: var(--cl-link);
+  transform: translateX(4px);
+  box-shadow: 0 2px 8px rgba(var(--cl-primary-rgb), 0.1);
 }
 
 /* Chỉ mục đang chọn mới có nền nổi bật */
@@ -457,6 +519,7 @@ body[data-shared-page="404"] > main {
 /* ---------- 4. CARDS, KPI, BADGES 9 TRẠNG THÁI & BẢNG ---------- */
 .cl-card {
   background-color: var(--cl-card-bg);
+  color: var(--cl-text);
   border: 1px solid var(--cl-border);
   border-radius: var(--cl-radius-md);
   box-shadow: var(--cl-shadow-sm);

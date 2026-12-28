@@ -22,6 +22,11 @@ import { showToast } from '../layout.js';
 
 export const GEMINI_SESSION_KEY = 'calculuslab_gemini_api_key_v30';
 
+/**
+ * Thoát ký tự HTML đặc biệt để chống XSS khi dựng thẻ kết quả AI.
+ * @param {string} str Chuỗi văn bản thô
+ * @returns {string}
+ */
 function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -32,6 +37,10 @@ function escapeHtml(str) {
 }
 
 /* ---------- 0. QUẢN LÝ GEMINI API KEY AN TOÀN TRONG SESSIONSTORAGE ---------- */
+/**
+ * Đọc Gemini API Key lưu tạm theo phiên từ sessionStorage (trả về chuỗi rỗng nếu chưa cấu hình).
+ * @returns {string}
+ */
 export function getGeminiSessionKey() {
   try {
     return (sessionStorage.getItem(GEMINI_SESSION_KEY) || '').trim();
@@ -40,6 +49,11 @@ export function getGeminiSessionKey() {
   }
 }
 
+/**
+ * Lưu hoặc xóa Gemini API Key tạm thời trong sessionStorage (không bao giờ lưu xuống db.json).
+ * @param {string} rawKey Khóa API người dùng nhập tại trang Cài đặt
+ * @returns {boolean} true nếu đã lưu khóa hợp lệ
+ */
 export function setGeminiSessionKey(rawKey) {
   const clean = String(rawKey || '').trim();
   if (!clean) {
@@ -50,6 +64,9 @@ export function setGeminiSessionKey(rawKey) {
   return true;
 }
 
+/**
+ * Xóa Gemini API Key khỏi sessionStorage ngay lập tức.
+ */
 export function clearGeminiSessionKey() {
   try {
     sessionStorage.removeItem(GEMINI_SESSION_KEY);
@@ -58,10 +75,18 @@ export function clearGeminiSessionKey() {
   }
 }
 
+/**
+ * Kiểm tra phiên trình duyệt hiện tại đã có Gemini API Key hay chưa.
+ * @returns {boolean}
+ */
 export function hasGeminiSessionKey() {
   return getGeminiSessionKey().length >= 16;
 }
 
+/**
+ * Trả về chuỗi hiển thị khóa API đã che bớt ký tự ở giữa để đảm bảo an toàn khi xem trên UI.
+ * @returns {string}
+ */
 export function getMaskedGeminiKeyPreview() {
   const key = getGeminiSessionKey();
   if (!key) return '';
@@ -73,6 +98,13 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+/**
+ * Đảm bảo trạng thái xử lý AI hiển thị đủ mượt (tối thiểu minMs) để tránh nháy giao diện.
+ * @param {number} startedAt Mốc thời gian bắt đầu (performance.now / Date.now)
+ * @param {number} [minMs=660] Thời gian tối thiểu (ms)
+ * @param {number} [maxMs=860] Thời gian tối đa (ms)
+ * @returns {Promise<void>}
+ */
 async function ensureProcessingDuration(startedAt, minMs = 660, maxMs = 860) {
   const targetMs = Math.floor(minMs + Math.random() * (maxMs - minMs + 1));
   const elapsed = Date.now() - startedAt;
@@ -151,6 +183,12 @@ async function runHybridCalculusAi({ systemInstruction, userPrompt, validatePars
 }
 
 /* ---------- UI HELPERS CHUNG CHO 6 BƯỚC AI UX ---------- */
+/**
+ * Dựng thẻ trạng thái đang phân tích AI (bước trung gian trong quy trình 6 bước AI UX).
+ * @param {string} title Tiêu đề trạng thái xử lý
+ * @param {string} detailText Mô tả ngắn tác vụ AI đang thực hiện
+ * @returns {string} Chuỗi HTML thẻ xử lý
+ */
 function renderAiProcessingCard(title, detailText) {
   return `
     <div class="cl-ai-processing-box my-2" role="status" aria-live="polite">
@@ -166,6 +204,11 @@ function renderAiProcessingCard(title, detailText) {
   `;
 }
 
+/**
+ * Dựng khối giải thích minh bạch (Explainability): độ tin cậy, nguồn engine và tiêu chí phân tích.
+ * @param {{ confidence: number, engineSource: string, criteria?: string[] }} options
+ * @returns {string} Chuỗi HTML khối giải thích
+ */
 function renderExplainabilitySection({ confidence, engineSource, criteria = [] }) {
   const safeConf = Math.max(0, Math.min(99, Math.round(Number(confidence) || 0)));
   const badgeCls =
@@ -207,6 +250,11 @@ const STUDY_PLAN_PROMPT_CHIPS = [
   'Muốn ôn chuỗi lũy thừa Taylor-Maclaurin, đạo hàm riêng hàm hai biến để đạt 8.5+ cuối kỳ'
 ];
 
+/**
+ * Tạo kế hoạch ôn tập Giải tích 7 ngày theo luật (fallback khi không có Gemini API Key).
+ * @param {object} params Dữ liệu học tập của sinh viên (user, submissions, lessons, questions)
+ * @returns {object}
+ */
 function buildRuleBasedStudyPlan({
   user,
   mySubs,
@@ -916,6 +964,11 @@ export function mountStudentAiStudyPlanner(hostEl, context) {
    2. AI-2: AI EARLY ACADEMIC RISK DETECTOR (GIẢNG VIÊN — teacher-dashboard.html)
    ========================================================================== */
 
+/**
+ * Phân tích danh sách sinh viên có nguy cơ học vụ theo ngưỡng điểm và trạng thái nộp bài.
+ * @param {object} params Dữ liệu lớp học, sinh viên, bài nộp và ngưỡng điểm
+ * @returns {object}
+ */
 function buildRuleBasedRiskAnalysis({ scopedStudents, submissions, threshold, classLabel, variantSeed = 0 }) {
   const numThreshold = Number(threshold) || 5.5;
   const actionStyles = [
@@ -1000,6 +1053,11 @@ function buildRuleBasedRiskAnalysis({ scopedStudents, submissions, threshold, cl
   };
 }
 
+/**
+ * Gắn giao diện Trợ lý AI phát hiện sớm sinh viên cần hỗ trợ vào trang Giảng viên.
+ * @param {HTMLElement|null} hostEl Phần tử chứa widget AI
+ * @param {object} context Dữ liệu lớp học và bài nộp hiện tại
+ */
 export function mountLecturerAiRiskDetector(hostEl, context) {
   if (!hostEl) return;
   const {
@@ -1359,11 +1417,21 @@ const CALCULUS_KEYWORD_PATTERNS = [
   { label: 'Hàm số & Biểu thức Giải tích', regex: /\b(sin|cos|tan|ln|log|exp|sqrt)\b|[xyz]\s*\^\s*\d|\bf\(x\)|=/i }
 ];
 
+/**
+ * Nhận diện các từ khóa thuật ngữ Giải tích quan trọng trong bài làm tự luận của sinh viên.
+ * @param {string} text Nội dung bài tự luận
+ * @returns {string[]}
+ */
 function detectCalculusKeywords(text) {
   const clean = String(text || '');
   return CALCULUS_KEYWORD_PATTERNS.filter((item) => item.regex.test(clean)).map((item) => item.label);
 }
 
+/**
+ * Tạo gợi ý chấm điểm và nhận xét tự luận theo luật (fallback offline cho Giảng viên).
+ * @param {object} params Bài nộp, danh sách bài tập và ngân hàng câu hỏi
+ * @returns {object}
+ */
 function buildRuleBasedGradingSuggestion({ submission, assignments = [], questions = [], variantSeed = 0 }) {
   const essay = String(submission?.essayAnswer || '').trim();
   const matchedKeywords = detectCalculusKeywords(essay);
@@ -1442,6 +1510,11 @@ function buildRuleBasedGradingSuggestion({ submission, assignments = [], questio
   };
 }
 
+/**
+ * Gắn giao diện AI Grading Copilot hỗ trợ gợi ý nhận xét vào trang Chấm bài (pages/grading.html).
+ * @param {HTMLElement|null} hostEl Phần tử chứa widget AI
+ * @param {object} context Ngữ cảnh bài nộp đang chấm
+ */
 export function mountLecturerAiGradingCopilot(hostEl, context) {
   if (!hostEl) return;
   const {

@@ -72,11 +72,11 @@
     </div>
 
     <!-- Danh sách thẻ Khóa học -->
-    <div class="row g-4" id="coursesGridHost"></div>
+    <div class="row g-4" id="coursesGridHost" aria-live="polite"></div>
   </main>
 
   <!-- Modal xem Syllabus chi tiết -->
-  <div class="modal fade" id="syllabusModal" tabindex="-1" aria-hidden="true">
+  <div class="modal fade" id="syllabusModal" tabindex="-1" aria-labelledby="syllabusModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header">
@@ -92,12 +92,12 @@
   </div>
 
   <!-- Modal Đăng ký học phần có kiểm tra Validation -->
-  <div class="modal fade" id="courseEnrollModal" tabindex="-1" aria-hidden="true">
+  <div class="modal fade" id="courseEnrollModal" tabindex="-1" aria-labelledby="courseEnrollModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <form id="courseEnrollForm" novalidate>
           <div class="modal-header">
-            <h2 class="modal-title h5 fw-bold">Đăng ký theo dõi học phần</h2>
+            <h2 class="modal-title h5 fw-bold" id="courseEnrollModalTitle">Đăng ký theo dõi học phần</h2>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
           </div>
           <div class="modal-body">

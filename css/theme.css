@@ -7,6 +7,7 @@
 
 :root,
 [data-bs-theme="light"] {
+  color-scheme: light;
   --cl-font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Bảng màu Light Mode (Mặc định) */
@@ -84,6 +85,7 @@
 }
 
 [data-bs-theme="dark"] {
+  color-scheme: dark;
   /* Bảng màu Soft Charcoal-Indigo Dark Mode */
   --cl-bg: #121620;
   --cl-card-bg: #191F2C;
@@ -155,6 +157,7 @@
 html {
   font-family: var(--cl-font-sans);
   font-size: 16px;
+  background-color: var(--cl-bg);
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
 }

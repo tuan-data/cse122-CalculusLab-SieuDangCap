@@ -91,6 +91,11 @@ export const AVATAR_INITIAL_COLORS = [
   { id: 'slate', name: 'Xám Kỹ Thuật', gradient: 'linear-gradient(135deg, #334155, #64748B)' }
 ];
 
+/**
+ * Lấy 2 chữ cái viết tắt từ họ tên người dùng để hiển thị Avatar mặc định.
+ * @param {string} [name='CL'] Họ và tên người dùng
+ * @returns {string}
+ */
 export function getInitials(name = 'CL') {
   const parts = String(name || 'CL').trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return 'CL';
@@ -126,6 +131,13 @@ export function uniquifyAvatarSvg(svgHtml) {
     .replace(/url\(#av-g(\d+)\)/g, `url(#av-g$1-${uid})`);
 }
 
+/**
+ * Kiểm tra một thông báo có thuộc phạm vi hiển thị của người dùng / vai trò hiện tại hay không.
+ * @param {object} n Bản ghi thông báo
+ * @param {object|null} user Người dùng hiện tại
+ * @param {string} role Vai trò hiện tại
+ * @returns {boolean}
+ */
 export function isNotificationForUser(n, user, role) {
   if (!n || n.status === 'archived') return false;
   if (n.userId != null && n.userId !== '') {
@@ -166,11 +178,19 @@ export function renderUserAvatar(user, options = {}) {
 }
 
 /* ---------- 2. ĐỒNG BỘ GIAO DIỆN SÁNG/TỐI & GÓI TÙY BIẾN XP (ZERO-FOUC) ---------- */
+/**
+ * Đọc chế độ giao diện Sáng/Tối đã lưu trong localStorage (mặc định 'light').
+ * @returns {'light'|'dark'}
+ */
 export function getSavedTheme() {
   const saved = localStorage.getItem(THEME_KEY);
   return saved === 'dark' ? 'dark' : 'light';
 }
 
+/**
+ * Áp dụng chế độ giao diện Sáng/Tối lên thẻ <html> và đồng bộ nút chuyển đổi trên Shell.
+ * @param {'light'|'dark'} theme Chế độ màu cần áp dụng
+ */
 export function applyTheme(theme) {
   const next = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-bs-theme', next);
@@ -190,6 +210,10 @@ export function applyTheme(theme) {
   window.dispatchEvent(new CustomEvent('calculuslab:theme-changed', { detail: { theme: next } }));
 }
 
+/**
+ * Chuyển đổi qua lại giữa chế độ Sáng (light) và Tối (dark).
+ * @returns {'light'|'dark'} Chế độ mới sau khi chuyển
+ */
 export function toggleTheme() {
   applyTheme(getSavedTheme() === 'dark' ? 'light' : 'dark');
 }
@@ -255,6 +279,9 @@ applyUserAppearance();
 let previewTimerId = null;
 let previewIntervalId = null;
 
+/**
+ * Hủy chế độ xem thử trực tiếp vật phẩm XP và khôi phục giao diện đang trang bị của người dùng.
+ */
 export function stopLiveRewardPreview() {
   clearTimeout(previewTimerId);
   clearInterval(previewIntervalId);
@@ -264,6 +291,11 @@ export function stopLiveRewardPreview() {
   refreshShellUserWidgets(session.user);
 }
 
+/**
+ * Kích hoạt chế độ xem thử trực tiếp vật phẩm XP (bảng màu, họa tiết, skin) trong thời gian ngắn.
+ * @param {object} reward Vật phẩm cần xem thử
+ * @param {number} [durationSec=5] Thời lượng xem thử tính bằng giây
+ */
 export function startLiveRewardPreview(reward, durationSec = 5) {
   stopLiveRewardPreview();
   const session = getCurrentSession();
@@ -340,6 +372,10 @@ export function launchFormulaConfetti(force = false) {
 }
 
 /* ---------- 4. CẬP NHẬT TRỰC TIẾP AVATAR, DANH HIỆU & XP TRÊN SHELL ---------- */
+/**
+ * Cập nhật đồng bộ ảnh đại diện, danh hiệu và số điểm XP trên Topbar/Sidebar mà không cần tải lại trang.
+ * @param {object|null} [customUser=null] Đối tượng người dùng mới nhất
+ */
 export function refreshShellUserWidgets(customUser = null) {
   const user = customUser || getCurrentSession().user;
   if (!user) return;
@@ -510,6 +546,10 @@ function buildBreadcrumbHtml(role, currentFile, pageTitle, root) {
   `;
 }
 
+/**
+ * Đếm lại số thông báo chưa đọc và cập nhật chấm đỏ trên biểu tượng chuông ở thanh Topbar.
+ * @returns {Promise<void>}
+ */
 export async function refreshTopbarUnreadBadge() {
   const btn = document.getElementById('clTopbarNotifBtn');
   if (!btn) return 0;
@@ -539,6 +579,9 @@ export async function refreshTopbarUnreadBadge() {
   return unreadCount;
 }
 
+/**
+ * Dựng thanh điều hướng và bố cục chuẩn cho các trang công khai của vai trò Khách.
+ */
 export function renderGuestLayout() {
   const root = getRootPrefix();
   const currentFile = window.location.pathname.split('/').pop() || 'index.html';
@@ -687,6 +730,11 @@ export function renderGuestLayout() {
   renderStaticPageMath();
 }
 
+/**
+ * Dựng Shared App Shell (Sidebar, Topbar, Breadcrumb, Offcanvas mobile) cho các trang nội bộ đã đăng nhập.
+ * @param {string} [pageTitle='Bảng điều khiển'] Tiêu đề trang hiển thị trên Breadcrumb
+ * @returns {Promise<object|null>}
+ */
 export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khiển') {
   const root = getRootPrefix();
   const session = getCurrentSession();
@@ -697,15 +745,8 @@ export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khi�
   const titleLabel = getUserTitleLabel(user.equippedTitle);
 
   const simState = (new URLSearchParams(window.location.search).get('state') || '').toLowerCase();
-  let unreadCount = 0;
-  if (simState !== 'empty' && simState !== 'error' && simState !== 'loading') {
-    try {
-      const notifications = await getCollection('notifications');
-      unreadCount = notifications.filter((n) => !n.isRead && isNotificationForUser(n, user, role)).length;
-    } catch {
-      unreadCount = 0;
-    }
-  }
+  const shouldLoadUnreadBadge = simState !== 'empty' && simState !== 'error' && simState !== 'loading';
+  const unreadCount = 0;
 
   const shellHost = document.getElementById('clAppShell');
   const mainTemplate = document.getElementById('clPageContent');
@@ -897,6 +938,10 @@ export async function renderAuthenticatedShell(pageTitle = 'Bảng điều khi�
   applyTheme(getSavedTheme());
   applyUserAppearance(user);
   renderStaticPageMath();
+
+  if (shouldLoadUnreadBadge) {
+    refreshTopbarUnreadBadge().catch(() => {});
+  }
 }
 
 function renderStaticPageMath() {

@@ -6,6 +6,8 @@
   <meta name="description" content="Luyện tập bài toán Giải tích tự luận điều khiển từng bước (Tiến/Lùi), trắc nghiệm phản xạ và nộp bài tập tuần." />
   <title>Luyện tập Lời giải từng bước — CalculusLab</title>
   <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
@@ -51,7 +53,7 @@
       <!-- Cột chính: Bài tập giải từng bước -->
       <div class="col-12 col-xl-7">
         <h2 class="h6 fw-bold mb-3"><i class="bi bi-diagram-3-fill text-primary me-1"></i>Bài tự luận Giải tích điều khiển từng bước</h2>
-        <div id="stepProblemHost"></div>
+        <div id="stepProblemHost" aria-live="polite"></div>
       </div>
 
       <!-- Cột phải: Câu hỏi phản xạ nhanh & Form nộp bài tập tuần cho Giảng viên -->
@@ -70,7 +72,7 @@
                 <label for="studentEssayInput" class="form-label small fw-medium mb-0">Trình bày các bước giải của bạn <span class="text-danger">*</span></label>
                 <span id="studentEssayCharCount" class="cl-caption text-secondary tabular-nums" aria-live="polite">0 / 15+ ký tự</span>
               </div>
-              <textarea id="studentEssayInput" class="form-control" rows="4" required minlength="15" placeholder="Nhập các bước đặt biến, đạo hàm hoặc thế cận tích phân..."></textarea>
+              <textarea id="studentEssayInput" class="form-control" rows="4" required minlength="15" aria-describedby="studentEssayDraftHint" placeholder="Nhập các bước đặt biến, đạo hàm hoặc thế cận tích phân..."></textarea>
               <div class="invalid-feedback" id="studentEssayFeedback">Vui lòng trình bày lời giải tự luận tối thiểu 15 ký tự.</div>
               <div class="cl-caption text-secondary mt-1" id="studentEssayDraftHint" aria-live="polite">Bản nháp bài tự luận được tự động lưu theo bài tập đã chọn.</div>
             </div>

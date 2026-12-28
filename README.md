@@ -45,7 +45,7 @@ Chi tiết đề cương xem tại [docs/project-proposal.md](docs/project-propo
 
 - **Kho mã nguồn GitHub:** https://github.com/tuan-data/cse122-CalculusLab-SieuDangCap
 - **Bảng Trello Kanban (5 cột):** https://trello.com/b/yuAPr5m4/calculuslabsieudangcap
-- **Thiết kế Figma UI/UX v3.0:** https://www.figma.com/design/6sSAhE6WbNBbkRespnJSHX/CalculusLab-%E2%80%94-Demo-UI-UX--CSE122-BTL-01-?node-id=138-2 *(lưu tại [design/figma-link.txt](design/figma-link.txt))*
+- **Thiết kế Figma UI/UX v3.0:** https://www.figma.com/design/6sSAhE6WbNBbkRespnJSHX/CalculusLab-%E2%80%94-Demo-UI-UX--CSE122-BTL-01-?node-id=8-4&t=p8CoOwrgdtLMoYiX-1 *(lưu tại [design/figma-link.txt](design/figma-link.txt))*
 - **Thư mục ảnh xuất Mockup:** `design/mockups/`
 - **Bộ tài liệu kỹ thuật & minh chứng:**
   - Đề cương & Luồng người dùng: [docs/project-proposal.md](docs/project-proposal.md)
@@ -53,6 +53,7 @@ Chi tiết đề cương xem tại [docs/project-proposal.md](docs/project-propo
   - Phân công nhóm: [docs/team-assignment.md](docs/team-assignment.md)
   - Minh chứng chuỗi Git – Trello – Video OBS: [docs/obs-evidence.md](docs/obs-evidence.md)
   - Báo cáo khai báo sử dụng AI: [docs/ai-usage-report.md](docs/ai-usage-report.md)
+  - Tài liệu kỹ thuật & vận hành bổ sung: [Kiến trúc Đồ thị](docs/graph-engine-guide.md) · [Lược đồ `db.json`](docs/data-schema.md) · [Ma trận RBAC](docs/rbac-matrix.md) · [Checklist QA](docs/qa-checklist.md) · [Hướng dẫn Khách/SV](docs/student-user-guide.md) · [Triển khai](docs/deployment-guide.md) · [Hệ thống Thiết kế](docs/design-system-reference.md) · [CHANGELOG](CHANGELOG.md) · [CONTRIBUTING](CONTRIBUTING.md) · [SECURITY](SECURITY.md)
 
 ---
 

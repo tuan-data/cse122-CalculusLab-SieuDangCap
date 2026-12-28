@@ -50,6 +50,10 @@ import {
 } from './modules/rewards.js';
 const GEMINI_SESSION_KEY = 'calculuslab_gemini_api_key_v30';
 
+/**
+ * Đọc khóa Gemini API tạm từ sessionStorage dùng cho trang Cài đặt.
+ * @returns {string}
+ */
 function getGeminiSessionKey() {
   try {
     return (sessionStorage.getItem(GEMINI_SESSION_KEY) || '').trim();
@@ -58,6 +62,11 @@ function getGeminiSessionKey() {
   }
 }
 
+/**
+ * Lưu khóa Gemini API tạm vào sessionStorage trong trang Cài đặt.
+ * @param {string} rawKey Chuỗi khóa API người dùng nhập
+ * @returns {boolean}
+ */
 function setGeminiSessionKey(rawKey) {
   const clean = String(rawKey || '').trim();
   if (!clean) {
@@ -87,6 +96,11 @@ function getMaskedGeminiKeyPreview() {
   return `${key.slice(0, 4)}••••••••${key.slice(-4)}`;
 }
 
+/**
+ * Thoát các ký tự HTML đặc biệt (&, <, >, ", ') để hiển thị văn bản người dùng an toàn.
+ * @param {string} str Chuỗi đầu vào
+ * @returns {string}
+ */
 export function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -96,6 +110,12 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+/**
+ * Định dạng chuỗi thời gian ISO sang chuẩn ngày Việt Nam (dd/mm/yyyy, tùy chọn kèm giờ:phút).
+ * @param {string} isoString Chuỗi thời gian ISO
+ * @param {boolean} [includeTime=false] Có hiển thị giờ:phút hay không
+ * @returns {string}
+ */
 export function formatDate(isoString, includeTime = false) {
   if (!isoString) return '—';
   const d = new Date(isoString);
@@ -106,6 +126,12 @@ export function formatDate(isoString, includeTime = false) {
   return d.toLocaleDateString('vi-VN', opts);
 }
 
+/**
+ * Định dạng điểm số học tập với số chữ số thập phân cố định (trả về '—' nếu chưa có điểm).
+ * @param {number|string|null} val Giá trị điểm số
+ * @param {number} [digits=1] Số chữ số sau dấu phẩy
+ * @returns {string}
+ */
 export function formatScore(val, digits = 1) {
   if (val === null || val === undefined || val === '') return 'Chờ chấm';
   const num = Number(val);
@@ -171,6 +197,11 @@ export function renderStatusBadge(status, customText = '') {
   return `<span class="cl-badge ${cfg.cls}"><i class="bi ${cfg.icon}"></i> ${escapeHtml(customText || cfg.text)}</span>`;
 }
 
+/**
+ * Sinh mã HTML cho trạng thái Loading Skeleton với số dòng tùy chỉnh.
+ * @param {number} [rows=3] Số dòng khung chờ cần dựng
+ * @returns {string}
+ */
 export function renderLoadingSkeleton(rows = 3) {
   let items = '';
   for (let i = 0; i < rows; i++) {
@@ -193,6 +224,11 @@ export function renderLoadingSkeleton(rows = 3) {
   `;
 }
 
+/**
+ * Sinh mã HTML cho trạng thái Empty State kèm biểu tượng, mô tả và nút hành động khôi phục bộ lọc.
+ * @param {object} [options] Cấu hình hiển thị Empty State
+ * @returns {string}
+ */
 export function renderEmptyState({
   icon = 'bi-inbox',
   title = 'Không tìm thấy dữ liệu phù hợp',
@@ -270,6 +306,11 @@ export function renderPaginationBar({ currentPage = 1, totalItems = 0, pageSize 
   `;
 }
 
+/**
+ * Gắn sự kiện click cho thanh phân trang và gọi callback khi người dùng đổi trang.
+ * @param {HTMLElement|null} containerEl Phần tử chứa thanh phân trang
+ * @param {(page: number) => void} onPageChange Callback nhận số trang mới
+ */
 export function bindPaginationEvents(containerEl, onPageChange) {
   if (!containerEl || typeof onPageChange !== 'function') return;
   containerEl.querySelectorAll('[data-cl-page]').forEach((btn) => {
@@ -386,7 +427,7 @@ function initLoginPage() {
             <span class="cl-badge ${acc.badgeClass}">${escapeHtml(acc.label)}</span>
             <i class="bi bi-arrow-right-circle text-primary"></i>
           </div>
-          <div class="fw-bold small">${escapeHtml(acc.fullName)}</div>
+          <div class="fw-bold small text-body">${escapeHtml(acc.fullName)}</div>
           <div class="text-secondary cl-caption">${escapeHtml(acc.email)}</div>
         </button>
       </div>

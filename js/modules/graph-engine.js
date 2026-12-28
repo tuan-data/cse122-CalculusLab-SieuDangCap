@@ -47,6 +47,12 @@ const OPERATOR_META = Object.assign(Object.create(null), {
   '^': { prec: 4, assoc: 'R', unary: false }
 });
 
+/**
+ * Tách chuỗi biểu thức toán học thành danh sách token chuẩn hóa (số, biến x, hàm, toán tử, ngoặc)
+ * và tự động chèn phép nhân ẩn (ví dụ: 2x, x(x+1), (x+1)sin(x)).
+ * @param {string} expr Biểu thức toán học đầu vào
+ * @returns {Array<{ type: string, value: string|number }>}
+ */
 function tokenizeMathExpression(expr) {
   const rawTokens = [];
   let i = 0;
@@ -164,6 +170,11 @@ function tokenizeMathExpression(expr) {
   return tokens;
 }
 
+/**
+ * Chuyển danh sách token trung tố (infix) sang ký pháp Ba Lan ngược (RPN) bằng thuật toán Shunting-Yard.
+ * @param {Array<{ type: string, value: string|number }>} tokens Danh sách token đã chuẩn hóa
+ * @returns {Array<{ type: string, value: string|number }>}
+ */
 function buildRpnFromTokens(tokens) {
   const output = [];
   const opStack = [];
@@ -281,6 +292,13 @@ function buildRpnFromTokens(tokens) {
   return output;
 }
 
+/**
+ * Tính giá trị biểu thức RPN tại tọa độ x mà không sử dụng eval/Function.
+ * @param {Array<{ type: string, value: string|number }>} rpn Danh sách token RPN
+ * @param {number} x Giá trị biến số x
+ * @param {boolean} [strictCheck=false] Ném lỗi nếu RPN không hợp lệ
+ * @returns {number}
+ */
 function evaluateRpn(rpn, x, strictCheck = false) {
   const stack = [];
 
@@ -556,7 +574,14 @@ export function expressionToLatex(rawExpr) {
  * thành hàm tính giá trị số f(x) an toàn bằng thuật toán Shunting-Yard + RPN (chặn tuyệt đối thực thi mã động)
  */
 export function compileMathExpression(rawExpr) {
-  const cleaned = String(rawExpr ?? '').trim();
+  const cleaned = String(rawExpr ?? '')
+    .trim()
+    .replace(/[−–—]/g, '-')
+    .replace(/[×·]/g, '*')
+    .replace(/÷/g, '/')
+    .replace(/π/g, 'pi')
+    .replace(/²/g, '^2')
+    .replace(/³/g, '^3');
   if (!cleaned) {
     throw new Error('Công thức hàm số không được để trống.');
   }
@@ -591,6 +616,7 @@ export function compileMathExpression(rawExpr) {
  * Tính đạo hàm số học f'(x₀) bằng sai phân trung tâm bậc cao
  */
 export function numericalDerivative(fn, x0) {
+  if (!Number.isFinite(x0)) return NaN;
   const h = 1e-5;
   const yPlus = fn(x0 + h);
   const yMinus = fn(x0 - h);
@@ -602,14 +628,18 @@ export function numericalDerivative(fn, x0) {
  * Tính tích phân xác định gần đúng chính xác cao bằng quy tắc Simpson 1/3
  */
 export function numericalIntegralSimpson(fn, a, b, steps = 300) {
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return NaN;
   if (a === b) return 0;
   const sign = b >= a ? 1 : -1;
   const start = Math.min(a, b);
   const end = Math.max(a, b);
-  const n = steps % 2 === 0 ? steps : steps + 1;
+  const safeSteps = Math.max(2, Math.round(Number(steps) || 300));
+  const n = safeSteps % 2 === 0 ? safeSteps : safeSteps + 1;
   const h = (end - start) / n;
 
-  let sum = (fn(start) || 0) + (fn(end) || 0);
+  const yStart = fn(start);
+  const yEnd = fn(end);
+  let sum = (Number.isFinite(yStart) ? yStart : 0) + (Number.isFinite(yEnd) ? yEnd : 0);
   for (let i = 1; i < n; i++) {
     const val = fn(start + i * h);
     if (Number.isFinite(val)) {
@@ -623,7 +653,10 @@ export function numericalIntegralSimpson(fn, a, b, steps = 300) {
  * Tính tổng Riemann n hình chữ nhật trên đoạn [a, b]
  */
 export function computeRiemannSum(fn, a, b, n = 10, method = 'midpoint') {
-  const count = Math.max(1, Math.min(200, Math.round(n)));
+  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    return { sum: 0, dx: 0, rects: [] };
+  }
+  const count = Math.max(1, Math.min(200, Math.round(Number(n) || 10)));
   const start = Math.min(a, b);
   const end = Math.max(a, b);
   const dx = (end - start) / count;
@@ -700,14 +733,29 @@ export class CalculusGraphEngine {
   }
 
   // Chuyển đổi hệ tọa độ Toán học (x, y) <-> Pixel trên Canvas (px, py)
+  /**
+   * Đổi hoành độ toán học x sang tọa độ pixel ngang trên Canvas.
+   * @param {number} x Hoành độ toán học
+   * @returns {number}
+   */
   mathToScreenX(x) {
     return this.width / 2 + this.state.offsetX + x * this.state.scale;
   }
 
+  /**
+   * Đổi tung độ toán học y sang tọa độ pixel dọc trên Canvas (trục y đảo chiều).
+   * @param {number} y Tung độ toán học
+   * @returns {number}
+   */
   mathToScreenY(y) {
     return this.height / 2 + this.state.offsetY - y * this.state.scale;
   }
 
+  /**
+   * Đổi tọa độ pixel ngang trên Canvas về hoành độ toán học x.
+   * @param {number} px Tọa độ pixel theo trục X
+   * @returns {number}
+   */
   screenToMathX(px) {
     return (px - this.width / 2 - this.state.offsetX) / this.state.scale;
   }
@@ -731,14 +779,24 @@ export class CalculusGraphEngine {
     };
   }
 
+  /**
+   * Cập nhật biểu thức hàm số y = f(x) và biên dịch lại qua bộ Shunting-Yard.
+   * @param {string} expr Chuỗi biểu thức toán học mới
+   * @returns {void}
+   */
   setExpression(expr) {
     const compiled = compileMathExpression(expr);
+    this.stopAnimation();
     this.state.expression = expr;
     this.state.surface3d = null;
     this.fn = compiled;
     this.render();
   }
 
+  /**
+   * Chuyển đổi giữa chế độ đồ thị 2D và chế độ mặt cong 3D Wireframe.
+   * @param {string|null} [surfaceMode=null] Chế độ mặt 3D ('saddle' | 'sombrero' | null)
+   */
   setSurface3D(surfaceMode = null) {
     this.stopAnimation();
     this.state.surface3d = surfaceMode || null;
@@ -834,7 +892,12 @@ export class CalculusGraphEngine {
     this.render();
   }
 
+  /**
+   * Phóng to hoặc thu nhỏ tỷ lệ hiển thị hệ trục tọa độ theo hệ số cho trước.
+   * @param {number} factor Hệ số zoom (>1 phóng to, <1 thu nhỏ)
+   */
   zoom(factor) {
+    if (!Number.isFinite(factor) || factor <= 0) return;
     if (this.state.surface3d) {
       this.state.zoom3d = Math.max(0.55, Math.min(2.3, this.state.zoom3d * factor));
       this.render();
@@ -844,6 +907,9 @@ export class CalculusGraphEngine {
     this.render();
   }
 
+  /**
+   * Khôi phục góc nhìn, tỷ lệ zoom và tâm hệ trục về trạng thái mặc định ban đầu.
+   */
   resetView() {
     if (this.state.surface3d) {
       this.state.yaw = -0.68;
@@ -872,7 +938,8 @@ export class CalculusGraphEngine {
 
   bindEvents() {
     this.canvas.style.touchAction = 'none';
-    window.addEventListener('resize', () => this.resize());
+    this._onWindowResize = () => this.resize();
+    window.addEventListener('resize', this._onWindowResize);
 
     let pinchStartDist = 0;
 
@@ -989,12 +1056,32 @@ export class CalculusGraphEngine {
   }
 
   observeTheme() {
-    const observer = new MutationObserver(() => this.render());
-    observer.observe(document.documentElement, {
+    this._themeObserver = new MutationObserver(() => this.render());
+    this._themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-bs-theme', 'data-accent', 'data-card-skin', 'data-bg-pattern']
     });
-    window.addEventListener('calculuslab:theme-changed', () => this.render());
+    this._onThemeChanged = () => this.render();
+    window.addEventListener('calculuslab:theme-changed', this._onThemeChanged);
+  }
+
+  /**
+   * Hủy vòng lặp animation, MutationObserver và sự kiện window khi tháo dỡ đồ thị.
+   */
+  destroy() {
+    this.stopAnimation();
+    if (this._themeObserver) {
+      this._themeObserver.disconnect();
+      this._themeObserver = null;
+    }
+    if (this._onWindowResize) {
+      window.removeEventListener('resize', this._onWindowResize);
+      this._onWindowResize = null;
+    }
+    if (this._onThemeChanged) {
+      window.removeEventListener('calculuslab:theme-changed', this._onThemeChanged);
+      this._onThemeChanged = null;
+    }
   }
 
   updateTooltip(px) {
@@ -1018,8 +1105,10 @@ export class CalculusGraphEngine {
     } else {
       this.tooltipEl.textContent = `(x = ${x.toFixed(2)}, f(x) = ${y.toFixed(3)})`;
     }
-    const clampedLeft = Math.min(this.width - 210, Math.max(8, px + 12));
-    const clampedTop = Math.min(this.height - 36, Math.max(8, py - 34));
+    const maxLeft = Math.max(8, this.width - 210);
+    const maxTop = Math.max(8, this.height - 36);
+    const clampedLeft = Math.max(8, Math.min(maxLeft, px + 12));
+    const clampedTop = Math.max(8, Math.min(maxTop, py - 34));
     this.tooltipEl.style.left = `${clampedLeft}px`;
     this.tooltipEl.style.top = `${clampedTop}px`;
   }
@@ -1028,6 +1117,9 @@ export class CalculusGraphEngine {
     return this.render();
   }
 
+  /**
+   * Vẽ toàn bộ khung hình Canvas: lưới tọa độ, tổng Riemann, đường cong f(x), đạo hàm và tiếp tuyến.
+   */
   render() {
     if (!this.ctx || !this.width) return;
     const ctx = this.ctx;
@@ -1111,6 +1203,11 @@ export class CalculusGraphEngine {
     }
   }
 
+  /**
+   * Vẽ lưới tọa độ nền, trục Ox/Oy và nhãn chia độ theo tỷ lệ zoom hiện tại.
+   * @param {CanvasRenderingContext2D} ctx Ngữ cảnh vẽ 2D của Canvas
+   * @param {object} pal Bảng màu hiện tại theo Light/Dark Mode
+   */
   drawGridAndAxes(ctx, pal) {
     const stepUnit = this.state.scale >= 90 ? 0.5 : this.state.scale < 30 ? 2 : 1;
     const xMin = Math.floor(this.screenToMathX(0) / stepUnit) * stepUnit;
@@ -1164,6 +1261,12 @@ export class CalculusGraphEngine {
     ctx.stroke();
   }
 
+  /**
+   * Vẽ các hình chữ nhật minh họa tổng Riemann trên đoạn tích phân [a, b].
+   * @param {CanvasRenderingContext2D} ctx Ngữ cảnh vẽ 2D của Canvas
+   * @param {object} pal Bảng màu hiện tại theo Light/Dark Mode
+   * @param {Array<{ x: number, width: number, height: number }>} rects Danh sách hình chữ nhật Riemann
+   */
   drawRiemannRects(ctx, pal, rects) {
     const zeroY = this.mathToScreenY(0);
     ctx.fillStyle = pal.riemannFill;
@@ -1181,6 +1284,11 @@ export class CalculusGraphEngine {
     }
   }
 
+  /**
+   * Vẽ đường cong hàm số chính y = f(x) kèm xử lý điểm gián đoạn tiệm cận đứng.
+   * @param {CanvasRenderingContext2D} ctx Ngữ cảnh vẽ 2D của Canvas
+   * @param {object} pal Bảng màu hiện tại theo Light/Dark Mode
+   */
   drawFunctionCurve(ctx, pal) {
     ctx.strokeStyle = pal.curve;
     ctx.lineWidth = 2.8;
@@ -1212,6 +1320,11 @@ export class CalculusGraphEngine {
     ctx.stroke();
   }
 
+  /**
+   * Vẽ đường cong đạo hàm y = f'(x) hoặc tiếp tuyến/cát tuyến tại điểm x0.
+   * @param {CanvasRenderingContext2D} ctx Ngữ cảnh vẽ 2D của Canvas
+   * @param {object} pal Bảng màu hiện tại theo Light/Dark Mode
+   */
   drawDerivativeCurve(ctx, pal) {
     ctx.save();
     ctx.strokeStyle = pal.derivative;
@@ -1457,10 +1570,12 @@ export class CalculusGraphEngine {
   }
 
   drawLineThroughPoint(ctx, x0, y0, slope, color, dash = [], width = 2) {
+    if (!Number.isFinite(x0) || !Number.isFinite(y0) || !Number.isFinite(slope)) return;
     const xLeft = this.screenToMathX(0);
     const xRight = this.screenToMathX(this.width);
     const yLeft = y0 + slope * (xLeft - x0);
     const yRight = y0 + slope * (xRight - x0);
+    if (!Number.isFinite(yLeft) || !Number.isFinite(yRight)) return;
 
     ctx.save();
     ctx.strokeStyle = color;
@@ -1473,6 +1588,15 @@ export class CalculusGraphEngine {
     ctx.restore();
   }
 
+  /**
+   * Vẽ một điểm nổi bật trên đồ thị kèm nhãn tọa độ tùy chọn.
+   * @param {CanvasRenderingContext2D} ctx Ngữ cảnh vẽ 2D của Canvas
+   * @param {number} x Hoành độ toán học
+   * @param {number} y Tung độ toán học
+   * @param {string} color Màu tô điểm
+   * @param {number} [radius=5] Bán kính điểm (px)
+   * @param {string} [label=''] Nhãn văn bản hiển thị cạnh điểm
+   */
   drawPoint(ctx, x, y, color, radius = 5, label = '') {
     const px = this.mathToScreenX(x);
     const py = this.mathToScreenY(y);
