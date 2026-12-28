@@ -3,11 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Quản lý tài khoản, phê duyệt Giảng viên, phân quyền RBAC và vô hiệu hóa mềm trên CalculusLab." />
   <title>Quản lý Tài khoản &amp; Phân quyền — CalculusLab</title>
   <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <script>
+    try {
+      const d = document.documentElement, t = localStorage.getItem('calculuslab_theme_v30'), a = JSON.parse(localStorage.getItem('calculuslab_appearance_v30') || '{}');
+      if (t === 'dark' || t === 'light') d.setAttribute('data-bs-theme', t);
+      const tm = { 'theme-teal': 'teal', 'theme-emerald': 'emerald', 'theme-rose': 'rose', 'theme-violet': 'violet' }, pm = { 'pattern-math-grid': 'math-grid', 'pattern-dot-grid': 'dot-grid' };
+      if (tm[a.equippedTheme]) d.setAttribute('data-accent', tm[a.equippedTheme]);
+      if (pm[a.equippedPattern]) d.setAttribute('data-bg-pattern', pm[a.equippedPattern]); if (a.equippedSkin === 'skin-glass') d.setAttribute('data-card-skin', 'glass');
+    } catch {}
+  </script>
   <link rel="stylesheet" href="../css/theme.css" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
@@ -33,8 +43,8 @@
 
     <div class="cl-card p-3 mb-4">
       <div class="row g-2">
-        <div class="col-12 col-md-5">
-          <input type="search" id="userSearchInput" class="form-control form-control-sm" placeholder="Tìm theo họ tên, email (@tlu.edu.vn) hoặc mã SV/GV..." />
+        <div class="col-12 col-md-4">
+          <input type="search" id="userSearchInput" class="form-control form-control-sm" placeholder="Tìm theo họ tên, email (@tlu.edu.vn) hoặc mã SV/GV..." aria-label="Tìm kiếm tài khoản hệ thống" />
         </div>
         <div class="col-6 col-md-3">
           <select id="userRoleFilter" class="form-select form-select-sm" aria-label="Lọc theo vai trò">
@@ -44,13 +54,21 @@
             <option value="admin">Quản trị viên</option>
           </select>
         </div>
-        <div class="col-6 col-md-4">
+        <div class="col-6 col-md-3">
           <select id="userStatusFilter" class="form-select form-select-sm" aria-label="Lọc theo trạng thái">
             <option value="ALL">Tất cả trạng thái</option>
             <option value="active">Đang hoạt động</option>
             <option value="pending">Đang chờ duyệt (Giảng viên)</option>
             <option value="disabled">Vô hiệu hóa mềm</option>
             <option value="rejected">Đã từ chối</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-2">
+          <select id="userSortSelect" class="form-select form-select-sm" aria-label="Sắp xếp tài khoản">
+            <option value="newest">Mới nhất</option>
+            <option value="name_asc">Tên A → Z</option>
+            <option value="name_desc">Tên Z → A</option>
+            <option value="xp_desc">XP cao → thấp</option>
           </select>
         </div>
       </div>
@@ -62,19 +80,21 @@
     <div class="modal fade" id="createUserModal" tabindex="-1" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-          <form id="adminCreateUserForm">
+          <form id="adminCreateUserForm" novalidate>
             <div class="modal-header">
-              <h5 class="modal-title fw-bold">Cấp tài khoản hệ thống mới</h5>
+              <h2 class="modal-title h5 fw-bold">Cấp tài khoản hệ thống mới</h2>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
             </div>
             <div class="modal-body">
               <div class="mb-3">
                 <label for="newUserName" class="form-label small fw-medium">Họ và tên <span class="text-danger">*</span></label>
                 <input type="text" id="newUserName" class="form-control" required placeholder="VD: Trần Minh Đức" />
+                <div class="invalid-feedback">Vui lòng nhập họ và tên tối thiểu 3 ký tự.</div>
               </div>
               <div class="mb-3">
                 <label for="newUserEmail" class="form-label small fw-medium">Email trường <span class="text-danger">*</span></label>
                 <input type="email" id="newUserEmail" class="form-control" required placeholder="241099@e.tlu.edu.vn" />
+                <div class="invalid-feedback" id="newUserEmailFeedback">Vui lòng nhập Email trường hợp lệ.</div>
               </div>
               <div class="row g-2">
                 <div class="col-6">

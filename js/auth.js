@@ -72,6 +72,97 @@ export const DEMO_ACCOUNTS = [
   }
 ];
 
+export const ROLE_ALLOWED_PAGES = {
+  student: new Set([
+    'student-dashboard.html',
+    'lesson-view.html',
+    'practice.html',
+    'exam-taking.html',
+    'my-progress.html',
+    'flashcards.html',
+    'xp-shop.html',
+    'courses.html',
+    'gallery.html',
+    'profile.html',
+    'settings.html',
+    'notifications.html'
+  ]),
+  lecturer: new Set([
+    'teacher-dashboard.html',
+    'lesson-editor.html',
+    'assignment-manager.html',
+    'grading.html',
+    'class-stats.html',
+    'question-bank.html',
+    'xp-shop.html',
+    'courses.html',
+    'gallery.html',
+    'profile.html',
+    'settings.html',
+    'notifications.html'
+  ]),
+  admin: new Set([
+    'admin-dashboard.html',
+    'admin-users.html',
+    'admin-courses.html',
+    'xp-shop.html',
+    'courses.html',
+    'gallery.html',
+    'profile.html',
+    'settings.html',
+    'notifications.html'
+  ]),
+  guest: new Set(['index.html', 'courses.html', 'gallery.html', 'login.html', 'register.html', 'forgot-password.html'])
+};
+
+export function isPageAllowedForRole(fileName, role) {
+  const cleanFile = String(fileName || '')
+    .split('?')[0]
+    .split('#')[0]
+    .split('/')
+    .pop();
+  if (!cleanFile) return false;
+  if (cleanFile === 'index.html') return true;
+  const allowed = ROLE_ALLOWED_PAGES[role];
+  return Boolean(allowed && allowed.has(cleanFile));
+}
+
+export function resolveSafeNextPath(rawNext, role) {
+  if (!rawNext || typeof rawNext !== 'string') {
+    return getRoleHomePath(role);
+  }
+  const trimmed = rawNext.trim();
+  if (
+    !trimmed ||
+    trimmed.includes('..') ||
+    trimmed.includes('\\') ||
+    /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) ||
+    trimmed.startsWith('//')
+  ) {
+    return getRoleHomePath(role);
+  }
+
+  const [pathAndQuery, hashPart] = trimmed.split('#');
+  const [rawPath, queryPart] = pathAndQuery.split('?');
+  const fileName = rawPath.replace(/^\/+/, '').replace(/^pages\//, '');
+  if (!/^[a-z0-9-]+\.html$/i.test(fileName)) {
+    return getRoleHomePath(role);
+  }
+  if (['login.html', 'register.html', 'forgot-password.html', '403.html', '404.html'].includes(fileName.toLowerCase())) {
+    return getRoleHomePath(role);
+  }
+  if (!isPageAllowedForRole(fileName, role)) {
+    return getRoleHomePath(role);
+  }
+
+  const root = getRootPrefix();
+  const suffix = `${queryPart ? `?${queryPart}` : ''}${hashPart ? `#${hashPart}` : ''}`;
+  if (fileName.toLowerCase() === 'index.html') {
+    return `${root}/index.html${suffix}`;
+  }
+  return `${root}/pages/${fileName}${suffix}`;
+}
+
 export function getRoleHomePath(role) {
   const root = getRootPrefix();
   switch (role) {
@@ -127,10 +218,17 @@ export async function syncSessionUser() {
   const session = getCurrentSession();
   if (!session.isAuthenticated || !session.user) return session;
 
+  // Giữ nguyên phiên khi đang giả lập trạng thái UI (?state=empty/loading/error)
+  // để tránh bị đăng xuất nhầm khi ?state=empty trả về mảng users rỗng
+  const simState = (new URLSearchParams(window.location.search).get('state') || '').toLowerCase();
+  if (simState === 'empty' || simState === 'error' || simState === 'loading') {
+    return session;
+  }
+
   try {
     const users = await getCollection('users');
     const fresh = users.find((u) => Number(u.id) === Number(session.user.id) || u.email === session.user.email);
-    if (!fresh || fresh.status === 'disabled') {
+    if (!fresh || fresh.status !== 'active') {
       logout(false);
       return { isAuthenticated: false, role: 'guest', user: null, disabledBlocked: true };
     }
@@ -285,9 +383,10 @@ export async function enforceRole(allowedRoles = []) {
   const session = await syncSessionUser();
   const root = getRootPrefix();
   const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  const nextTarget = `${currentFile}${window.location.search || ''}`;
 
   if (!session.isAuthenticated) {
-    window.location.replace(`${root}/pages/login.html?next=${encodeURIComponent(currentFile)}`);
+    window.location.replace(`${root}/pages/login.html?next=${encodeURIComponent(nextTarget)}`);
     return null;
   }
 
@@ -302,32 +401,33 @@ export async function enforceRole(allowedRoles = []) {
 /**
  * Đếm và kiểm tra giới hạn 3 lượt tương tác thử dành cho Khách chưa đăng nhập
  */
-export function getGuestTrialInfo() {
+export function getGuestTrialInfo(customLimit = GUEST_TRIAL_LIMIT) {
+  const limit = Number.isFinite(Number(customLimit)) && Number(customLimit) > 0 ? Number(customLimit) : GUEST_TRIAL_LIMIT;
   const session = getCurrentSession();
   if (session.isAuthenticated) {
-    return { isGuest: false, used: 0, remaining: Infinity, limit: GUEST_TRIAL_LIMIT };
+    return { isGuest: false, used: 0, remaining: Infinity, limit };
   }
   const used = Number(localStorage.getItem(GUEST_TRIAL_KEY) || 0);
   return {
     isGuest: true,
     used,
-    remaining: Math.max(0, GUEST_TRIAL_LIMIT - used),
-    limit: GUEST_TRIAL_LIMIT
+    remaining: Math.max(0, limit - used),
+    limit
   };
 }
 
-export function consumeGuestTrial() {
-  const info = getGuestTrialInfo();
-  if (!info.isGuest) return { allowed: true, remaining: Infinity, limit: GUEST_TRIAL_LIMIT };
-  if (info.used >= GUEST_TRIAL_LIMIT) {
-    return { allowed: false, remaining: 0, limit: GUEST_TRIAL_LIMIT };
+export function consumeGuestTrial(customLimit = GUEST_TRIAL_LIMIT) {
+  const info = getGuestTrialInfo(customLimit);
+  if (!info.isGuest) return { allowed: true, remaining: Infinity, limit: info.limit };
+  if (info.used >= info.limit) {
+    return { allowed: false, remaining: 0, limit: info.limit };
   }
   const nextUsed = info.used + 1;
   localStorage.setItem(GUEST_TRIAL_KEY, String(nextUsed));
   return {
     allowed: true,
     used: nextUsed,
-    remaining: Math.max(0, GUEST_TRIAL_LIMIT - nextUsed),
-    limit: GUEST_TRIAL_LIMIT
+    remaining: Math.max(0, info.limit - nextUsed),
+    limit: info.limit
   };
 }
