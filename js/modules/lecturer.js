@@ -687,16 +687,25 @@ async function initLessonEditor(session) {
     }
     const syncChapters = () => {
       const cId = Number(courseSel.value || 1);
-      const list = chapters.filter((ch) => Number(ch.courseId) === cId);
-      chapSel.innerHTML = list.map((ch) => `<option value="${ch.id}">${escapeHtml(ch.title)}</option>`).join('');
+      const list = chapters.filter((ch) => Number(ch.courseId) === cId && ch.status !== 'archived');
+      if (list.length === 0) {
+        chapSel.innerHTML = '<option value="">(Học phần chưa có chương hoạt động)</option>';
+      } else {
+        chapSel.innerHTML = list.map((ch) => `<option value="${ch.id}">${escapeHtml(ch.title)}</option>`).join('');
+      }
     };
     if (courseSel) courseSel.onchange = syncChapters;
     syncChapters();
   }
 
   function renderTable() {
-    if (lessons.length === 0) {
-      tableHost.innerHTML = renderEmptyState({ title: 'Chưa có bài giảng nào' });
+    const statusFilterVal = document.getElementById('lessonStatusFilter')?.value || 'ALL';
+    const filteredLessons = lessons.filter((l) => statusFilterVal === 'ALL' || l.status === statusFilterVal);
+
+    if (filteredLessons.length === 0) {
+      tableHost.innerHTML = renderEmptyState({
+        title: lessons.length === 0 ? 'Chưa có bài giảng nào' : 'Không có bài giảng nào khớp trạng thái đang chọn'
+      });
       return;
     }
 
@@ -707,7 +716,7 @@ async function initLessonEditor(session) {
             <tr><th>Tiêu đề bài giảng</th><th>Hàm đồ thị f(x)</th><th class="num">Thời lượng</th><th>Trạng thái kiểm duyệt</th><th>Thao tác</th></tr>
           </thead>
           <tbody>
-            ${lessons
+            ${filteredLessons
               .map(
                 (l) => `
                 <tr>
@@ -843,6 +852,7 @@ async function initLessonEditor(session) {
   document.getElementById('edFormula')?.addEventListener('input', updateLivePreview);
   document.getElementById('edLatex')?.addEventListener('input', updateLivePreview);
   document.getElementById('edTheory')?.addEventListener('input', updateLivePreview);
+  document.getElementById('lessonStatusFilter')?.addEventListener('change', renderTable);
   document.getElementById('resetLessonEditorBtn')?.addEventListener('click', () => {
     form.reset();
     document.getElementById('edLessonId').value = '';
