@@ -982,7 +982,10 @@ async function initAssignmentManager(session) {
         }
       }
 
-      assignHost.innerHTML = `
+      assignHost.innerHTML =
+        assignments.length === 0
+          ? renderEmptyState({ title: 'Chưa có bài tập tuần nào được phát hành' })
+          : `
         <div class="table-responsive">
           <table class="table cl-table">
             <thead><tr><th>Tiêu đề bài tập</th><th>Hạn nộp</th><th class="num">Thang điểm</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
@@ -1011,7 +1014,10 @@ async function initAssignmentManager(session) {
         </div>
       `;
 
-      examHost.innerHTML = `
+      examHost.innerHTML =
+        exams.length === 0
+          ? renderEmptyState({ title: 'Chưa có đề kiểm tra nào trong phòng thi ảo' })
+          : `
         <div class="table-responsive">
           <table class="table cl-table">
             <thead><tr><th>Mã đề</th><th>Tên kỳ kiểm tra</th><th class="num">Thời gian</th><th class="num">Giới hạn tab</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
@@ -1043,6 +1049,8 @@ async function initAssignmentManager(session) {
 
       assignHost.querySelectorAll('[data-close-assign]').forEach((btn) => {
         btn.onclick = async () => {
+          const targetId = Number(btn.dataset.closeAssign);
+          const target = assignments.find((a) => Number(a.id) === targetId);
           const { confirmed } = await confirmAction({
             title: 'Đóng nhận bài tập',
             message: 'Sinh viên sẽ không thể nộp bổ sung sau khi bài tập chuyển sang Đã đóng. Tiếp tục?',
@@ -1050,14 +1058,28 @@ async function initAssignmentManager(session) {
             variant: 'danger'
           });
           if (!confirmed) return;
-          await softChangeStatus('assignments', Number(btn.dataset.closeAssign), 'closed');
+          await softChangeStatus('assignments', targetId, 'closed');
+          await logAudit({
+            actorName: session.user.fullName,
+            actorRole: 'lecturer',
+            action: 'Đóng bài tập tuần',
+            target: target?.title || `#${targetId}`
+          });
           showToast('Đã đóng bài tập thành công.', 'info');
           renderAll();
         };
       });
       assignHost.querySelectorAll('[data-open-assign]').forEach((btn) => {
         btn.onclick = async () => {
-          await softChangeStatus('assignments', Number(btn.dataset.openAssign), 'active');
+          const targetId = Number(btn.dataset.openAssign);
+          const target = assignments.find((a) => Number(a.id) === targetId);
+          await softChangeStatus('assignments', targetId, 'active');
+          await logAudit({
+            actorName: session.user.fullName,
+            actorRole: 'lecturer',
+            action: 'Mở lại bài tập tuần',
+            target: target?.title || `#${targetId}`
+          });
           showToast('Đã mở lại bài tập cho Sinh viên.', 'success');
           renderAll();
         };
@@ -1065,6 +1087,8 @@ async function initAssignmentManager(session) {
 
       examHost.querySelectorAll('[data-cancel-exam]').forEach((btn) => {
         btn.onclick = async () => {
+          const targetId = Number(btn.dataset.cancelExam);
+          const target = exams.find((ex) => Number(ex.id) === targetId);
           const { confirmed } = await confirmAction({
             title: 'Hủy / Đóng đề kiểm tra',
             message: 'Chuyển đề thi này sang trạng thái Đã hủy (bảo toàn lịch sử điểm cũ)?',
@@ -1072,33 +1096,72 @@ async function initAssignmentManager(session) {
             variant: 'danger'
           });
           if (!confirmed) return;
-          await softChangeStatus('exams', Number(btn.dataset.cancelExam), 'cancelled');
+          await softChangeStatus('exams', targetId, 'cancelled');
+          await logAudit({
+            actorName: session.user.fullName,
+            actorRole: 'lecturer',
+            action: 'Hủy / đóng đề kiểm tra',
+            target: target?.title || `#${targetId}`
+          });
           showToast('Đã chuyển đề kiểm tra sang trạng thái Đã hủy.', 'info');
           renderAll();
         };
       });
       examHost.querySelectorAll('[data-activate-exam]').forEach((btn) => {
         btn.onclick = async () => {
-          await softChangeStatus('exams', Number(btn.dataset.activateExam), 'active');
+          const targetId = Number(btn.dataset.activateExam);
+          const target = exams.find((ex) => Number(ex.id) === targetId);
+          await softChangeStatus('exams', targetId, 'active');
+          await logAudit({
+            actorName: session.user.fullName,
+            actorRole: 'lecturer',
+            action: 'Kích hoạt đề kiểm tra',
+            target: target?.title || `#${targetId}`
+          });
           showToast('Đã kích hoạt đề kiểm tra trong Phòng thi ảo!', 'success');
           renderAll();
         };
       });
 
       const qCheckHost = document.getElementById('assessmentQuestionChecklist');
+      const countBadge = document.getElementById('asPickedCountBadge');
+      const toggleAllBtn = document.getElementById('asToggleAllQuestionsBtn');
+      const syncPickedCount = () => {
+        if (!qCheckHost) return;
+        const allBoxes = Array.from(qCheckHost.querySelectorAll('input[name="picked_q"]'));
+        const checkedCount = allBoxes.filter((b) => b.checked).length;
+        if (countBadge) countBadge.textContent = `${checkedCount}/${allBoxes.length} đã chọn`;
+        if (toggleAllBtn) {
+          toggleAllBtn.textContent = checkedCount === allBoxes.length && allBoxes.length > 0 ? 'Bỏ chọn tất cả' : 'Chọn tất cả';
+        }
+      };
+
       if (qCheckHost && !qCheckHost.dataset.loaded) {
         qCheckHost.dataset.loaded = '1';
-        qCheckHost.innerHTML = questions
-          .filter((q) => q.status !== 'archived')
-          .map(
-            (q) => `
-            <label class="d-flex align-items-center gap-2 small py-1">
-              <input type="checkbox" class="form-check-input m-0" name="picked_q" value="${q.id}" checked />
-              <span>[${q.type === 'mcq' ? 'Trắc nghiệm' : 'Từng bước'}] ${escapeHtml(q.topic)} — ${escapeHtml(q.difficulty)}</span>
-            </label>
-          `
-          )
-          .join('');
+        const activeQuestions = questions.filter((q) => q.status !== 'archived');
+        qCheckHost.innerHTML =
+          activeQuestions.length === 0
+            ? '<div class="text-secondary small">Chưa có câu hỏi hoạt động trong ngân hàng đề.</div>'
+            : activeQuestions
+                .map(
+                  (q) => `
+                  <label class="d-flex align-items-center gap-2 small py-1">
+                    <input type="checkbox" class="form-check-input m-0" name="picked_q" value="${q.id}" checked />
+                    <span>[${q.type === 'mcq' ? 'Trắc nghiệm' : 'Từng bước'}] ${escapeHtml(q.topic)} — ${escapeHtml(q.difficulty)}</span>
+                  </label>
+                `
+                )
+                .join('');
+        qCheckHost.addEventListener('change', syncPickedCount);
+        toggleAllBtn?.addEventListener('click', () => {
+          const allBoxes = Array.from(qCheckHost.querySelectorAll('input[name="picked_q"]'));
+          const shouldCheck = allBoxes.some((b) => !b.checked);
+          allBoxes.forEach((b) => {
+            b.checked = shouldCheck;
+          });
+          syncPickedCount();
+        });
+        syncPickedCount();
       }
     } catch (err) {
       assignHost.innerHTML = renderErrorState({ message: err.message });
