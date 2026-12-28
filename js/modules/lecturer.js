@@ -517,9 +517,32 @@ async function initLessonEditor(session) {
   const form = document.getElementById('lessonEditorForm');
   const canvas = document.getElementById('editorPreviewCanvas');
   const latexPreview = document.getElementById('editorLatexPreview');
+  const theoryPreview = document.getElementById('editorTheoryPreview');
+  const modeBadge = document.getElementById('edFormModeBadge');
+  const submitBtn = document.getElementById('edSubmitBtn');
   const formulaInlineRender = document.getElementById('edFormulaInlineRender');
   const latexInlineRender = document.getElementById('edLatexInlineRender');
   if (!tableHost || !form) return;
+
+  function setFormEditMode(lessonObj) {
+    if (lessonObj) {
+      if (modeBadge) {
+        modeBadge.className = 'cl-badge cl-badge-accent';
+        modeBadge.textContent = `Đang sửa bài #${lessonObj.id}`;
+      }
+      if (submitBtn) {
+        submitBtn.innerHTML = '<i class="bi bi-check2-circle"></i> Cập nhật bài giảng';
+      }
+    } else {
+      if (modeBadge) {
+        modeBadge.className = 'cl-badge cl-badge-primary';
+        modeBadge.textContent = 'Chế độ tạo mới';
+      }
+      if (submitBtn) {
+        submitBtn.innerHTML = '<i class="bi bi-save2-fill"></i> Lưu bài giảng';
+      }
+    }
+  }
 
   function bindVisualMathField({
     inputId,
@@ -733,6 +756,7 @@ async function initLessonEditor(session) {
         document.getElementById('edLatex').value = l.keyFormulaLatex || '';
         document.getElementById('edTheory').value = l.theoryHtml || '';
         document.getElementById('edSubmitMode').value = l.status === 'completed' ? 'completed' : 'pending';
+        setFormEditMode(l);
         formulaFieldCtrl.setEditMode(false);
         latexFieldCtrl.setEditMode(false);
         form.scrollIntoView({ behavior: 'smooth' });
@@ -805,13 +829,24 @@ async function initLessonEditor(session) {
       latexPreview.setAttribute('data-display', 'true');
       renderMath(latexPreview.parentElement);
     }
+    if (theoryPreview) {
+      const theoryVal = document.getElementById('edTheory')?.value.trim() || '';
+      if (theoryVal) {
+        theoryPreview.textContent = theoryVal;
+        renderMath(theoryPreview);
+      } else {
+        theoryPreview.innerHTML = '<span class="text-secondary">Nhập nội dung lý thuyết (hỗ trợ $...$) để xem trước trực tiếp...</span>';
+      }
+    }
   }
 
   document.getElementById('edFormula')?.addEventListener('input', updateLivePreview);
   document.getElementById('edLatex')?.addEventListener('input', updateLivePreview);
+  document.getElementById('edTheory')?.addEventListener('input', updateLivePreview);
   document.getElementById('resetLessonEditorBtn')?.addEventListener('click', () => {
     form.reset();
     document.getElementById('edLessonId').value = '';
+    setFormEditMode(null);
     formulaFieldCtrl.setEditMode(false);
     latexFieldCtrl.setEditMode(false);
   });
@@ -878,6 +913,7 @@ async function initLessonEditor(session) {
 
     form.reset();
     document.getElementById('edLessonId').value = '';
+    setFormEditMode(null);
     formulaFieldCtrl.setEditMode(false);
     latexFieldCtrl.setEditMode(false);
     reloadData();
