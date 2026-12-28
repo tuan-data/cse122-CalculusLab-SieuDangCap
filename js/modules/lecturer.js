@@ -1094,6 +1094,19 @@ async function initGradingPage(session) {
   let submissions = [];
   let users = [];
   let selectedSub = null;
+  const queryStudentId = Number(new URLSearchParams(window.location.search).get('studentId') || 0);
+  let deepLinkApplied = false;
+
+  function clearSelectedSubmission() {
+    selectedSub = null;
+    document.getElementById('gradeSubId').value = '';
+    document.getElementById('gradeStudentInfo').textContent = 'Không có bài nộp nào được chọn';
+    document.getElementById('gradeTargetTitle').textContent = '—';
+    document.getElementById('gradeEssayContent').textContent = '(Chưa có nội dung bài nộp)';
+    document.getElementById('gradeScoreInput').value = '';
+    document.getElementById('gradeFeedbackInput').value = '';
+    document.getElementById('gradeWeakFlagSwitch').checked = false;
+  }
 
   async function loadSubmissions() {
     listHost.innerHTML = renderLoadingSkeleton(3);
@@ -1102,6 +1115,9 @@ async function initGradingPage(session) {
         getCollection('submissions'),
         getCollection('users')
       ]);
+      if (selectedSub) {
+        selectedSub = submissions.find((s) => Number(s.id) === Number(selectedSub.id)) || null;
+      }
       renderQueue();
     } catch (err) {
       listHost.innerHTML = renderErrorState({ message: err.message });
@@ -1113,7 +1129,22 @@ async function initGradingPage(session) {
     const filtered = submissions.filter((s) => st === 'ALL' || s.status === st);
 
     if (filtered.length === 0) {
+      clearSelectedSubmission();
       listHost.innerHTML = renderEmptyState({ title: 'Không có bài nộp nào trong bộ lọc này' });
+      return;
+    }
+
+    if (!deepLinkApplied && queryStudentId > 0) {
+      deepLinkApplied = true;
+      const matchedSub = filtered.find((s) => Number(s.studentId) === queryStudentId);
+      if (matchedSub) {
+        selectSubmission(matchedSub.id);
+        return;
+      }
+    }
+
+    if (!selectedSub || !filtered.some((s) => Number(s.id) === Number(selectedSub.id))) {
+      selectSubmission(filtered[0].id);
       return;
     }
 
@@ -1144,10 +1175,6 @@ async function initGradingPage(session) {
     listHost.querySelectorAll('[data-pick-sub]').forEach((el) => {
       el.onclick = () => selectSubmission(Number(el.dataset.pickSub));
     });
-
-    if (!selectedSub && filtered.length > 0) {
-      selectSubmission(filtered[0].id);
-    }
   }
 
   function selectSubmission(id) {
@@ -1156,7 +1183,9 @@ async function initGradingPage(session) {
     document.getElementById('gradeSubId').value = String(selectedSub.id);
     document.getElementById('gradeStudentInfo').textContent = `${selectedSub.studentName} (${selectedSub.studentEmail})`;
     document.getElementById('gradeTargetTitle').textContent = selectedSub.targetTitle;
-    document.getElementById('gradeEssayContent').textContent = selectedSub.essayAnswer || '(Không có nội dung văn bản)';
+    const essayEl = document.getElementById('gradeEssayContent');
+    essayEl.textContent = selectedSub.essayAnswer || '(Không có nội dung văn bản)';
+    renderMath(essayEl);
     document.getElementById('gradeScoreInput').value = selectedSub.score ?? '';
     document.getElementById('gradeFeedbackInput').value = selectedSub.feedback || '';
     document.getElementById('gradeWeakFlagSwitch').checked = Boolean(selectedSub.weakWarning);
