@@ -1387,15 +1387,37 @@ async function initGradingPage(session) {
 /* ---------- 5. THỐNG KÊ PHỔ ĐIỂM & ĐỘ KHÓ CÂU HỎI (class-stats.html) ---------- */
 async function initClassStatsPage() {
   const host = document.getElementById('classStatsHost');
+  const classFilter = document.getElementById('classStatsFilter');
   if (!host) return;
   host.innerHTML = renderLoadingSkeleton(3);
 
   try {
-    const [submissions, questions, users] = await Promise.all([
+    const [submissions, questions, users, fetchedClasses] = await Promise.all([
       getCollection('submissions'),
       getCollection('questions'),
-      getCollection('users')
+      getCollection('users'),
+      getCollection('lecturerClasses')
     ]);
+
+    const defaultClasses = [
+      { id: '66CNTT1', label: '66CNTT1 - Giải tích 1', className: '66CNTT1' },
+      { id: '66CNTT2', label: '66CNTT2 - Giải tích 1', className: '66CNTT2' },
+      { id: '66KTPM1', label: '66KTPM1 - Giải tích 2', className: '66KTPM1' },
+      { id: '66HTTT1', label: '66HTTT1 - Giải tích 2', className: '66HTTT1' }
+    ];
+    const lecturerClasses =
+      Array.isArray(fetchedClasses) && fetchedClasses.length ? fetchedClasses : defaultClasses;
+
+    const allStudents = users.filter((u) => u.role === 'student');
+    if (classFilter) {
+      classFilter.innerHTML = [
+        `<option value="ALL">Tất cả lớp học phần (${allStudents.length} SV)</option>`,
+        ...lecturerClasses.map((cls) => {
+          const count = allStudents.filter((s) => (s.className || '66CNTT1') === cls.className).length;
+          return `<option value="${escapeHtml(cls.className)}">${escapeHtml(cls.label)} (${count} SV)</option>`;
+        })
+      ].join('');
+    }
 
     const graded = submissions.filter((s) => s.score !== null && s.score !== undefined);
     const buckets = [0, 0, 0, 0]; // <5, 5-6.4, 6.5-7.9, 8-10
@@ -1408,9 +1430,10 @@ async function initClassStatsPage() {
     });
 
     const mcqList = questions.filter((q) => q.type === 'mcq');
-    const students = users.filter((u) => u.role === 'student');
 
     host.innerHTML = `
+      <div class="row g-3 mb-4" id="classStatsKpiRow"></div>
+
       <div class="row g-4 mb-4">
         <div class="col-12 col-lg-6">
           <div class="cl-card">
@@ -1427,16 +1450,81 @@ async function initClassStatsPage() {
       </div>
 
       <div class="cl-card">
-        <h6 class="fw-bold mb-3">Bảng theo dõi năng lực Sinh viên toàn khóa</h6>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <h6 class="fw-bold mb-0">Bảng theo dõi năng lực Sinh viên toàn khóa</h6>
+          <span class="cl-caption text-secondary tabular-nums" id="classStatsTableMeta"></span>
+        </div>
+        <div id="classStatsStudentTableHost"></div>
+      </div>
+    `;
+
+    function renderScopedSummary() {
+      const selectedClass = classFilter?.value || 'ALL';
+      const students =
+        selectedClass === 'ALL'
+          ? allStudents
+          : allStudents.filter((st) => (st.className || '66CNTT1') === selectedClass);
+
+      const totalCount = students.length;
+      const avgScore = totalCount
+        ? (students.reduce((sum, st) => sum + Number(st.avgScore || 0), 0) / totalCount).toFixed(2)
+        : '0.00';
+      const weakCount = students.filter((st) => st.weakFlag || Number(st.avgScore || 0) < 5.5).length;
+      const passRate = totalCount ? Math.round(((totalCount - weakCount) / totalCount) * 100) : 0;
+
+      const kpiRow = document.getElementById('classStatsKpiRow');
+      if (kpiRow) {
+        kpiRow.innerHTML = `
+          <div class="col-6 col-xl-3">
+            <div class="cl-kpi-card">
+              <span class="cl-kpi-label">Sĩ số thống kê</span>
+              <div class="cl-kpi-value tabular-nums">${totalCount} SV</div>
+              <span class="cl-badge cl-badge-primary">${selectedClass === 'ALL' ? 'Toàn khóa' : escapeHtml(selectedClass)}</span>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="cl-kpi-card">
+              <span class="cl-kpi-label">Điểm TB tích lũy</span>
+              <div class="cl-kpi-value tabular-nums">${avgScore} / 10</div>
+              <span class="cl-badge cl-badge-accent tabular-nums">${graded.length} bài đã chấm</span>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="cl-kpi-card">
+              <span class="cl-kpi-label">Tỷ lệ đạt chuẩn (>= 5.5)</span>
+              <div class="cl-kpi-value tabular-nums">${passRate}%</div>
+              <span class="cl-badge cl-badge-completed tabular-nums">${totalCount - weakCount}/${totalCount} SV đạt</span>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="cl-kpi-card">
+              <span class="cl-kpi-label">Diện cảnh báo điểm yếu</span>
+              <div class="cl-kpi-value tabular-nums text-danger">${weakCount} SV</div>
+              <span class="cl-badge cl-badge-rejected">Cần theo dõi sớm</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const metaEl = document.getElementById('classStatsTableMeta');
+      if (metaEl) metaEl.textContent = `Hiển thị ${totalCount} sinh viên`;
+
+      const tableHost = document.getElementById('classStatsStudentTableHost');
+      if (!tableHost) return;
+      if (students.length === 0) {
+        tableHost.innerHTML = renderEmptyState({ title: 'Chưa có sinh viên nào trong lớp học phần này' });
+        return;
+      }
+
+      tableHost.innerHTML = `
         <div class="table-responsive">
           <table class="table cl-table">
             <thead><tr><th>Mã SV</th><th>Họ và tên</th><th>Lớp</th><th class="num">Chuỗi Streak</th><th class="num">ĐTB tích lũy</th><th>Tình trạng học vụ</th></tr></thead>
             <tbody>
               ${students
-                .map(
-                  (st) => {
-                    const stTitle = getUserTitleLabel(st.equippedTitle);
-                    return `
+                .map((st) => {
+                  const stTitle = getUserTitleLabel(st.equippedTitle);
+                  return `
                   <tr>
                     <td class="tabular-nums fw-medium">${escapeHtml(st.code)}</td>
                     <td>
@@ -1454,14 +1542,16 @@ async function initClassStatsPage() {
                     <td>${st.status === 'disabled' ? renderStatusBadge('disabled') : st.weakFlag ? renderStatusBadge('rejected', 'Cảnh báo điểm yếu') : renderStatusBadge('completed', 'Tiến độ tốt')}</td>
                   </tr>
                 `;
-                  }
-                )
+                })
                 .join('')}
             </tbody>
           </table>
         </div>
-      </div>
-    `;
+      `;
+    }
+
+    classFilter?.addEventListener('change', renderScopedSummary);
+    renderScopedSummary();
 
     if (window.Chart) {
       new window.Chart(document.getElementById('scoreDistChart'), {
