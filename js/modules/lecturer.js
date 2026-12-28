@@ -1383,8 +1383,12 @@ async function initQuestionBankPage(session) {
               }
             </div>
           </div>
-          <p class="small fw-medium mb-2">${q.prompt}</p>
-          <div class="p-2 rounded bg-body-tertiary text-center small" data-latex="${escapeHtml(q.promptLatex || '')}"></div>
+          <p class="small fw-medium mb-2">${escapeHtml(q.prompt || '')}</p>
+          ${
+            q.promptLatex
+              ? `<div class="p-2 rounded bg-body-tertiary text-center small" data-latex="${escapeHtml(q.promptLatex)}"></div>`
+              : ''
+          }
         </div>
       `
       )
