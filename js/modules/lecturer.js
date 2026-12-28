@@ -1423,7 +1423,32 @@ async function initQuestionBankPage(session) {
           <p class="small fw-medium mb-2">${escapeHtml(q.prompt || '')}</p>
           ${
             q.promptLatex
-              ? `<div class="p-2 rounded bg-body-tertiary text-center small" data-latex="${escapeHtml(q.promptLatex)}"></div>`
+              ? `<div class="p-2 rounded bg-body-tertiary text-center small mb-2" data-latex="${escapeHtml(q.promptLatex)}"></div>`
+              : ''
+          }
+          ${
+            q.type === 'mcq' && Array.isArray(q.options) && q.options.length
+              ? `<div class="row g-2 mt-1">
+                  ${q.options
+                    .map((opt, idx) => {
+                      const letter = String.fromCharCode(65 + idx);
+                      const isCorrect = idx === Number(q.correctIndex);
+                      return `
+                        <div class="col-12 col-sm-6">
+                          <div class="px-2 py-1 rounded border small ${isCorrect ? 'border-success bg-success-subtle fw-medium' : 'bg-body-tertiary'}">
+                            <span class="me-1 fw-bold">${letter}.</span>${escapeHtml(opt)}
+                            ${isCorrect ? '<i class="bi bi-check-circle-fill text-success ms-1" title="Đáp án đúng"></i>' : ''}
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join('')}
+                </div>`
+              : ''
+          }
+          ${
+            q.explanation
+              ? `<div class="cl-caption text-secondary mt-2"><i class="bi bi-lightbulb text-warning me-1"></i><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>`
               : ''
           }
         </div>
@@ -1435,6 +1460,8 @@ async function initQuestionBankPage(session) {
 
     listHost.querySelectorAll('[data-archive-q]').forEach((btn) => {
       btn.onclick = async () => {
+        const qId = Number(btn.dataset.archiveQ);
+        const targetQ = questions.find((item) => Number(item.id) === qId);
         const { confirmed } = await confirmAction({
           title: 'Lưu trữ câu hỏi',
           message: 'Ẩn câu hỏi này khỏi đợt sinh đề mới nhưng vẫn giữ nguyên trong lịch sử bài thi cũ?',
@@ -1442,14 +1469,28 @@ async function initQuestionBankPage(session) {
           variant: 'danger'
         });
         if (!confirmed) return;
-        await softChangeStatus('questions', Number(btn.dataset.archiveQ), 'archived');
+        await softChangeStatus('questions', qId, 'archived');
+        await logAudit({
+          actorName: session.user.fullName,
+          actorRole: 'lecturer',
+          action: 'Lưu trữ câu hỏi',
+          target: targetQ?.topic || `#${qId}`
+        });
         showToast('Đã lưu trữ câu hỏi.', 'info');
         loadQuestions();
       };
     });
     listHost.querySelectorAll('[data-restore-q]').forEach((btn) => {
       btn.onclick = async () => {
-        await softChangeStatus('questions', Number(btn.dataset.restoreQ), 'active');
+        const qId = Number(btn.dataset.restoreQ);
+        const targetQ = questions.find((item) => Number(item.id) === qId);
+        await softChangeStatus('questions', qId, 'active');
+        await logAudit({
+          actorName: session.user.fullName,
+          actorRole: 'lecturer',
+          action: 'Khôi phục câu hỏi',
+          target: targetQ?.topic || `#${qId}`
+        });
         showToast('Đã khôi phục câu hỏi vào ngân hàng hoạt động.', 'success');
         loadQuestions();
       };
