@@ -1370,13 +1370,45 @@ async function initQuestionBankPage(session) {
   const difficultyFilter = document.getElementById('qbDifficultyFilter');
   const countBadge = document.getElementById('qbCountBadge');
   const searchInput = document.getElementById('qbSearchInput');
+  const courseSelect = document.getElementById('qbCourseId');
+  const latexInput = document.getElementById('qbLatex');
+  const latexPreviewBox = document.getElementById('qbLatexPreview');
   if (!listHost || !form) return;
+
+  function updateQbLatexPreview() {
+    if (!latexPreviewBox || !latexInput) return;
+    const raw = latexInput.value.trim();
+    if (!raw) {
+      latexPreviewBox.classList.add('d-none');
+      latexPreviewBox.innerHTML = '';
+      return;
+    }
+    latexPreviewBox.classList.remove('d-none');
+    latexPreviewBox.innerHTML = `<div data-latex="${escapeHtml(raw)}" data-display="true"></div>`;
+    renderMath(latexPreviewBox);
+  }
 
   let questions = [];
   async function loadQuestions() {
     listHost.innerHTML = renderLoadingSkeleton(3);
     try {
-      questions = await getCollection('questions');
+      const [fetchedQuestions, courses] = await Promise.all([
+        getCollection('questions'),
+        getCollection('courses')
+      ]);
+      questions = fetchedQuestions;
+      if (courseSelect && Array.isArray(courses) && courses.length) {
+        const activeCourses = courses.filter((c) => c.status !== 'archived');
+        if (activeCourses.length) {
+          const prevVal = courseSelect.value;
+          courseSelect.innerHTML = activeCourses
+            .map((c) => `<option value="${c.id}">${escapeHtml(c.code)} — ${escapeHtml(c.title)}</option>`)
+            .join('');
+          if (activeCourses.some((c) => String(c.id) === String(prevVal))) {
+            courseSelect.value = prevVal;
+          }
+        }
+      }
       renderQuestions();
     } catch (err) {
       listHost.innerHTML = renderErrorState({ message: err.message });
@@ -1539,10 +1571,12 @@ async function initQuestionBankPage(session) {
     });
 
     form.reset();
+    updateQbLatexPreview();
     showToast('Đã thêm câu hỏi mới vào Ngân hàng đề thành công!', 'success');
     loadQuestions();
   });
 
+  latexInput?.addEventListener('input', updateQbLatexPreview);
   typeFilter?.addEventListener('change', renderQuestions);
   difficultyFilter?.addEventListener('change', renderQuestions);
   searchInput?.addEventListener('input', renderQuestions);
