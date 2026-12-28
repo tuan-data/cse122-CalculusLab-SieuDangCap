@@ -1367,6 +1367,8 @@ async function initQuestionBankPage(session) {
   const listHost = document.getElementById('questionBankListHost');
   const form = document.getElementById('questionBankForm');
   const typeFilter = document.getElementById('qbTypeFilter');
+  const difficultyFilter = document.getElementById('qbDifficultyFilter');
+  const countBadge = document.getElementById('qbCountBadge');
   const searchInput = document.getElementById('qbSearchInput');
   if (!listHost || !form) return;
 
@@ -1383,12 +1385,17 @@ async function initQuestionBankPage(session) {
 
   function renderQuestions() {
     const t = typeFilter?.value || 'ALL';
+    const diff = difficultyFilter?.value || 'ALL';
     const qStr = (searchInput?.value || '').trim().toLowerCase();
     const filtered = questions.filter((q) => {
       const matchT = t === 'ALL' || q.type === t;
+      const matchDiff = diff === 'ALL' || q.difficulty === diff;
       const matchQ = !qStr || q.topic.toLowerCase().includes(qStr) || q.prompt.toLowerCase().includes(qStr);
-      return matchT && matchQ;
+      return matchT && matchDiff && matchQ;
     });
+    if (countBadge) {
+      countBadge.textContent = `${filtered.length}/${questions.length} câu`;
+    }
 
     if (filtered.length === 0) {
       listHost.innerHTML = renderEmptyState({ title: 'Không tìm thấy câu hỏi nào khớp bộ lọc' });
@@ -1496,6 +1503,7 @@ async function initQuestionBankPage(session) {
   });
 
   typeFilter?.addEventListener('change', renderQuestions);
+  difficultyFilter?.addEventListener('change', renderQuestions);
   searchInput?.addEventListener('input', renderQuestions);
   loadQuestions();
 }

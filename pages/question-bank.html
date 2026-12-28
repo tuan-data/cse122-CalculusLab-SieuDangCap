@@ -22,9 +22,17 @@
         <span class="cl-badge cl-badge-accent mb-1">KHO ĐỀ THI &amp; BÀI TẬP CHUẨN HÓA</span>
         <h1 class="h4 fw-bold mb-0">Ngân hàng Câu hỏi Trắc nghiệm &amp; Tự luận từng bước</h1>
       </div>
-      <div class="d-flex gap-2">
-        <input type="search" id="qbSearchInput" class="form-control form-control-sm" placeholder="Tìm chủ đề câu hỏi..." />
-        <select id="qbTypeFilter" class="form-select form-select-sm" style="min-width: 175px;">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span id="qbCountBadge" class="cl-badge cl-badge-primary tabular-nums">0 câu</span>
+        <input type="search" id="qbSearchInput" class="form-control form-control-sm" style="max-width: 210px;" placeholder="Tìm chủ đề câu hỏi..." />
+        <select id="qbDifficultyFilter" class="form-select form-select-sm" style="width: auto; min-width: 150px;" aria-label="Lọc độ khó câu hỏi">
+          <option value="ALL">Tất cả độ khó</option>
+          <option value="Cơ bản">Cơ bản</option>
+          <option value="Trung bình">Trung bình</option>
+          <option value="Vận dụng">Vận dụng</option>
+          <option value="Khó">Khó</option>
+        </select>
+        <select id="qbTypeFilter" class="form-select form-select-sm" style="width: auto; min-width: 175px;" aria-label="Lọc loại câu hỏi">
           <option value="ALL">Tất cả loại câu</option>
           <option value="mcq">Trắc nghiệm khách quan</option>
           <option value="step">Tự luận từng bước</option>
