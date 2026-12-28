@@ -477,7 +477,14 @@ function buildFileProtocolFallbackDb() {
     notifications: [],
     auditLogs: [],
     settings: { id: 1, theme: 'light', emailNotifications: true, examReminder: true, autoSavePractice: true },
-    rewards: JSON.parse(JSON.stringify(DEFAULT_REWARDS))
+    rewards: JSON.parse(JSON.stringify(DEFAULT_REWARDS)),
+    _schemaVersion: '3.3',
+    lecturerClasses: [
+      { id: '66CNTT1', label: '66CNTT1 - Giải tích 1', className: '66CNTT1', courseId: 1, courseCode: 'CSE122-01' },
+      { id: '66CNTT2', label: '66CNTT2 - Giải tích 1', className: '66CNTT2', courseId: 1, courseCode: 'CSE122-01' },
+      { id: '66KTPM1', label: '66KTPM1 - Giải tích 2', className: '66KTPM1', courseId: 2, courseCode: 'CSE123-01' },
+      { id: '66HTTT1', label: '66HTTT1 - Giải tích 2', className: '66HTTT1', courseId: 2, courseCode: 'CSE123-01' }
+    ]
   });
 }
 
@@ -576,6 +583,10 @@ function mergeUpgradeToV33(oldDb, freshDb) {
   };
   appendExtraById('submissions');
   appendExtraById('lessons');
+  appendExtraById('chapters');
+  appendExtraById('assignments');
+  appendExtraById('exams');
+  appendExtraById('questions');
   appendExtraById('courses');
   appendExtraById('enrollments');
   appendExtraById('notifications');
@@ -678,7 +689,10 @@ export async function getFullDb() {
           return [key, r.ok ? await r.json() : localDb[key]];
         })
       );
-      const merged = migrateDatabaseSchema(Object.fromEntries(entries));
+      const merged = migrateDatabaseSchema({
+        _schemaVersion: '3.3',
+        ...Object.fromEntries(entries)
+      });
       saveLocalDb(merged);
       return merged;
     } catch {
@@ -900,13 +914,18 @@ export async function recalculateStudentAcademicMetrics(studentId, extraUserPatc
     : Number(user.progressPercent || 70);
   const progressPercent = Math.min(100, Math.max(Number(user.progressPercent || 0), lessonRatio));
 
+  const hasScore =
+    gradedSubs.length > 0 ||
+    (user.avgScore !== null && user.avgScore !== undefined && user.avgScore !== '');
+  const isLowScore = hasScore && avgScore < 5.5;
+
   const weakFlag =
     extraUserPatch.weakFlag !== undefined
       ? Boolean(extraUserPatch.weakFlag)
-      : avgScore > 0 && avgScore < 5.5;
+      : isLowScore;
 
   const academicStatus =
-    weakFlag || (avgScore > 0 && avgScore < 5.5)
+    weakFlag || isLowScore
       ? 'Cần hỗ trợ'
       : avgScore >= 8.5 && progressPercent >= 80
       ? 'Xuất sắc'
